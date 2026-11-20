@@ -71,7 +71,6 @@ new_snapshot() {
     restic backup --tag "$(cat "${COMMIT_SHA_FILEPATH}")" \
                   --exclude '.*' \
                   --iexclude '* !*.md' \
-                  --skip-if-unchanged \
             ./ \
     && \
     cd -

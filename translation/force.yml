@@ -1,6 +1,18 @@
-# Force a one-time re-translation of pages. If key is the commit sha corresponding to
-# latest translation, then pages are translated for listed languages. If language
-# list is empty, page is translated for every supported language.
+# Force a one-time re-translation of pages.
+#
+# Each list item is a batch keyed by a unique, free-form label (e.g. a date or a
+# ticket). A batch is applied once, on the first translation run that sees it,
+# i.e. when the label is new or its contents changed compared with this file at
+# the commit of the previous translation run. Pages are translated for the
+# listed languages, or for every supported language if the list is empty.
+#
+# To force the same page again later, add a new batch with a new label. Old
+# batches can be removed at any time; removing a batch never triggers anything.
+# Batches are read from the translated branch only, not from CONFIG_BRANCH.
+#
+# - 2026-11-20-example:
+#     "path/relative/to/docs.md": [fi]
+#     "another/page.md": []
 
 - a0ea7c22407c2de700cd5200729daca23ba2f15f:
     "support/tutorials/ml-guide/container-extend.md": [fi]

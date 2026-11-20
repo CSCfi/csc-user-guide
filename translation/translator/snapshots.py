@@ -61,9 +61,7 @@ def _find_commit_sha(snapshots):
                                    key=_snapshot_datetime,
                                    reverse=True),
                             [])
-    return ((tags[0], tags.count(tags[0]))
-            if len(tags) > 0
-            else (None, 0))
+    return tags[0] if len(tags) > 0 else None
 
 
 def read_commit_sha():
@@ -73,11 +71,10 @@ def read_commit_sha():
     """
     json_file = pathlib.Path.cwd() / DEFAULTS.snapshots_filename
     commit_sha = None
-    count = 0
 
     try:
         with json_file.open(mode="rt", encoding="utf-8") as snapshot_json:
-            commit_sha, count = _find_commit_sha(json.load(snapshot_json))
+            commit_sha = _find_commit_sha(json.load(snapshot_json))
 
             assert commit_sha is not None, f"No SHA-1 found in {json_file}"
     except FileNotFoundError:
@@ -87,7 +84,7 @@ def read_commit_sha():
         logger.error("Can't find commit SHA.")
         raise
 
-    return commit_sha, count
+    return commit_sha
 
 
 def write_head_sha(head_sha, output_path: str):

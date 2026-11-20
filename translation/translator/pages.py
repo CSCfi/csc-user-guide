@@ -252,6 +252,10 @@ class Translations:
                 path_obj = src
                 src_path = self.__src_prefix / path_obj
 
+                if not src_path.exists():
+                    logger.warning("Forced path '%s' does not exist.",
+                                   path_obj)
+
                 if any((src_path.is_symlink(),
                         not src_path.is_file(),
                         not path_obj.name.endswith(".md"))):
