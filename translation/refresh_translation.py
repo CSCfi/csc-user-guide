@@ -9,9 +9,12 @@ from itertools import chain
 from git import Repo
 
 from translator.utils import (get_forced_filepaths,
+                              get_override_forces,
                               check_environment,
                               md_filter)
-from translator.snapshots import find_commit_sha, write_snapshot_tags
+from translator.snapshots import (find_commit_sha,
+                                  applied_force_tags,
+                                  write_snapshot_tags)
 from translator import restic
 from translator.persistence import SwiftCache as TranslationCache
 from translator.pages import Translations
@@ -31,6 +34,7 @@ try:
     LANG_CODE = os.getenv("LANG_CODE")
     LANG_NAME = os.getenv("LANG_NAME")
     SNAPSHOT_PATH = os.getenv("SNAPSHOT_PATH")
+    FORCE_OVERRIDE_PATH = os.getenv("FORCE_OVERRIDE_PATH")
     repo_path = pathlib.Path(os.getenv("CLONE_PATH"))
 except:
     logger.error("Failed to initialize translator.")
@@ -60,9 +64,13 @@ def _main(dest_dir: str,
                                   latest_commit_sha,
                                   head_commit_sha,
                                   LANG_CODE)
+    override_forced, override_tags = \
+        get_override_forces(FORCE_OVERRIDE_PATH,
+                            applied_force_tags(snapshots),
+                            LANG_CODE)
     diff_index = filter(md_filter, latest_tree.diff(head_tree))
 
-    translations.include(*chain(forced, diff_index))
+    translations.include(*chain(forced, override_forced, diff_index))
 
     for page in translations.pending:
         page.pending_operation()
@@ -77,7 +85,8 @@ def _main(dest_dir: str,
         page.write_translation(result)
 
     if not translations.is_empty:
-        write_snapshot_tags([head_commit_sha], snapshot_tags_path)
+        write_snapshot_tags([head_commit_sha, *override_tags],
+                            snapshot_tags_path)
 
     translations.complete(cache_dump_path)
 

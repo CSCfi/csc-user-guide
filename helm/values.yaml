@@ -118,6 +118,11 @@ components:
     # from this branch instead of repo.branch:
     configBranchOverride: null
 
+    # Inject content into translation/force.yml
+    #
+    # Use with '--set-file components.translator.force=force_this.yaml'
+    force: null
+
     # Translator secrets. Format is
     #   translator.openAi.apiKey: <string> (not needed if translator.restoreOnly is set)
     #   translator.restic.password: <string>

@@ -10,6 +10,12 @@
 # batches can be removed at any time; removing a batch never triggers anything.
 # Batches are read from the translated branch only, not from CONFIG_BRANCH.
 #
+# Admins can also force batches without a commit, in the same format, with
+#   helm upgrade ... --set-file components.translator.force=<file>
+# Those batches have no Git history, so each one is applied once per label and
+# contents, recorded as a 'force:<label>:<hash>' tag on the restic snapshot.
+# Override labels may only contain [A-Za-z0-9._-].
+#
 # - 2026-11-20-example:
 #     "path/relative/to/docs.md": [fi]
 #     "another/page.md": []
