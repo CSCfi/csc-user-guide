@@ -13,12 +13,12 @@ then
 fi
 
 export CLONE_PATH=${APP_ROOT}/${REPO_NAME:?}
-declare -r COMMIT_SHA_FILEPATH=${APP_ROOT}/commit_sha.txt \
+declare -r SNAPSHOT_TAGS_FILEPATH=${APP_ROOT}/snapshot_tags.txt \
            CACHED_OBJS_FILEPATH=${APP_ROOT}/cached_objects.json \
            TRANSLATION_WORKDIR=${APP_ROOT}/translation \
            MOUNT_PREFIX=/translations \
            SNAPSHOT_PREFIX=/tmp/${DOCS_DIR:?}
-declare -r SNAPSHOT_PATH=${SNAPSHOT_PREFIX}/${LANG_CODE:?}
+declare -rx SNAPSHOT_PATH=${SNAPSHOT_PREFIX}/${LANG_CODE:?}
 declare -ra CONFIG_FILES=(
   translation/exclude.txt
   translation/force.yml
@@ -36,22 +36,14 @@ dryrun_disabled() {
     || ($RESTORE_ONLY =~ ^[0-9]+$ && $RESTORE_ONLY -eq 0) ]]
 }
 
-get_snapshots() {
-  restic --json snapshots --path "${SNAPSHOT_PATH}" \
-  > ./snapshots.json
-}
-
 restore_latest() {
-  restic restore --exclude-xattr '*' \
-                 --path "${SNAPSHOT_PATH}" \
-                 --target "${TRANSLATION_WORKDIR}" \
-           latest
+  python snapshot.py restore "$SNAPSHOT_PATH" "$TRANSLATION_WORKDIR"
 }
 
 translate() {
   python refresh_translation.py \
            "$TRANSLATION_WORKDIR" \
-           "$COMMIT_SHA_FILEPATH" \
+           "$SNAPSHOT_TAGS_FILEPATH" \
            "$CACHED_OBJS_FILEPATH"
 }
 
@@ -63,18 +55,7 @@ new_snapshot() {
     "${TRANSLATION_WORKDIR}/" \
     "$SNAPSHOT_PATH"
 
-  if [[ -d $SNAPSHOT_PATH ]] && \
-     [[ -f $COMMIT_SHA_FILEPATH ]]
-  then
-    cd "$SNAPSHOT_PATH" \
-    && \
-    restic backup --tag "$(cat "${COMMIT_SHA_FILEPATH}")" \
-                  --exclude '.*' \
-                  --iexclude '* !*.md' \
-            ./ \
-    && \
-    cd -
-  fi
+  python snapshot.py backup "$SNAPSHOT_PATH" "$SNAPSHOT_TAGS_FILEPATH"
 }
 
 copy_translation() {
@@ -85,8 +66,6 @@ copy_translation() {
 }
 
 pre_translation() {
-  get_snapshots \
-  && \
   restore_latest \
   && \
   clone_repo "${REPO_HOST:?}" "${REPO_ORG:?}" "${REPO_NAME:?}" "${CLONE_PATH:?}" \

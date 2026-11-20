@@ -11,7 +11,8 @@ from git import Repo
 from translator.utils import (get_forced_filepaths,
                               check_environment,
                               md_filter)
-from translator.snapshots import read_commit_sha, write_head_sha
+from translator.snapshots import find_commit_sha, write_snapshot_tags
+from translator import restic
 from translator.persistence import SwiftCache as TranslationCache
 from translator.pages import Translations
 from translator.api import translate_markdown
@@ -23,11 +24,13 @@ try:
     check_environment("LANG_CODE",
                       "LANG_NAME",
                       "CLONE_PATH",
-                      "DOCS_DIR")
+                      "DOCS_DIR",
+                      "SNAPSHOT_PATH")
 
     DOCS_DIR = os.getenv("DOCS_DIR")
     LANG_CODE = os.getenv("LANG_CODE")
     LANG_NAME = os.getenv("LANG_NAME")
+    SNAPSHOT_PATH = os.getenv("SNAPSHOT_PATH")
     repo_path = pathlib.Path(os.getenv("CLONE_PATH"))
 except:
     logger.error("Failed to initialize translator.")
@@ -35,13 +38,14 @@ except:
 
 
 def _main(dest_dir: str,
-          head_sha_output_path: str,
+          snapshot_tags_path: str,
           cache_dump_path: str):
     repo = Repo(repo_path)
 
     head_commit_sha = repo.head.commit.hexsha
     head_tree = repo.head.commit.tree[DOCS_DIR]
-    latest_commit_sha = read_commit_sha()
+    snapshots = restic.snapshots(SNAPSHOT_PATH)
+    latest_commit_sha = find_commit_sha(snapshots)
     latest_tree = repo.commit(latest_commit_sha).tree[DOCS_DIR]
 
     logger.info("Handling diff %s...%s.",
@@ -73,7 +77,7 @@ def _main(dest_dir: str,
         page.write_translation(result)
 
     if not translations.is_empty:
-        write_head_sha(head_commit_sha, head_sha_output_path)
+        write_snapshot_tags([head_commit_sha], snapshot_tags_path)
 
     translations.complete(cache_dump_path)
 
