@@ -7,7 +7,7 @@ import logging
 import functools
 from datetime import datetime
 
-from .utils import check_environment
+from .utils import check_environment, FORCE_TAG_PREFIX
 
 
 logger = logging.getLogger(__name__)
@@ -74,6 +74,16 @@ def find_commit_sha(snapshots: list[dict]) -> str:
         raise ValueError("No SHA-1 tag found in snapshots")
 
     return commit_sha
+
+
+def applied_force_tags(snapshots: list[dict]) -> set[str]:
+    """Returns the override force tags recorded in any of 'snapshots' for the
+    current language.
+    """
+    return {tag
+            for snapshot in filter(_snapshot_path_filter, snapshots)
+            for tag in snapshot.get("tags", [])
+            if tag.startswith(FORCE_TAG_PREFIX)}
 
 
 def write_snapshot_tags(tags: list[str], output_path: str):

@@ -1,0 +1,13 @@
+{{- if .Values.components.translator.force -}}
+{{- $resourcename := include "translation.forceConfigName" . -}}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ $resourcename }}
+  labels:
+{{ include "docs-csc.labels" . | indent 4 }}
+{{ $resourcename | list $ | include "docs-csc.componentLabels" | indent 4 }}
+data:
+  force.yml: |
+{{ .Values.components.translator.force | indent 4 }}
+{{- end -}}

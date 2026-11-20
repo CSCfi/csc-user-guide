@@ -6,6 +6,28 @@
 {{- printf "%s-secret" (include "translation.translatorName" .) | trunc 63 | trimSuffix "-" }}
 {{- end -}}
 
+{{- define "translation.forceConfigName" -}}
+{{- printf "%s-force-config" (include "translation.translatorName" .) | trunc 63 | trimSuffix "-" -}}
+{{- end -}}
+
+{{/*
+Injected ConfigMap for forced re-translations.
+*/}}
+{{- define "translation.forceVolumeName" -}}
+force
+{{- end -}}
+
+{{- define "translation.forceMountPath" -}}
+/etc/translator
+{{- end -}}
+
+{{- define "translation.forceVolume" -}}
+- name: {{ include "translation.forceVolumeName" . }}
+  configMap:
+    name: {{ include "translation.forceConfigName" . }}
+    optional: true
+{{- end -}}
+
 {{/*
 Volume for passing translation from translator to site builder container.
 */}}
@@ -34,11 +56,20 @@ builds
 {{- define "translation.volumes" -}}
 {{ include "translation.translationsVolume" . }}
 {{ include "translation.buildsVolume" . }}
+{{- if .Values.components.translator.force }}
+{{ include "translation.forceVolume" . }}
+{{- end }}
 {{- end -}}
 
 {{- define "translation.translatorMounts" -}}
 - name: {{ include "translation.ephemeralVolumeName" . }}
   mountPath: /translations
+{{- end -}}
+
+{{- define "translation.forceMount" -}}
+- name: {{ include "translation.forceVolumeName" . }}
+  mountPath: {{ include "translation.forceMountPath" . }}
+  readOnly: true
 {{- end -}}
 
 {{- define "translation.podAffinityLabel" -}}
@@ -70,6 +101,10 @@ requiredDuringSchedulingIgnoredDuringExecution:
 {{- if $args.configBranchOverride }}
     - name: CONFIG_BRANCH
       value: {{ $args.configBranchOverride | squote }}
+{{- end }}
+{{- if $.Values.components.translator.force }}
+    - name: FORCE_OVERRIDE_PATH
+      value: {{ include "translation.forceMountPath" $ | printf "%s/force.yml" | squote }}
 {{- end }}
     - name: LANG_CODE
       value: {{ $args.languageCode | squote }}
@@ -111,6 +146,9 @@ requiredDuringSchedulingIgnoredDuringExecution:
       value: {{ $args.cachePrefix | squote }}
   volumeMounts:
 {{ include "translation.translatorMounts" $ | indent 4 }}
+{{- if $.Values.components.translator.force }}
+{{ include "translation.forceMount" $ | indent 4 }}
+{{- end }}
 {{- end -}}
 
 {{- define "translation.buildContainer" -}}

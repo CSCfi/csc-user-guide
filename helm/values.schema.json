@@ -330,6 +330,12 @@
             "null"
           ]
         },
+        "force": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "languages": {
           "description": "Configuration for all of the languages the site is to be translated to from English.",
           "type": "array",
