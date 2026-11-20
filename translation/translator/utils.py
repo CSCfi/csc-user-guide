@@ -1,6 +1,9 @@
 """Provides utility functions.
 """
 import os
+import re
+import json
+import hashlib
 import pathlib
 import logging
 import itertools
@@ -11,6 +14,9 @@ from .constants import DEFAULTS
 
 
 logger = logging.getLogger(__name__)
+
+FORCE_TAG_PREFIX = "force:"
+_FORCE_LABEL = re.compile(r"[A-Za-z0-9._-]+")
 
 
 def _get_config_filepath(filename: str) -> pathlib.Path:
@@ -88,27 +94,19 @@ def get_excluded_filepaths(src_prefix):
         return []
 
 
-def _read_force_yaml(repo, commit_sha: str) -> dict[str, dict]:
-    """Returns the contents of force.yml at 'commit_sha' normalised into a
-    dict of {label: {path: [lang_code, ...]}}. A missing or malformed file is
-    treated as empty.
+def _parse_force_batches(text: str | bytes, source: str) -> dict[str, dict]:
+    """Parses the contents of a force file into a dict of
+    {label: {path: [lang_code, ...]}}. Malformed content is treated as empty.
     """
-    blob_path = f"{DEFAULTS.repo_config_dir}/{DEFAULTS.force_filename}"
     try:
-        blob = repo.commit(commit_sha).tree / blob_path
-        force = yaml.safe_load(blob.data_stream.read()) or []
-    except KeyError:
-        logger.info("No '%s' at %s.", blob_path, commit_sha)
-        return {}
+        force = yaml.safe_load(text) or []
     except yaml.YAMLError as e:
-        logger.warning("Failed to parse '%s' at %s: '%s'",
-                       blob_path, commit_sha, str(e))
+        logger.warning("Failed to parse %s: '%s'", source, str(e))
         return {}
 
     batches = {}
     if not isinstance(force, list):
-        logger.warning("'%s' at %s is not a list, ignoring.",
-                       blob_path, commit_sha)
+        logger.warning("%s is not a list, ignoring.", source)
         return batches
 
     for entry in force:
@@ -119,6 +117,27 @@ def _read_force_yaml(repo, commit_sha: str) -> dict[str, dict]:
                 batches[str(label)] = {str(path): list(langs or [])
                                        for path, langs in paths.items()}
     return batches
+
+
+def _paths_for_language(paths: dict[str, list], lang_code: str) -> list[str]:
+    return [path
+            for path, languages in paths.items()
+            if len(languages) == 0 or lang_code in languages]
+
+
+def _read_force_yaml(repo, commit_sha: str) -> dict[str, dict]:
+    """Returns the batches in force.yml at 'commit_sha'. A missing file is
+    treated as empty.
+    """
+    blob_path = f"{DEFAULTS.repo_config_dir}/{DEFAULTS.force_filename}"
+    try:
+        blob = repo.commit(commit_sha).tree / blob_path
+    except KeyError:
+        logger.info("No '%s' at %s.", blob_path, commit_sha)
+        return {}
+
+    return _parse_force_batches(blob.data_stream.read(),
+                                f"'{blob_path}' at {commit_sha}")
 
 
 def get_forced_filepaths(repo,
@@ -140,15 +159,70 @@ def get_forced_filepaths(repo,
         if latest.get(label) == paths:
             continue
         logger.info("Applying forced re-translation batch '%s'.", label)
-        for path, languages in paths.items():
-            if len(languages) == 0 or lang_code in languages:
-                forced_paths[path] = pathlib.Path(path)
+        for path in _paths_for_language(paths, lang_code):
+            forced_paths[path] = pathlib.Path(path)
 
     n_forced_paths = len(forced_paths)
     if n_forced_paths > 0:
         logger.info("Forcing %i re-translations.", n_forced_paths)
 
     return list(forced_paths.values())
+
+
+def force_override_tag(label: str, paths: dict[str, list]) -> str:
+    """Returns the snapshot tag recording that the override batch 'label'
+    with contents 'paths' has been applied.
+    """
+    canonical = json.dumps(paths, sort_keys=True, separators=(",", ":"))
+    digest = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+    return f"{FORCE_TAG_PREFIX}{label}:{digest[:12]}"
+
+
+def get_override_forces(override_path: str | None,
+                        applied_tags: set[str],
+                        lang_code: str) -> tuple[list[pathlib.Path],
+                                                 list[str]]:
+    """Returns the file paths to re-translate into 'lang_code' from the
+    override force file at 'override_path' (e.g. mounted from a ConfigMap),
+    and the snapshot tags of the batches applied.
+
+    The override file has the same format as force.yml but no Git history, so
+    a batch is pending if its tag, derived from its label and contents, is not
+    in 'applied_tags', i.e. no previous snapshot recorded it as applied.
+    """
+    if not override_path:
+        return [], []
+
+    try:
+        text = pathlib.Path(override_path).read_text(encoding="utf-8")
+    except FileNotFoundError:
+        return [], []
+
+    forced_paths = {}
+    tags = []
+    batches = _parse_force_batches(text, f"'{override_path}'")
+    for label, paths in batches.items():
+        if _FORCE_LABEL.fullmatch(label) is None:
+            logger.warning("Ignoring override batch with invalid label '%s', "
+                           "labels may only contain [A-Za-z0-9._-].", label)
+            continue
+
+        tag = force_override_tag(label, paths)
+        if tag in applied_tags:
+            continue
+
+        logger.info("Applying override re-translation batch '%s'.", label)
+        tags.append(tag)
+        for path in _paths_for_language(paths, lang_code):
+            forced_paths[path] = pathlib.Path(path)
+
+    n_forced_paths = len(forced_paths)
+    if n_forced_paths > 0:
+        logger.info("Forcing %i re-translations from overrides.",
+                    n_forced_paths)
+
+    return list(forced_paths.values()), tags
 
 
 def get_dictionary(lang_code):
