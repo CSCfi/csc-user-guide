@@ -4,7 +4,6 @@ from types import SimpleNamespace
 
 
 DEFAULTS = SimpleNamespace(
-    snapshots_filename="snapshots.json",
     excludes_filename="exclude.txt",
     dictionary_filename="dictionary.yml",
     force_filename="force.yml",

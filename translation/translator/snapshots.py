@@ -3,12 +3,10 @@
 import os
 import re
 import pathlib
-import json
 import logging
 import functools
 from datetime import datetime
 
-from .constants import DEFAULTS
 from .utils import check_environment
 
 
@@ -64,37 +62,42 @@ def _find_commit_sha(snapshots):
     return tags[0] if len(tags) > 0 else None
 
 
-def read_commit_sha():
+def find_commit_sha(snapshots: list[dict]) -> str:
     """Returns the first tag that is a SHA-1 hash, i.e. a hexadecimal string 40
-    characters in length, read from $CWD/snapshots.json produced by
-    'restic snapshots' command.
+    characters in length, of the latest snapshot in 'snapshots', as returned by
+    'restic --json snapshots'.
     """
-    json_file = pathlib.Path.cwd() / DEFAULTS.snapshots_filename
-    commit_sha = None
+    commit_sha = _find_commit_sha(snapshots)
 
-    try:
-        with json_file.open(mode="rt", encoding="utf-8") as snapshot_json:
-            commit_sha = _find_commit_sha(json.load(snapshot_json))
-
-            assert commit_sha is not None, f"No SHA-1 found in {json_file}"
-    except FileNotFoundError:
-        logger.error("Can't read snapshots.")
-        raise
-    except AssertionError:
+    if commit_sha is None:
         logger.error("Can't find commit SHA.")
-        raise
+        raise ValueError("No SHA-1 tag found in snapshots")
 
     return commit_sha
 
 
-def write_head_sha(head_sha, output_path: str):
-    """Writes the head_sha into a file at output_path.
+def write_snapshot_tags(tags: list[str], output_path: str):
+    """Writes the tags for the next snapshot into a file at output_path, one
+    tag per line.
     """
     output_file = pathlib.Path(output_path)
 
     try:
-        output_file.write_text(head_sha, encoding="utf-8")
-        logger.info("HEAD commit SHA written into '%s'", output_path)
+        output_file.write_text("".join(f"{tag}\n" for tag in tags),
+                               encoding="utf-8")
+        logger.info("Snapshot tags written into '%s'", output_path)
     except:
-        logger.error("Can't write HEAD commit SHA.")
+        logger.error("Can't write snapshot tags.")
         raise
+
+
+def read_snapshot_tags(input_path: str) -> list[str]:
+    """Returns the tags written by write_snapshot_tags, or an empty list if
+    the file does not exist.
+    """
+    try:
+        lines = pathlib.Path(input_path).read_text(encoding="utf-8")
+    except FileNotFoundError:
+        return []
+
+    return [line.strip() for line in lines.splitlines() if line.strip()]

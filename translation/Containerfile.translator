@@ -22,6 +22,7 @@ RUN \
 ADD translation/translator/ ./translator/
 ADD translation/refresh_translation.py \
     translation/clear_cache.py \
+    translation/snapshot.py \
     ./
 
 ADD --chown=0:0 \
