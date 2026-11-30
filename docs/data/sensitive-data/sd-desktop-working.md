@@ -15,12 +15,12 @@ No technical experience is required to work with it, but while Windows is design
 The guide below provides clear instructions to help you get comfortable with both Linux and the SD Desktop’s security setup:
 
 
-- [1. Introduction to Linux and virtual desktop](1-sd-desktop-working.md#introduction-to-linux-and-virtual-desktop)
-- [2. Storage locations in SD Desktop (Important!)](2-sd-desktop-working.md#storage-locations-in-sd-desktop-important)
-- [3. Virtual desktop resolution](3-sd-desktop-working.md#virtual-desktop-resolution)
-- [4. Copy-paste from your laptop to virtual desktop](4-sd-desktop-working.md#copy-paste-from-your-laptop-to-virtual-desktop)
-- [5. Security-related features and limitations](5-d-desktop-working.md#security-related-features-and-limitations)
-- [6. Default software available in SD Desktop](6-sd-desktop-working.md#default-software-available-in-sd-desktop)
+- [1. Introduction to Linux and virtual desktop](#1-introduction-to-linux-and-virtual-desktop)
+- [2. Storage locations in SD Desktop (Important!)](#2-storage-locations-in-sd-desktop-important)
+- [3. Virtual desktop resolution](#3-virtual-desktop-resolution)
+- [4. Copy-paste from your laptop to virtual desktop](#4-copy-paste-from-your-laptop-to-virtual-desktop)
+- [5. Security-related features and limitations](#5-security-related-features-and-limitations)
+- [6. Default software available in SD Desktop](#6-default-software-available-in-sd-desktop)
 
 
 
