@@ -8,7 +8,7 @@
 - [3. Your next steps in this guide](#3-your-next-steps-in-this-guide)
 
 
-## Overview
+## 1. Overview
 
 Sensitive Data (SD) Desktop allows you to analyze sensitive research data from your web browser securely. With this user interface, you can easily manage (start, use, delete) a virtual computer (here called desktop, technically defined as virtual machine). In addition, SD Desktop provides a secure workspace for collaborative research projects. The SD Desktop services can be accessed via. CSC Project Academic Type for research data processing and via a CSC Project Secondary Use type for register data processing under the Finnish Secondary Use of Health and Social Data Act and Findata regulation. 
 
@@ -21,7 +21,7 @@ Sensitive Data (SD) Desktop allows you to analyze sensitive research data from y
 
 
 
-## Key features and limitations
+## 2. Key features and limitations
 
 <div class="grid cards" markdown>
 
@@ -51,7 +51,7 @@ Sensitive Data (SD) Desktop allows you to analyze sensitive research data from y
 
 
 
-## Your next steps in this guide
+## 3. Your next steps in this guide
 
 If you have already created a CSC account and are part of a CSC project, you can proceed with the following steps:
 
