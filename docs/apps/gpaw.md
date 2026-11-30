@@ -291,10 +291,10 @@ gpaw info
 !!! info "Files inside the container"
 
     Note that all files under the path `/gpaw_container/` reside inside
-    the singularity container image and this path is not directly accessible.
+    the Apptainer container image and this path is not directly accessible.
 
-    Instead, you can use `_debug_exec` command to execute commands inside
-    the container. For example, print the contents of the used `constraints.txt`:
+    Instead, you can use the `_debug_exec` command to execute commands inside
+    the container. For example, to print the contents of the used `constraints.txt`:
 
         _debug_exec cat /gpaw_container/config/constraints.txt
 
