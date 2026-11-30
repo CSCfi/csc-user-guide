@@ -178,17 +178,12 @@ access the files you mount into the container, and not your token or other crede
 
 === "Agent in a container (recommended)"
 
-    Start the server in the project directory, outside the container:
+    Start the server in the project directory, outside the container, and mount the project into
+    the container at the same path as on your workstation. The agent and the server then use the
+    same paths for local files. The server listens until you stop it with Ctrl+C.
 
-    ```bash
-    cd /Users/<username>/example-project
-    firecrest-mcp --firecrest-url https://api.roihu.csc.fi/v1 --transport http
-    ```
-
-    If your token is not in `~/.firecrest-token`, add `--token-file` and its path to this command,
-    for example `--token-file ~/secrets/firecrest-token`.
-
-    The server listens on `127.0.0.1:8000` until you stop it with Ctrl+C.
+    If your token is not in `~/.firecrest-token`, add `--token-file` and its path to the command
+    that starts the server, for example `--token-file ~/secrets/firecrest-token`.
 
     !!! warning "Do not expose the server"
         The server does not ask for a password. Any process on your workstation can connect to the
@@ -199,38 +194,85 @@ access the files you mount into the container, and not your token or other crede
         anyone on the same network, for example the same Wi-Fi, could use the tools with your
         token.
 
-    Mount the project into the container at the same path as on your workstation. The agent and
-    the server then use the same paths for local files. The server only listens on the
-    workstation's `127.0.0.1`, and you need to forward its port into the container. For example,
-    with Podman:
+    How the container reaches the server depends on your operating system. The examples use
+    Podman.
 
-    ```bash
-    podman run --network pasta:-T,8000 <other options> <image> <agent command>
-    ```
+    === "Linux"
 
-    On macOS, you do not need to forward the port with Podman.
+        Start the server:
 
-    Inside the container, add the FirecREST MCP Server and the CSC Documentation MCP Server to the
-    agent's MCP configuration. For Claude Code, see also
-    [`examples/claude-code/mcp-http.json`][example mcp-http] in the repository:
+        ```bash
+        cd /home/<username>/example-project
+        firecrest-mcp --firecrest-url https://api.roihu.csc.fi/v1 --transport http
+        ```
 
-    ```json
-    {
-        "mcpServers": {
-            "firecrest-roihu": {
-                "type": "http",
-                "url": "http://127.0.0.1:8000/mcp"
-            },
-            "csc-docs": {
-                "type": "http",
-                "url": "https://mcp.docs.csc.fi"
+        The server only listens on the workstation's `127.0.0.1:8000`, so forward its port into
+        the container:
+
+        ```bash
+        podman run --network pasta:-T,8000 <other options> <image> <agent command>
+        ```
+
+        Inside the container, add the FirecREST MCP Server and the CSC Documentation MCP Server to
+        the agent's MCP configuration. For Claude Code, see also
+        [`examples/claude-code/mcp-http.json`][example mcp-http] in the repository:
+
+        ```json
+        {
+            "mcpServers": {
+                "firecrest-roihu": {
+                    "type": "http",
+                    "url": "http://127.0.0.1:8000/mcp"
+                },
+                "csc-docs": {
+                    "type": "http",
+                    "url": "https://mcp.docs.csc.fi"
+                }
             }
         }
-    }
-    ```
+        ```
 
-    Write `127.0.0.1` and not `localhost`. The server only listens on IPv4, and the agent may try
-    the IPv6 address first.
+        Write `127.0.0.1` and not `localhost`. The server only listens on IPv4, and the agent may
+        try the IPv6 address first.
+
+    === "macOS"
+
+        Podman runs containers in a virtual machine, and `127.0.0.1` inside the container does not
+        reach your workstation. Instead, the container reaches the server through the name
+        `host.containers.internal`. The server rejects requests sent to names it does not know, so
+        start it with `--allowed-host`. Without it, the agent gets the error `HTTP 421 Misdirected
+        Request`:
+
+        ```bash
+        cd /Users/<username>/example-project
+        firecrest-mcp --firecrest-url https://api.roihu.csc.fi/v1 --transport http --allowed-host host.containers.internal
+        ```
+
+        You do not need to forward the port. Start the container as usual:
+
+        ```bash
+        podman run <other options> <image> <agent command>
+        ```
+
+        Inside the container, add the FirecREST MCP Server and the CSC Documentation MCP Server to
+        the agent's MCP configuration. For Claude Code, start from
+        [`examples/claude-code/mcp-http.json`][example mcp-http] in the repository and change the
+        URL of `firecrest-roihu`:
+
+        ```json
+        {
+            "mcpServers": {
+                "firecrest-roihu": {
+                    "type": "http",
+                    "url": "http://host.containers.internal:8000/mcp"
+                },
+                "csc-docs": {
+                    "type": "http",
+                    "url": "https://mcp.docs.csc.fi"
+                }
+            }
+        }
+        ```
 
 === "Agent on the workstation"
 
