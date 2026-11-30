@@ -118,8 +118,8 @@ ssh -X <username>@roihu-gpu.csc.fi
 ```
 
 For more information on setting up X11 forwarding, see our
-[SSH instructions for Linux and macOS](../computing/connecting/ssh-unix.md)
-and [Windows](../computing/connecting/ssh-windows.md).
+[SSH instructions for Linux and macOS](../supercomputing/connecting/ssh-unix.md)
+and [Windows](../supercomputing/connecting/ssh-windows.md).
 
 Load the CUDA module:
 
