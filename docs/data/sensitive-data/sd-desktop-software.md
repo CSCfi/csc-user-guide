@@ -121,47 +121,6 @@ In this case the Data Gateway connection is not needed.
 In this case as well, the icon will be added to the desktop and the terminal environment will be updated.
 
 
-## Opening RStudio from virtual desktop
-
-After the installation step, to open R Studio for data analysis the following steps are required:
-
-1. Open the terminal.
-
-2. Launch RStudio with:
-
-    ```text
-    start-rstudio-server
-    ```
-
-![Access R-Studio](https://a3s.fi/docs-files/sensitive-data/SD_Desktop/Desktop_RStudio1.png)
-
-
-* This will return a URL and a service-specific password:
-
-    ```text
-    RStudio Server - Sensitive Data Desktop Edition
-    ---------------------------------------------------------------------------------------
-    Copy/Paste this URL into Firefox:
-
-    http://localhost:8787/
-
-    -----------------------------------------------------------------------------------------
-    Enter these at the RStudio Server sign-in screen
-    ----------------------------------------------------------------------------------------
-    Username: accountname  Password: Example23241232
-    ----------------------------------------------------------------------------------------
-    To stop RStudio Server: Ctrl+C
-    ```
-
-3.  Copy the URL and paste it in Firefox to open the R-Studio login page.
-4. Enter your username and password to access the server.
-
-!!! Note
-    Only files saved in the external volume are accessible to other project members using RStudio.
-
-![Access R-Studio](https://a3s.fi/docs-files/sensitive-data/SD_Desktop/Desktop_RStudio2.png)
-
-
 
 ## Customisation via Apptainer and Podman
 
