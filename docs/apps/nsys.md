@@ -11,7 +11,7 @@ catalog:
     - Roihu
 ---
 
-# nsys: Nvidia GPU and CPU profiler
+# nsys: NVIDIA GPU and CPU profiler
 
 ## Available
 
@@ -26,7 +26,7 @@ Usage is possible for both academic and commercial purposes.
 [NVIDIA Nsight Systems](https://developer.nvidia.com/nsight-systems) is a performance analysis tool for tracing GPU and CPU workloads.
 It enables the collection of a timeline of CUDA-related activities, including kernel execution, memory transfers,
 memory set and CUDA API calls and events or metrics for CUDA kernels.
-The tool is very useful for identifying the high-level bottlenecks, hotspots and
+The tool is very useful for identifying the high-level bottlenecks, hotspots, and
 for determining which kernels should be targeted for more detailed analysis and optimization
 with the [Nsight Compute](ncu.md) tool.
 
@@ -71,20 +71,55 @@ nsys stats profile.nsys-rep
 
 ### Analyzing the results in a GUI
 
-The profiling report (`.nsys-rep`) can be analyzed with the `nsys-ui` GUI.
+We recommend analyzing the profiling reports on your local workstation
+using a local installation of NVIDIA Nsight Systems. This provides
+a more responsive GUI, especially when analyzing large profiling reports.
+You do not need to have an NVIDIA GPU on your local workstation to view the reports.
 
-For the best performance and responsiveness of the GUI, aim to
-copy the report file to your local workstation and view it using a local
-installation of Nsight Systems. Make sure that your local installation is the
-same version as or newer than the version used on Roihu to collect the profiling data.
+First, check the version of Nsight Systems used to collect the profiling
+data on Roihu:
 
-Alternatively, you can use X11 forwarding ro run the GUI on Roihu.
+```bash
+nsys --version
+```
+
+Download and install [NVIDIA Nsight Systems](https://developer.nvidia.com/nsight-systems/get-started)
+on your local workstation. Use the same version as or a newer version
+than the one used to collect the profiling data.
+
+Copy the profiling report (`profile.nsys-rep`) from Roihu to your
+local workstation, for example by running the following command
+in a local terminal:
+
+```bash
+scp username@roihu-gpu.csc.fi:/scratch/project_2012345/username/profile.nsys-rep .
+```
+
+Replace the username and path with your own. For more information,
+see our [instructions for moving data](../data/moving/index.md).
+
+Open the downloaded report in the Nsight Systems GUI using
+**File > Open**, or launch the GUI from a local terminal
+if `nsys-ui` is available in your PATH:
+
+```bash
+nsys-ui profile.nsys-rep
+```
+
+### Lightweight analysis through X11 forwarding
+
+For short and lightweight analysis of small profiling reports,
+the GUI can be launched on a Roihu-GPU login node:
 
 First, connect to Roihu-GPU with X11 forwarding enabled:
 
 ```bash
-ssh -Y <username>@roihu-gpu.csc.fi
+ssh -X <username>@roihu-gpu.csc.fi
 ```
+
+For more information on setting up X11 forwarding, see our
+[SSH instructions for Linux and macOS](../computing/connecting/ssh-unix.md)
+and [Windows](../computing/connecting/ssh-windows.md).
 
 Load the CUDA module:
 
@@ -92,20 +127,12 @@ Load the CUDA module:
 module load cuda
 ```
 
-For short and light analysis on small profiling reports, the GUI can be launched on a login node:
+Start the GUI:
 
 ```bash
 nsys-ui profile.nsys-rep
 ```
 
-Longer analysis sessions and analysis of large profiling reports should be done on a compute node.
-To launch the GUI on an interactive GPU compute node, use:
+## More information
 
-```bash
-srun --account=project_2012345 --partition=gpuinteractive \
-     --time=00:30:00 --ntasks=1 --gres=gpu:gh200:1 \
-     --x11=first --pty nsys-ui profile.nsys-rep
-```
-
-Note that X11 forwarding can be slow, especially when working with large profiling reports.
-For a smoother experience, use a local installation of Nsight Systems.
+- [NVIDIA Nsight Systems main documentation](https://developer.nvidia.com/nsight-systems)
