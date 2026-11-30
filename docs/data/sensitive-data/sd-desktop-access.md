@@ -120,7 +120,15 @@ You can now disconnect the Data Gateway by clicking **Disconnect and sign out** 
 
 ### 5. Log out
 
-[Log out](sd-desktop-access-vm.md#log-out-from-virtual-desktop) from virtual desktop.
+1. Click **Power icon** in top right corner of the desktop. 
+2. Select **Power Off/Log out**, then select **Log Out**.
+3. In the confirmation window, select Log Out again.
+4. Select **Home** to return to SD Desktop home page. 
+
+This will close all applications and disconnect the work session. You can access the same desktop anytime after logging in to the services.
+![Log out from desktop](https://a3s.fi/docs-files/sensitive-data/SD_Desktop/Desktop_LogOut1.png)
+
+![Return to main view](https://a3s.fi/docs-files/sensitive-data/SD_Desktop/Desktop_LogOut2.png)
 
 ## Your next steps in this guide
 
