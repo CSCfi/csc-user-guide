@@ -1,5 +1,12 @@
 # Training & tutorials
 
+## Computing section in Docs CSC reorganized, 19.11.2026
+
+The _Computing_ section of Docs CSC has been renamed
+[_Supercomputing_](../../supercomputing/index.md), and
+[_Quantum computing_](../../quantum-computing/index.md) is now its own
+top-level section. Old links redirect automatically to the new locations.
+
 ## Finnish translation for Docs CSC, 27.4.2026
 
 CSC’s end user guides and tutorials portal Docs CSC got an automatic Finnish translation, powered by a large language model. With this requested feature, the goal is to ensure that Finnish-speaking users can access the same information as English-speaking users, with translations kept continuously up to date. The translation became a part of the existing Docs CSC service component on 27.04.2026. 
@@ -24,7 +31,7 @@ In order to streamline technical development for the Docs CSC platform, some vis
 ## New guide for working with large language models on CSC's supercomputers, 6.9.2024
 
 We have created a new [guide for working with large language models
-(LLMs) on CSC's supercomputers](../tutorials/ml-llm.md). The guide
+(LLMs) on CSC's supercomputers](../tutorials/ml-guide/llm.md). The guide
 discusses LLMs and GPU memory, fine-tuning and inference. The linked
 GitHub repository has examples for fine-tuning popular models on Puhti
 and Mahti. LUMI examples and more in-depth topics will be added later.
@@ -112,7 +119,7 @@ or onsite courses.
 
 ## Documentation on High-throughput computing and workflows updated, 6.6.2022
 
-Our documentation on [high-throughput computing and workflows](../../computing/running/throughput.md)
+Our documentation on [high-throughput computing and workflows](../../supercomputing/running/throughput.md)
 has been updated and extended. The page contains important instructions and
 guidelines on how to run workflows and tasks with heavy IO patterns in CSC's
 computing environment. By carefully selecting the most appropriate technology
@@ -126,7 +133,7 @@ you narrow down the most appropriate tools for your use case.
 Even experienced machine learning users might have a hard time taking the leap
 into the supercomputer environment as things work a bit differently than in the
 personal computing environment. We have now created [a guide to help people get
-started with doing machine learning at CSC](../tutorials/ml-starting.md). The
+started with doing machine learning at CSC](../tutorials/ml-guide/starting.md). The
 guide shows, step by step, how to get your codes and data to Puhti and running
 on GPUs.
 
@@ -148,10 +155,10 @@ A [tutorial on how to connect to databases on Rahti from CSC supercomputers](../
 
 ## New machine learning guide released, 20.12.2021
 
-Our [Machine learning guide](../tutorials/ml-guide.md) has been updated and
+Our [Machine learning guide](../tutorials/ml-guide/index.md) has been updated and
 expanded. It now includes subsections on:
 
-* [GPU-accelerated machine learning](../tutorials/gpu-ml.md)
-* [Data storage for machine learning](../tutorials/ml-data.md)
-* [Multi-GPU and multi-node machine learning](../tutorials/ml-multi.md)
-* [Hyperparameter search](../tutorials/hyperparameter_search.md)
+* [GPU-accelerated machine learning](../tutorials/ml-guide/gpu.md)
+* [Data storage for machine learning](../tutorials/ml-guide/data.md)
+* [Multi-GPU and multi-node machine learning](../tutorials/ml-guide/multi.md)
+* [Hyperparameter search](../tutorials/ml-guide/hyperparameter_search.md)

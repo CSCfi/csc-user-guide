@@ -59,13 +59,13 @@ On Roihu-GPU there is only a single module with a full set of
 packages. The module on Roihu-GPU has been renamed to `python-jax`.
 
 All modules are based on containers using Apptainer (previously known
-as Singularity). Wrapper scripts have been provided via [tykky](../computing/containers/tykky.md)
+as Singularity). Wrapper scripts have been provided via [tykky](../supercomputing/containers/tykky.md)
 so that common commands such as `python`, `python3`, `pip` and `pip3` and
 those provided by installed packages should work as normal.
 For other commands, you may need to prefix them with
 `apptainer_wrapper exec`. For more information, see [CSC's general
 instructions on how to run Apptainer
-containers](../computing/containers/overview.md#running-containers).
+containers](../supercomputing/containers/index.md#running-containers).
 
 
 ## Additional packages
@@ -81,7 +81,7 @@ servicedesk](../support/contact.md).
 
 If adding a few packages with `pip` is not enough, you can also build
 your own containers, for example by [extending CSC's machine learning
-containers](../computing/containers/overview.md#ml-containers).
+containers](../supercomputing/containers/index.md#ml-containers).
 
 ## License
 
@@ -125,18 +125,18 @@ module avail jax         # on LUMI
     Note that the login nodes are not intended for heavy computing,
     please use slurm batch jobs instead. See our [instructions on how
     to use the batch job
-    system](../computing/running/getting-started.md).
+    system](../supercomputing/running/index.md).
 
 !!! note
 
     Please **do not read a huge number of files from the shared file system**, use
     fast local disk or package your data into larger files instead! See the [Data
     storage section in our machine learning
-    guide](../support/tutorials/ml-data.md) for more details.
+    guide](../support/tutorials/ml-guide/data.md) for more details.
 
 ## More information
 
-- [CSC's Machine learning guide](../support/tutorials/ml-guide.md)
+- [CSC's Machine learning guide](../support/tutorials/ml-guide/index.md)
 - [JAX in LUMI Software Library](https://lumi-supercomputer.github.io/LUMI-EasyBuild-docs/j/jax/)
 - [JAX GitHub page](https://github.com/google/jax)
 - [JAX reference documentation](https://jax.readthedocs.io/en/latest/)

@@ -10,6 +10,9 @@ docs_dir: !ENV [DOCS_DIR, "docs"]
 
 extra:
   environment: !ENV [PROPERDOCS_ENV, "preview"]
+
+  short_description: User guides and tutorials
+
   announcement: # An announcement shown below the header
     icon:
       name: material/coffee # Choose one (emojis not supported) from here https://jaywhj.github.io/mkdocs-materialx/reference/icons-emojis.html#search
@@ -18,6 +21,7 @@ extra:
     content: |- # Make sure to also update the translation in mkdocs_fi.yml
       <p>Welcome to our weekly research support coffee hour on Zoom! <a href="https://csc.fi/en/training-calendar/csc-research-support-coffee-every-wednesday-at-1400-finnish-time-2-2/" target="_blank">Click here for more information.</a></p>
     visible: false
+
   landing_banner:
     path: https://a3s.fi/docs-files/banners/ # Put the image file in this bucket; Don't touch this value.
     image: roihu-new.png
@@ -26,26 +30,67 @@ extra:
     description: |-
       Roihu is CSC's national supercomputer, replacing the retired Puhti and Mahti systems and offering enhanced performance and capabilities.
     visible: true
+
+  alternate:
+    - name: In English
+      link: /
+      lang: en
+    - name: Suomeksi (tekoäly)
+      link: /fi/
+      lang: fi
+
+  header_sites:
+    parent:
+      name: csc.fi
+      topic: Company site
+      link: https://www.csc.fi/
+    tabs:
+      - name: Services for research
+        link: https://research.csc.fi/
+      - topic: User guides
+        local: true
+      - name: MyCSC
+        topic: User portal
+        link: https://my.csc.fi/
+
+  footer_columns:
+    contact_information:
+      full_name: CSC – IT CENTER FOR SCIENCE LTD.
+      mail_address: P.O. Box 405, 02101 Espoo
+      phone:
+        text: (09) 457 2001 (switchboard)
+        number: "+35894572001"
+      info:
+        text: Detailed contact information at CSC.fi
+        link: https://www.csc.fi/about-us/contact-information/
+    customer_service:
+      open_hours: Open weekdays from 8:30 till 16:00
+      contact_form: https://research.csc.fi/support
+      contact_email: servicedesk@csc.fi
+      phone:
+        text: (09) 457 2821
+        number: "+35894572821"
+    info:
+      maintenance_breaks: https://research.csc.fi/service-breaks/
+
   analytics:
-    provider: custom
+    provider: matomo
     matomo_site_id: !ENV [MATOMO_SITE_ID, ""]
     matomo_url: !ENV [MATOMO_URL, ""]
     feedback:
       title: Do you find this page useful?
       ratings:
         - name: "Yes"
-          type: Positive
-          description: Yes! I do find this page useful.
+          icon: material/thumb-up
+          data: 1
           note: >-
             Thank you for your feedback!
         - name: "No"
-          type: Negative
-          description: No! This page needs to be improved.
+          icon: material/thumb-down
+          data: -1
           note: >-
             Thank you! Your feedback is appreciated.
-      exclude:
-        - ref.md
-  short_description: User guides and tutorials
+
   social:
     - icon: material/github
       link: https://github.com/CSCfi/
@@ -57,13 +102,6 @@ extra:
       link: https://www.facebook.com/CSCfi/
     - icon: material/youtube
       link: https://www.youtube.com/c/CSCfi
-  alternate:
-    - name: In English
-      link: /
-      lang: en
-    - name: Suomeksi (tekoäly)
-      link: /fi/
-      lang: fi
 
 hooks:
   - hooks/catalog.py
@@ -119,25 +157,99 @@ plugins:
       "support/tutorials/user-spack.md": "support/tutorials/roihu-user-spack.md"
       "support/tutorials/biojobs-on-puhti.md": "support/tutorials/biojobs-on-roihu.md"
       "computing/allas.md": "data/Allas/allas-roihu.md"
-      "computing/roihu-disk.md": "computing/disk.md"
-      "computing/containers/creating.md": "computing/containers/overview.md"
-      "computing/containers/run-existing.md": "computing/containers/overview.md"
+      "computing/roihu-disk.md": "supercomputing/disk.md"
+      "computing/containers/creating.md": "supercomputing/containers/index.md"
+      "computing/containers/run-existing.md": "supercomputing/containers/index.md"
       "apps/bioconda.md": "support/tutorials/bioconda-tutorial.md"
       "support/tutorials/snakemake-puhti.md": "apps/snakemake.md"
       "support/tutorials/julia.md": "apps/julia.md#running-julia-batch-jobs-on-csc-clusters"
       "support/tutorials/nextflow-tutorial.md": "apps/nextflow.md"
       "computing/running/fireworks.md": "apps/fireworks.md"
+      "computing/quantum-computing/overview.md": "quantum-computing/index.md"
+      "computing/quantum-computing/access.md": "quantum-computing/access.md"
+      "computing/quantum-computing/devices/overview.md": "quantum-computing/devices/index.md"
+      "computing/quantum-computing/devices/q20.md": "quantum-computing/devices/q20.md"
+      "computing/quantum-computing/devices/q50.md": "quantum-computing/devices/q50.md"
+      "computing/quantum-computing/devices/vlq.md": "quantum-computing/devices/vlq.md"
+      "computing/quantum-computing/running-quantum-jobs/overview.md": "quantum-computing/running-quantum-jobs/index.md"
+      "computing/quantum-computing/running-quantum-jobs/circuit-job.md": "quantum-computing/running-quantum-jobs/circuit-job.md"
+      "computing/quantum-computing/running-quantum-jobs/pulse-job.md": "quantum-computing/running-quantum-jobs/pulse-job.md"
+      "computing/quantum-computing/running-quantum-jobs/access-models/batch.md": "quantum-computing/running-quantum-jobs/access-models/batch.md"
+      "computing/quantum-computing/running-quantum-jobs/access-models/srun.md": "quantum-computing/running-quantum-jobs/access-models/srun.md"
+      "computing/quantum-computing/running-quantum-jobs/access-models/jupyter-notebook.md": "quantum-computing/running-quantum-jobs/access-models/jupyter-notebook.md"
+      # computing/ was renamed to supercomputing/
+      "computing/ai-tools/agent-env.md": "supercomputing/ai-tools/agent-env.md"
+      "computing/ai-tools/csc-skills.md": "supercomputing/ai-tools/csc-skills.md"
+      "computing/ai-tools/docs-mcp.md": "supercomputing/ai-tools/docs-mcp.md"
+      "computing/ai-tools/index.md": "supercomputing/ai-tools/index.md"
+      "computing/allas-in-roihu.md": "supercomputing/allas-in-roihu.md"
+      "computing/available-systems.md": "supercomputing/available-systems.md"
+      "computing/compiling-lumi.md": "supercomputing/compiling-lumi.md"
+      "computing/compiling-roihu.md": "supercomputing/compiling-roihu.md"
+      "computing/connecting/index.md": "supercomputing/connecting/index.md"
+      "computing/connecting/ssh-keys.md": "supercomputing/connecting/ssh-keys.md"
+      "computing/connecting/ssh-unix.md": "supercomputing/connecting/ssh-unix.md"
+      "computing/connecting/ssh-windows.md": "supercomputing/connecting/ssh-windows.md"
+      "computing/containers/examples.md": "supercomputing/containers/examples.md"
+      "computing/containers/lumi.md": "supercomputing/containers/lumi.md"
+      "computing/containers/overview.md": "supercomputing/containers/index.md"
+      "computing/containers/tykky.md": "supercomputing/containers/tykky.md"
+      "computing/debugging.md": "supercomputing/debugging.md"
+      "computing/disk.md": "supercomputing/disk.md"
+      "computing/firecrest/connecting.md": "supercomputing/firecrest/connecting.md"
+      "computing/firecrest/data-transfer-s3.md": "supercomputing/firecrest/data-transfer-s3.md"
+      "computing/firecrest/index.md": "supercomputing/firecrest/index.md"
+      "computing/firecrest/pyfirecrest.md": "supercomputing/firecrest/pyfirecrest.md"
+      "computing/hpc-billing.md": "supercomputing/hpc-billing.md"
+      "computing/hpc-libraries.md": "supercomputing/hpc-libraries.md"
+      "computing/index.md": "supercomputing/index.md"
+      "computing/installing.md": "supercomputing/installing.md"
+      "computing/lustre.md": "supercomputing/lustre.md"
+      "computing/modules.md": "supercomputing/modules.md"
+      "computing/performance.md": "supercomputing/performance.md"
+      "computing/roihu-dataset-project.md": "supercomputing/roihu-dataset-project.md"
+      "computing/running/array-jobs.md": "supercomputing/running/array-jobs.md"
+      "computing/running/batch-job-partitions.md": "supercomputing/running/batch-job-partitions.md"
+      "computing/running/creating-job-scripts-roihu.md": "supercomputing/running/creating-job-scripts-roihu.md"
+      "computing/running/example-job-scripts-roihu.md": "supercomputing/running/example-job-scripts-roihu.md"
+      "computing/running/getting-started.md": "supercomputing/running/index.md"
+      "computing/running/interactive-usage.md": "supercomputing/running/interactive-usage.md"
+      "computing/running/performance-checklist.md": "supercomputing/running/performance-checklist.md"
+      "computing/running/submitting-jobs-across-architectures.md": "supercomputing/running/submitting-jobs-across-architectures.md"
+      "computing/running/submitting-jobs.md": "supercomputing/running/submitting-jobs.md"
+      "computing/running/throughput.md": "supercomputing/running/throughput.md"
+      "computing/systems-roihu.md": "supercomputing/systems-roihu.md"
+      "computing/usage-policy.md": "supercomputing/usage-policy.md"
+      "computing/webinterface/accelerated-visualization.md": "supercomputing/webinterface/accelerated-visualization.md"
+      "computing/webinterface/apps.md": "supercomputing/webinterface/apps.md"
+      "computing/webinterface/connecting.md": "supercomputing/webinterface/connecting.md"
+      "computing/webinterface/desktop.md": "supercomputing/webinterface/desktop.md"
+      "computing/webinterface/file-browser.md": "supercomputing/webinterface/file-browser.md"
+      "computing/webinterface/index.md": "supercomputing/webinterface/index.md"
+      "computing/webinterface/job-composer.md": "supercomputing/webinterface/job-composer.md"
+      "computing/webinterface/julia-on-jupyter.md": "supercomputing/webinterface/julia-on-jupyter.md"
+      "computing/webinterface/jupyter-for-courses.md": "supercomputing/webinterface/jupyter-for-courses.md"
+      "computing/webinterface/jupyter.md": "supercomputing/webinterface/jupyter.md"
+      "computing/webinterface/marimo.md": "supercomputing/webinterface/marimo.md"
+      "computing/webinterface/matlab.md": "supercomputing/webinterface/matlab.md"
+      "computing/webinterface/mlflow.md": "supercomputing/webinterface/mlflow.md"
+      "computing/webinterface/project-view.md": "supercomputing/webinterface/project-view.md"
+      "computing/webinterface/r-jupyter.md": "supercomputing/webinterface/r-jupyter.md"
+      "computing/webinterface/rstudio.md": "supercomputing/webinterface/rstudio.md"
+      "computing/webinterface/shell.md": "supercomputing/webinterface/shell.md"
+      "computing/webinterface/tensorboard.md": "supercomputing/webinterface/tensorboard.md"
+      "computing/webinterface/vscode.md": "supercomputing/webinterface/vscode.md"
       # deprecation:
       "apps/nomachine.md": "support/faq/deprecated-apps.md"
       "apps/materialsstudio.md": "support/faq/deprecated-apps.md"
       "apps/discovery-studio.md": "support/faq/deprecated-apps.md"
       "apps/nvprof.md": "apps/nsys.md"
-      "apps/ddt.md": "computing/debugging.md"
-      "apps/itac.md": "computing/performance.md"
-      "apps/vtune.md": "computing/performance.md"
-      "computing/systems-puhti.md": "computing/available-systems.md"
-      "computing/systems-mahti.md": "computing/available-systems.md"
-      "computing/lumi-vs-mahti.md": "computing/available-systems.md"
+      "apps/ddt.md": "supercomputing/debugging.md"
+      "apps/itac.md": "supercomputing/performance.md"
+      "apps/vtune.md": "supercomputing/performance.md"
+      "computing/systems-puhti.md": "supercomputing/available-systems.md"
+      "computing/systems-mahti.md": "supercomputing/available-systems.md"
+      "computing/lumi-vs-mahti.md": "supercomputing/available-systems.md"
       "accounts/fmi.md": "accounts/index.md"
       "data/kaivos/kaivos-account.md": "data/kaivos/index.md"
       "data/kaivos/kaivos_batch_job.md": "data/kaivos/index.md"
@@ -156,7 +268,7 @@ plugins:
       "cloud/csc_notebooks/guide_for_students.md": "cloud/noppe/guide_for_students.md"
       "cloud/csc_notebooks/guide_for_teachers.md": "cloud/noppe/guide_for_teachers.md"
       "cloud/csc_notebooks/index.md": "cloud/noppe/index.md"
-      "computing/overview.md": "computing/index.md"
+      "computing/overview.md": "supercomputing/index.md"
       "cloud/concepts.md": "cloud/index.md"
       "apps/alpha.md": "apps/index.md"
       "apps/by_system.md": "apps/by_availability.md"
@@ -171,6 +283,14 @@ plugins:
       "computing/pdb.md": "apps/pdb.md"
       "data/Allas/allas-examples.md": "data/Allas/allas-roihu.md"
       "data/sensitive-data/single-register-submission.md": "data/sensitive-data/sd-use-case-secondary-use-data-controller.md"
+      "support/tutorials/ml-container-extend.md": "support/tutorials/ml-guide/container-extend.md"
+      "support/tutorials/ml-data.md": "support/tutorials/ml-guide/data.md"
+      "support/tutorials/gpu-ml.md": "support/tutorials/ml-guide/gpu.md"
+      "support/tutorials/hyperparameter_search.md": "support/tutorials/ml-guide/hyperparameter_search.md"
+      "support/tutorials/ml-llm.md": "support/tutorials/ml-guide/llm.md"
+      "support/tutorials/ml-multi.md": "support/tutorials/ml-guide/multi.md"
+      "support/tutorials/ml-starting.md": "support/tutorials/ml-guide/starting.md"
+      "support/tutorials/ml-workflows.md": "support/tutorials/ml-guide/workflows.md"
       # files moved to Allas:
       # (note the '<filename>.<original extension>.md' hack, as these are not Markdown files)
       "data/sensitive-data/federated-ega-pricing.pdf.md": "https://a3s.fi/docs-files/sensitive-data/PDF_instructions/federated-ega-pricing.pdf"
@@ -185,59 +305,66 @@ plugins:
       # for convenience:
       "glossary.md": "support/glossary.md"
       "archives.md": "support/contact.md#archives"
-      "roihu.md": "computing/systems-roihu.md"
+      "roihu.md": "supercomputing/systems-roihu.md"
       "mahti-nvme-2025.md": "support/wn/comp-new.md#new-small-partition-with-high-performance-nvme-storage-on-mahti-1322025"
       # Pouta
       "cloud/pouta/accounting.md": "cloud/pouta/vm-flavors-and-billing.md"
       # Quantum
-      "computing/quantum-computing/helmi/helmi-projects.md": "computing/quantum-computing/overview.md"
-      "computing/quantum-computing/helmi/helmi-from-lumi.md": "computing/quantum-computing/access.md"
-      "computing/quantum-computing/helmi/first-quantum-job.md": "computing/quantum-computing/first-quantum-job.md"
-      "computing/quantum-computing/helmi/helmi-specs.md": "computing/quantum-computing/devices/overview.md"
-      "computing/quantum-computing/helmi/fiqci-partition.md": "computing/quantum-computing/fiqci-partition.md"
-      "computing/quantum-computing/helmi/running-on-helmi.md": "computing/quantum-computing/running-quantum-jobs.md"
-      "computing/quantum-computing/kvasi/kvasi-billing.md": "computing/quantum-computing/overview.md"
-      "computing/quantum-computing/kvasi/kvasi.md": "computing/quantum-computing/overview.md"
-      "support/tutorials/singularity-scratch.md": "computing/containers/overview.md"
-      "support/tutorials/gabedit_gaussian.md": "apps/gaussian.md"
-      "computing/quantum-computing/projects.md": "computing/quantum-computing/overview.md"
-      "computing/quantum-computing/specs.md": "computing/quantum-computing/devices/overview.md"
+      "computing/quantum-computing/running-quantum-jobs.md": "quantum-computing/running-quantum-jobs/index.md"
+      "computing/quantum-computing/helmi/first-quantum-job.md": "quantum-computing/running-quantum-jobs/circuit-job.md"
+      "computing/quantum-computing/helmi/running-on-helmi.md": "quantum-computing/running-quantum-jobs/index.md"
+      "computing/quantum-computing/first-quantum-job.md": "quantum-computing/running-quantum-jobs/circuit-job.md"
+      "computing/quantum-computing/pulse-level-access.md": "quantum-computing/running-quantum-jobs/pulse-job.md"
+      "computing/quantum-computing/fiqci-partition.md": "quantum-computing/index.md"
+      "computing/quantum-computing/helmi/helmi-projects.md": "quantum-computing/index.md"
+      "computing/quantum-computing/helmi/helmi-from-lumi.md": "quantum-computing/access.md"
+      "computing/quantum-computing/helmi/helmi-specs.md": "quantum-computing/devices/index.md"
+      "computing/quantum-computing/helmi/fiqci-partition.md": "quantum-computing/index.md"
+      "computing/quantum-computing/kvasi/kvasi-billing.md": "quantum-computing/index.md"
+      "computing/quantum-computing/kvasi/kvasi.md": "quantum-computing/index.md"
+      "support/tutorials/singularity-scratch.md": "supercomputing/containers/index.md"
+      "support/tutorials/gabedit_gaussian.md": "support/tutorials/avogadro2-gaussian-orca.md"
+      "computing/quantum-computing/projects.md": "quantum-computing/index.md"
+      "computing/quantum-computing/specs.md": "quantum-computing/devices/index.md"
 
 markdown_extensions:
-  - md_in_html
-  - footnotes
-  - admonition
-  - abbr
-  - attr_list
-  - def_list
-  - pymdownx.details
-  - pymdownx.blocks.caption
-  - pymdownx.tabbed:
-      alternate_style: true
-      slugify: !!python/object/apply:pymdownx.slugs.slugify
-        kwds:
-          case: lower
-  - pymdownx.snippets:
-      base_path:
-        - includes/snippets
-        - docs/data/sensitive-data
-      auto_append:
-        - glossaries/hpc.md
-        - glossaries/cloud.md
-  - pymdownx.superfences:
-      custom_fences:
-        - name: mermaid
-          class: mermaid
-          format: !!python/name:pymdownx.superfences.fence_code_format
-  - pymdownx.highlight:
-      use_pygments: true
-      pygments_lang_class: true
-      anchor_linenums: true
-      line_spans: __span
-  - pymdownx.inlinehilite
-  - pymdownx.emoji:
-      emoji_index: !!python/name:material.extensions.emoji.twemoji
-      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  toc:
+    permalink: true
+    permalink_title: Link to this heading
+  md_in_html: {}
+  footnotes: {}
+  admonition: {}
+  abbr: {}
+  attr_list: {}
+  def_list: {}
+  pymdownx.details: {}
+  pymdownx.blocks.caption: {}
+  pymdownx.tabbed:
+    alternate_style: true
+    slugify: !!python/object/apply:pymdownx.slugs.slugify
+      kwds:
+        case: lower
+  pymdownx.snippets:
+    base_path:
+      - includes/snippets
+      - docs/data/sensitive-data
+    auto_append:
+      - glossaries/hpc.md
+      - glossaries/cloud.md
+  pymdownx.superfences:
+    custom_fences:
+      - name: mermaid
+        class: mermaid
+        format: !!python/name:pymdownx.superfences.fence_code_format
+  pymdownx.highlight:
+    use_pygments: true
+    pygments_lang_class: true
+    anchor_linenums: true
+    line_spans: __span
+  pymdownx.inlinehilite: {}
+  pymdownx.emoji:
+    emoji_index: !!python/name:material.extensions.emoji.twemoji
+    emoji_generator: !!python/name:material.extensions.emoji.to_svg
 
 theme:
   name: materialx
@@ -306,11 +433,11 @@ not_in_nav: |
   # Accounts
   /accounts/how-to-access-mahti-large-partition.md
 
-  # Computing
-  /computing/allas-in-roihu.md
-  /computing/lumi-vs-mahti.md
-  /computing/running/array-jobs.md
-  /computing/webinterface/job-composer.md
+  # Supercomputing
+  /supercomputing/allas-in-roihu.md
+  /supercomputing/lumi-vs-mahti.md
+  /supercomputing/running/array-jobs.md
+  /supercomputing/webinterface/job-composer.md
 
   # Cloud Services
   /cloud/pouta/ePouta-access.md
@@ -369,6 +496,7 @@ not_in_nav: |
   /support/tutorials/*.md
   /support/tutorials/env-guide/*.md
   /support/tutorials/gis/*.md
+  /support/tutorials/ml-guide/*.md
   !/support/tutorials/index.md
 
   # Training material
@@ -403,6 +531,7 @@ not_in_nav: |
   /support/glossary.md
   /support/support-howto.md
   /support/translation.md
+  /support/visitor-statistics.md
 
 # /ref.md is visible in preview and staging builds:
 exclude_docs: |
