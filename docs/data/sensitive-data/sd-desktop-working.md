@@ -36,10 +36,6 @@ Linux is an open-source operating system, meaning it is free to use, and its cod
 
 *Benefits*: Linux is very stable and less likely to crash, making it ideal for long or intensive computing tasks.
 
-Below is an image showing the basic functions of a virtual desktop. Click the image to open it in a new window.
-
-[![Virtual desktop](https://a3s.fi/docs-files/sensitive-data/SD_Desktop/Desktop_Overview.png)](https://a3s.fi/docs-files/sensitive-data/SD_Desktop/Desktop_Overview.png){ target="_blank" }
-
 
 ## 2. Storage locations in SD Desktop (Important!)
 
