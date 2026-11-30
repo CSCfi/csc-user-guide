@@ -33,14 +33,16 @@ Free to use and open source.
 
 ## Available
 
-Available in Roihu-CPU.
+* Roihu-CPU: 2026.11.26, via the `bio-apps` module.
 
 ## Usage
 
-To use the `chipster_genomes` tool you must first run the set-up command:
+Chipster_genomes is part of the [bio-apps](bio-apps.md) collection on Roihu. To use
+it, load the bio-apps module tree and then the chipster-genomes module:
 
 ```bash
-module load chipster_genomes
+module load bio-apps/v202603
+module load chipster-genomes/2026.11.26
 ```
 
 After that, you can use the `chipster_genomes` command. This command needs two parameters:
