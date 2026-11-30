@@ -203,14 +203,14 @@ access the files you mount into the container, and not your token or other crede
 
         ```bash
         cd /home/<username>/example-project
-        firecrest-mcp --firecrest-url https://api.roihu.csc.fi/v1 --transport http
+        firecrest-mcp --firecrest-url https://api.roihu.csc.fi/v1 --transport http --port 8001
         ```
 
-        The server only listens on the workstation's `127.0.0.1:8000`, so forward its port into
+        The server only listens on the workstation's `127.0.0.1:8001`, so forward its port into
         the container:
 
         ```bash
-        podman run --network pasta:-T,8000 <other options> <image> <agent command>
+        podman run --network pasta:-T,8001 <other options> <image> <agent command>
         ```
 
         Inside the container, add the FirecREST MCP Server and the CSC Documentation MCP Server to
@@ -222,7 +222,7 @@ access the files you mount into the container, and not your token or other crede
             "mcpServers": {
                 "firecrest-roihu": {
                     "type": "http",
-                    "url": "http://127.0.0.1:8000/mcp"
+                    "url": "http://127.0.0.1:8001/mcp"
                 },
                 "csc-docs": {
                     "type": "http",
@@ -245,7 +245,7 @@ access the files you mount into the container, and not your token or other crede
 
         ```bash
         cd /Users/<username>/example-project
-        firecrest-mcp --firecrest-url https://api.roihu.csc.fi/v1 --transport http --allowed-host host.containers.internal
+        firecrest-mcp --firecrest-url https://api.roihu.csc.fi/v1 --transport http --port 8001 --allowed-host host.containers.internal
         ```
 
         You do not need to forward the port. Start the container as usual:
@@ -264,7 +264,7 @@ access the files you mount into the container, and not your token or other crede
             "mcpServers": {
                 "firecrest-roihu": {
                     "type": "http",
-                    "url": "http://host.containers.internal:8000/mcp"
+                    "url": "http://host.containers.internal:8001/mcp"
                 },
                 "csc-docs": {
                     "type": "http",
@@ -326,7 +326,7 @@ and the path of the file:
 
 ```bash
 cd /Users/<username>/example-project
-firecrest-mcp --firecrest-url https://api.roihu.csc.fi/v1 --config ~/.firecrest-mcp/example-project.toml --transport http
+firecrest-mcp --firecrest-url https://api.roihu.csc.fi/v1 --config ~/.firecrest-mcp/example-project.toml --transport http --port 8001
 ```
 
 With `--config`, the server ignores `.firecrest-mcp.toml` in the project. Relative paths in
