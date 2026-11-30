@@ -4,7 +4,7 @@
 
 
 - [1. Overview](#1-overview)
-- [2. Key features and limitations](#2-key-features-amd-limitations)
+- [2. Key features and limitations](#2-key-features-and-limitations)
 - [3. Your next steps in this guide](#3-your-next-steps-in-this-guide)
 
 
