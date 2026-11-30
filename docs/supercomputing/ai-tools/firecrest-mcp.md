@@ -38,7 +38,8 @@ agent could do anything that you can do on Roihu, and its processes run on login
 shared with other users (see the [rules for using AI agents on Roihu][AI agent policy]). With the
 server, the agent does not get SSH access to Roihu. It can only use the tools that the server
 offers. A config file in your local project, `.firecrest-mcp.toml`, sets which paths, project
-accounts and partitions these tools accept. On this page, "the config" means this file. See
+accounts and partitions these tools accept. On this page, "the config" refers to
+`.firecrest-mcp.toml`. See
 [What the server protects against](#what-the-server-protects-against) and
 [what it does not protect against](#what-the-server-does-not-protect-against).
 
@@ -164,6 +165,16 @@ The keys are explained in [Project config](#project-config).
 
 We recommend running the agent in a container and the server outside it. The agent can then only
 access the files you mount into the container, and not your token or other credentials.
+
+!!! tip "Tools for running agents in containers"
+    [moat](https://github.com/AaltoRSE/moat), developed by
+    [Aalto Research Software Engineers](https://scicomp.aalto.fi/rse/), is a command line tool
+    that runs any agent in an Apptainer or Docker container with only the directories you choose
+    mounted. moat is still under development, but we have tried it out and it seems to work.
+
+    Some companies shipping coding agents also provide their own container solutions, for example
+    [Docker Sandboxes](https://docs.docker.com/ai/sandboxes/get-started/) and
+    [Claude Code development containers](https://code.claude.com/docs/en/devcontainer).
 
 === "Agent in a container (recommended)"
 
@@ -348,8 +359,7 @@ The server never sends or overwrites the token file, the config file or the proj
 the agent can send any other file in `local_paths` to Roihu and overwrite it with `download`.
 
 Paths on Roihu must be absolute and must not contain `..`, spaces, quotes, backticks or any of the
-characters `\;&|<>()$`. The tools refuse such paths, because FirecREST puts paths into shell
-commands.
+characters `\;&|<>()$`.
 
 `submit` always passes the account and the partition to Slurm, and they override the `#SBATCH`
 lines in the job script. If the agent does not give an account or a partition, the default is used.
@@ -370,7 +380,7 @@ The checks in the server and the config prevent, for example, the following:
 | The agent deletes files outside your project directory on Roihu with the file tools | File tools only accept paths in `remote_paths` |
 | The agent uploads private files, such as SSH keys | `upload` only accepts paths in `local_paths`, and never sends the token, the config or the project's `.git/` |
 | A job is billed to the wrong project | `submit` always passes an account from `accounts` |
-| The agent submits a job to a partition outside the configured list | `submit` only uses partitions from `partitions` |
+| The agent submits a large job before the code is tested | `submit` only uses partitions from `partitions` |
 | The agent cancels another user's jobs | Job tools only work on your own jobs |
 | The agent shares files with the wrong group | `chgrp` only sets groups from `groups` |
 
