@@ -15,25 +15,33 @@ No technical experience is required to work with it, but while Windows is design
 The guide below provides clear instructions to help you get comfortable with both Linux and the SD Desktop’s security setup:
 
 
-- [Introduction to Linux and virtual desktop](sd-desktop-working.md#introduction-to-linux-and-virtual-desktop)
-- [Storage locations in SD Desktop (Important!)](sd-desktop-working.md#storage-locations-in-sd-desktop-important)
-- [Virtual desktop resolution](sd-desktop-working.md#virtual-desktop-resolution)
-- [Copy-paste from your laptop to virtual desktop](sd-desktop-working.md#copy-paste-from-your-laptop-to-virtual-desktop)
-- [Security-related features and limitations](sd-desktop-working.md#security-related-features-and-limitations)
-- [Default software available in SD Desktop](sd-desktop-working.md#default-software-available-in-sd-desktop)
+- [1. Introduction to Linux and virtual desktop](1-sd-desktop-working.md#introduction-to-linux-and-virtual-desktop)
+- [2. Storage locations in SD Desktop (Important!)](2-sd-desktop-working.md#storage-locations-in-sd-desktop-important)
+- [3. Virtual desktop resolution](3-sd-desktop-working.md#virtual-desktop-resolution)
+- [4. Copy-paste from your laptop to virtual desktop](4-sd-desktop-working.md#copy-paste-from-your-laptop-to-virtual-desktop)
+- [5. Security-related features and limitations](5-d-desktop-working.md#security-related-features-and-limitations)
+- [6. Default software available in SD Desktop](6-sd-desktop-working.md#default-software-available-in-sd-desktop)
 
 
 
-## Introduction to Linux and virtual desktop
+## 1. Introduction to Linux and virtual desktop
 
 <iframe width="280" height="155" srcdoc="https://www.youtube.com/embed/r0S1NNN2eQs" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-Linux is another type of operating system, similar to Windows or macOS, but often used in research because it is stable and secure.
+Linux is an open-source operating system, meaning it is free to use, and its code is openly available for people to view and modify. It's commonly used in many research applications due to its stability, security and flexibility.
 
-Linux may look a bit different from Windows, but you will still find familiar things such as folders, files, and menus. In SD Desktop, the main menu is in the top-left corner, where you can open all available applications. Instead of drives like C: or D:, Linux uses a simple folder structure that starts with /. Linux is reliable and rarely crashes, making it a great choice for long‑running or data‑intensive tasks.
+*Look and feel*: Linux may look slightly different from Windows, depending on the “desktop environment” used. But don’t worry – it still has familiar elements like windows folders and menus. You will find the main menu at the top left corner, where you can access all available software.
+
+*File structure*: Instead of “My Documents” or drives labeled C: or D:, Linux has a different way of organising files. The main directory starts with /, and you’ll see folders like /home for your personal files.
+
+*Benefits*: Linux is very stable and less likely to crash, making it ideal for long or intensive computing tasks.
+
+Below is an image showing the basic functions of a virtual desktop. Click the image to open it in a new window.
+
+[![Virtual desktop](https://a3s.fi/docs-files/sensitive-data/SD_Desktop/Desktop_Overview.png)](https://a3s.fi/docs-files/sensitive-data/SD_Desktop/Desktop_Overview.png){ target="_blank" }
 
 
-## Storage locations in SD Desktop (Important!)
+## 2. Storage locations in SD Desktop (Important!)
 
 When you log in to the virtual desktop (Linux Ubuntu operating system), you will see several icons on the left navigation bar, this include several storage locations. Each one works differently, so it’s important to know where to save your research data.
 
@@ -51,7 +59,7 @@ Below is an image showing the basic functions of a virtual desktop. Click the im
 
 [![Virtual desktop](https://a3s.fi/docs-files/sensitive-data/SD_Desktop/Desktop_Overview.png)](https://a3s.fi/docs-files/sensitive-data/SD_Desktop/Desktop_Overview.png)
 
-## Virtual desktop resolution
+## 3. Virtual desktop resolution
 
 If you switch between different laptops or use external monitors, the virtual desktop may not always display correctly. In those cases, adjusting the screen resolution can quickly restore a usable view:
 
@@ -65,7 +73,7 @@ If you switch between different laptops or use external monitors, the virtual de
 
 5. Click Apply and select Keep Changes, or simply wait for the system to revert automatically if the setting is not supported.
 
-## Copy-paste from your laptop to virtual desktop
+## 4. Copy-paste from your laptop to virtual desktop
 
 The copy-paste function from your computer/laptop to your virtual desktop is limited for security reasons. However it is possible to copy-paste text with Clipboard. Copy-paste works only in one direction: from your computer to virtual desktop.
 
@@ -83,7 +91,7 @@ The copy-paste function from your computer/laptop to your virtual desktop is lim
 *Appearance of the Clipboard (Guacamole tools) may vary a bit depending on browser and local operating system.*
 
 
-## Security-related features and limitations
+## 5. Security-related features and limitations
 
 SD Desktop is a secure environment designed specifically for analysing sensitive data and some features may work differently than a regular computer. For each of these features, a specific step-by-step guide is available. If you are using the service for the first time, reviewing these guides will help you become familiar with how everything works.
 
@@ -105,7 +113,7 @@ SD Desktop is a secure environment designed specifically for analysing sensitive
 
 
 
-## Default software available in SD Desktop
+## 6. Default software available in SD Desktop
 
 You can use the virtual desktop like a regular computer, with access to pre‑installed tools such as office apps, image viewers, media players, and Jupyter Notebooks. A terminal is also available for command‑line work. Below is a selection of the most commonly included tools (the exact list may vary by desktop option).
 
