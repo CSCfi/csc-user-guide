@@ -71,7 +71,7 @@ You can choose other programs for the different steps, for example:
 
 * `-S` sequence search: `diamond` (default), `diamond_ultra_sens`, `blastp`, `mmseqs`
 * `-A` alignment: `famsa` (default), `mafft`, `muscle`
-* `-T` gene trees: `fasttree` (default), `fasttree_fastest`, `raxml`, `raxml-ng`,
+* `-T` gene trees: `fasttree` (default), `fasttree_fastest`, `raxml`,
   `iqtree3`
 
 For more than about 100 species, run OrthoFinder first on a core set of species and
