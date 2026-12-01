@@ -32,8 +32,6 @@ Below is an image showing the basic functions of a virtual desktop. Click the im
 
     ---
 
-    
-    
     * **Shared file access for team members:** All CSC project members can access the virtual desktop. Files saved in the shared directory or external volume are available to others, enabling safe collaboration.
 
     * **The virtual desktop is completely isolated from the internet**. You can open a browser, but cannot access websites or online repositories, reducing security risks.
