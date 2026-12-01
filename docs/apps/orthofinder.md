@@ -60,7 +60,7 @@ This writes the filtered files to `proteomes/primary_transcripts/`.
 orthofinder -f proteomes/ -t 16 -a 4
 ```
 
-`-t` sets the number of threads for the sequence searches and `-a` the number of
+The `-t` option sets the number of threads for the sequence searches and `-a` the number of
 threads for the analysis steps. The results are written to
 `proteomes/OrthoFinder/Results_<date>`, unless you give another directory with `-o`.
 The main orthogroup file is `Orthogroups/Orthogroups.tsv`; see the

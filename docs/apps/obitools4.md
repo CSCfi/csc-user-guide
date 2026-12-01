@@ -52,7 +52,7 @@ obimultiplex -s ngsfilter.txt -u unidentified.fastq paired.fastq > assigned.fast
 obiuniq -m sample assigned.fastq > unique.fasta
 ```
 
-`ngsfilter.txt` describes the samples, with the tags and primers of each PCR. The
+The file `ngsfilter.txt` describes the samples, with the tags and primers of each PCR. The
 reads that `obimultiplex` can't assign to a sample are written to
 `unidentified.fastq`. You can continue with, for example, `obiclean` to remove PCR
 and sequencing errors, and `obitag` to assign taxonomy against a reference database.

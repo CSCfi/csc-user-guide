@@ -13,7 +13,7 @@ catalog:
 
 # afin
 
-afin helps to complete plastome (chloroplast genome) assemblies with seed-based
+Afin helps to complete plastome (chloroplast genome) assemblies with seed-based
 microassembly. It takes the contigs from a de Bruijn graph assembler, extends their
 ends with matching reads and fuses contigs that overlap. Its authors got the best
 results with contigs assembled with [SPAdes](spades.md).
@@ -30,7 +30,7 @@ Software is free to use and open source, but no license is specified.
 
 ## Usage
 
-afin is part of the [bio-apps](bio-apps.md) collection on Roihu. Load the bio-apps
+Afin is part of the [bio-apps](bio-apps.md) collection on Roihu. Load the bio-apps
 module tree and then the afin module:
 
 ```bash
@@ -45,7 +45,7 @@ more files, separated by commas, and the read files can be gzipped:
 afin -c contigs.fasta -r reads_1.fastq.gz,reads_2.fastq.gz -o afin_out -t 8
 ```
 
-afin writes the extended and fused contigs to `afin_out.fa` and a log to
+Afin writes the extended and fused contigs to `afin_out.fa` and a log to
 `afin_out.log`. The `-t` option sets the number of threads for the extension step;
 the fusion step runs in one thread. Run `afin -h` to see all options.
 

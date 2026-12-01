@@ -13,8 +13,8 @@ catalog:
 
 # nQuire
 
-nQuire estimates the ploidy level of an individual from next-generation sequencing
-reads mapped to a reference genome. It distinguishes between diploids, triploids and
+The nQuire program estimates the ploidy level of an individual from next-generation
+sequencing reads mapped to a reference genome. It distinguishes between diploids, triploids and
 tetraploids from the frequency distribution of bases at sites where only two bases
 are segregating.
 
@@ -30,8 +30,8 @@ Free to use and open source under the [MIT License](https://github.com/clwgg/nQu
 
 ## Usage
 
-nQuire is part of the [bio-apps](bio-apps.md) collection on Roihu. Load the bio-apps
-module tree and then the nQuire module:
+The nQuire program is part of the [bio-apps](bio-apps.md) collection on Roihu. Load
+the bio-apps module tree and then the nQuire module:
 
 ```bash
 module load bio-apps/v202603
@@ -65,10 +65,10 @@ Then compare the fit of the diploid, triploid and tetraploid models to the data:
 nQuire lrdmodel -t 4 sample_denoised.bin
 ```
 
-`lrdmodel` prints the log-likelihoods of the free model and the three fixed models,
-and the delta log-likelihood of each fixed model. The ploidy level whose model has
-the smallest delta log-likelihood has the strongest support. `lrdmodel` can take
-several `.bin` files and process them in parallel threads (`-t`).
+The `lrdmodel` command prints the log-likelihoods of the free model and the three
+fixed models, and the delta log-likelihood of each fixed model. The ploidy level whose
+model has the smallest delta log-likelihood has the strongest support. The `lrdmodel`
+command can take several `.bin` files and process them in parallel threads (`-t`).
 
 ### Example batch script
 

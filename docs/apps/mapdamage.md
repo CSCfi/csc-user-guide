@@ -13,8 +13,8 @@ catalog:
 
 # mapDamage
 
-mapDamage tracks and quantifies the DNA damage patterns in ancient DNA reads that
-have been mapped to a reference genome. It can also rescale the base qualities of
+The mapDamage program tracks and quantifies the DNA damage patterns in ancient DNA
+reads that have been mapped to a reference genome. It can also rescale the base qualities of
 likely damaged bases, so that they have less weight in later analyses such as
 genotyping.
 
@@ -30,8 +30,8 @@ Free to use and open source under the [MIT License](https://github.com/ginolhac/
 
 ## Usage
 
-mapDamage is part of the [bio-apps](bio-apps.md) collection on Roihu. Load the
-bio-apps module tree and then the mapDamage module:
+The mapDamage program is part of the [bio-apps](bio-apps.md) collection on Roihu.
+Load the bio-apps module tree and then the mapDamage module:
 
 ```bash
 module load bio-apps/v202603
@@ -65,7 +65,7 @@ tabulates all sequences together and saves memory and disk space. Run
 
 ### Example batch script
 
-mapDamage runs in one thread.
+The mapDamage program runs in one thread.
 
 ```bash
 #!/bin/bash

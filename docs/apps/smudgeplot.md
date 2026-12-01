@@ -51,8 +51,9 @@ Here `-k` is the k-mer length, `-t4` keeps the k-mers that occur at least 4 time
 `-M` is the memory to use in gigabytes, `-T` the number of threads and `-N` the name
 of the database.
 
-`smudgeplot hetmers` needs a coverage threshold `-L`, below which k-mers are
-considered errors. `smudgeplot cutoff` suggests one from the k-mer histogram:
+The `smudgeplot hetmers` command needs a coverage threshold `-L`, below which k-mers
+are considered errors. The `smudgeplot cutoff` command suggests one from the k-mer
+histogram:
 
 ```bash
 Histex -G FastK_Table > FastK_Table.histo
@@ -66,7 +67,7 @@ smudgeplot hetmers -L $L -t 8 -o kmerpairs FastK_Table
 smudgeplot all -o smudge kmerpairs.smu
 ```
 
-`smudgeplot all` infers the ploidy and writes the smudgeplots (PDF) and a summary
+The `smudgeplot all` command infers the ploidy and writes the smudgeplots (PDF) and a summary
 report, with names starting with `smudge`. The same histogram can be given to
 [GenomeScope 2.0](genomescope2.md) to estimate the genome size and heterozygosity.
 

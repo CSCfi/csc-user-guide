@@ -57,8 +57,8 @@ heterozygous sites:
 ```
 
 Here `namelist.txt` lists the sample names, one per line, `-p` is the folder with the
-HybPiper results and `-o` is the HybPhaser output folder. `-t` sets the number of
-threads for the mapping and variant calling.
+HybPiper results and `-o` is the HybPhaser output folder. The `-t` option sets the
+number of threads for the mapping and variant calling.
 
 ### R scripts and the configuration file
 
