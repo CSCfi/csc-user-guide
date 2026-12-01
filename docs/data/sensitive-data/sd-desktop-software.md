@@ -120,6 +120,8 @@ In this case the Data Gateway connection is not needed.
 
 In this case as well, the icon will be added to the desktop and the terminal environment will be updated.
 
+
+
 ## Customisation via Apptainer and Podman
 
 If you want to add new software to your virtual machine independently, the most convenient way is to build an Apptainer container outside SD Desktop and then import the container through SD Connect to SD Desktop. The two documents below describe two sample cases on adding software with containers.
