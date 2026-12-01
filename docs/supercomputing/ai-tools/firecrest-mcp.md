@@ -166,14 +166,16 @@ The keys are explained in [Project config](#project-config).
 We recommend running the agent in a container and the server outside it. The agent can then only
 access the files you mount into the container, and not your token or other credentials.
 
-!!! tip "Tools for running agents in containers"
-    [moat](https://github.com/AaltoRSE/moat), developed by
-    [Aalto Research Software Engineers](https://scicomp.aalto.fi/rse/), is a command line tool
-    that runs any agent in an Apptainer or Docker container with only the directories you choose
-    mounted. moat is still under development, but we have tried it out and it seems to work.
+The following instructions for running the agent in a container use
+[`moat`](https://github.com/AaltoRSE/moat), developed by
+[Aalto Research Software Engineers](https://scicomp.aalto.fi/rse/). `moat` is a command
+line tool that runs any agent in an Apptainer or Docker container with only the
+directories you choose mounted.
 
-    Some companies shipping coding agents also provide their own container solutions, for example
-    [Docker Sandboxes](https://docs.docker.com/ai/sandboxes/get-started/) and
+!!! Tip "Other tools for running agents in containers"
+    `moat` is supported for Linux and macOS. If you are using Windows, follow the
+    instructions for running the agent on the workstation host, or use an alternative
+    approach like [Docker Sandboxes](https://docs.docker.com/ai/sandboxes/get-started/) or
     [Claude Code development containers](https://code.claude.com/docs/en/devcontainer).
 
 === "Agent in a container (recommended)"
@@ -194,8 +196,13 @@ access the files you mount into the container, and not your token or other crede
         anyone on the same network, for example the same Wi-Fi, could use the tools with your
         token.
 
-    How the container reaches the server depends on your operating system. The examples use
-    Podman.
+	These instructions assume you intend to run a containerized agent using `moat`
+    following one of the [moat examples](https://github.com/AaltoRSE/moat/blob/main/EXAMPLES.md).
+    We recommend the
+    [simple agents example](https://github.com/AaltoRSE/moat/tree/main/examples/simple_agents)
+    for Linux. On macOS, only the
+    [Docker agents example](https://github.com/AaltoRSE/moat/tree/main/examples/docker_agents)
+    is supported.
 
     === "Linux"
 
@@ -206,16 +213,10 @@ access the files you mount into the container, and not your token or other crede
         firecrest-mcp --firecrest-url https://api.roihu.csc.fi/v1 --transport http --port 8001
         ```
 
-        The server only listens on the workstation's `127.0.0.1:8001`, so forward its port into
-        the container:
-
-        ```bash
-        podman run --network pasta:-T,8001 <other options> <image> <agent command>
-        ```
-
-        Inside the container, add the FirecREST MCP Server and the CSC Documentation MCP Server to
-        the agent's MCP configuration. For Claude Code, see also
-        [`examples/claude-code/mcp-http.json`][example mcp-http] in the repository:
+		Add the FirecREST MCP Server and the Knowledge MCP Server to the
+		agent's MCP configuration, such as `opencode.json` for OpenCode or `.mcp.json` for
+		Claude Code. There is an
+		[example configuration for Claude][example mcp-http] in the server repository:
 
         ```json
         {
@@ -246,18 +247,12 @@ access the files you mount into the container, and not your token or other crede
         ```bash
         cd /Users/<username>/example-project
         firecrest-mcp --firecrest-url https://api.roihu.csc.fi/v1 --transport http --port 8001 --allowed-host host.containers.internal
-        ```
+        ```        
 
-        You do not need to forward the port. Start the container as usual:
-
-        ```bash
-        podman run <other options> <image> <agent command>
-        ```
-
-        Inside the container, add the FirecREST MCP Server and the CSC Documentation MCP Server to
-        the agent's MCP configuration. For Claude Code, start from
-        [`examples/claude-code/mcp-http.json`][example mcp-http] in the repository and change the
-        URL of `firecrest-roihu`:
+		Add the FirecREST MCP Server and the Knowledge MCP Server to the
+		agent's MCP configuration, such as `opencode.json` for OpenCode or `.mcp.json` for
+		Claude Code. Here is an adaptation of the
+		[example configuration for Claude][example mcp-http] in the server repository:
 
         ```json
         {
@@ -273,6 +268,17 @@ access the files you mount into the container, and not your token or other crede
             }
         }
         ```
+
+    Finally, start a containerized agent with `moat`:
+
+    ```bash
+    # OpenCode
+    moat run -n agents opencode
+    # Claude Code
+    moat run -n agents claude
+    # Codex
+    moat run -n agents "codex --no-daemon"
+    ``` 
 
 === "Agent on the workstation"
 
