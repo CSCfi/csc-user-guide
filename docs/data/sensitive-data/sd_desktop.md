@@ -3,29 +3,35 @@
 # Analyze and compute with Sensitive Data Desktop
 
 
-- [1. Overview](#1-overview)
-- [2. Key features and limitations](#2-key-features-and-limitations)
-- [3. Your next steps in this guide](#3-your-next-steps-in-this-guide)
-
-
-## 1. Overview
-
-Sensitive Data (SD) Desktop allows you to analyze sensitive research data from your web browser securely. With this user interface, you can easily manage (start, use, delete) a virtual computer (here called desktop, technically defined as virtual machine). In addition, SD Desktop provides a secure workspace for collaborative research projects. The SD Desktop services can be accessed via. CSC Project Academic Type for research data processing and via a CSC Project Secondary Use type for register data processing under the Finnish Secondary Use of Health and Social Data Act and Findata regulation. 
-
-
-![Data accessing data via SD Desktop](https://a3s.fi/docs-files/sensitive-data/SD_Desktop/SD_Desktop_overview.png)
-
-!!! Note 
-    When processing data under the Secondary Use of Health and Social Data Act, specific audited processes must be followed to comply with the law and Findata's regulation. For processing secondary use health and social data, please check the instructions in a separate guide: [Accessing secondary use data via SD services](secondarydata-access.md) to learn about the precise requirements for accessing datasets provided by the Findata authority or public registers.
-
-
-
-
-## 2. Key features and limitations
+- [Overview](#overview)
+- [Key features and limitations](#key-features-and-limitations)
+- [Your next steps in this guide](#your-next-steps-in-this-guide)
 
 <div class="grid cards" markdown>
 
-- :material-check-circle-outline:{ .lg .middle } **Key features**
+- :material-alert:{ .lg .middle } 
+  { .csc-grid-card-warning }
+
+    Data under the Secondary Use of Health and Social Data Act can't be processed in the standard SD Desktop service. For processing secondary use health and social data, please check this manual: [SD Desktop for secondary use](secondarydata-access.md) to learn about the precise requirements for accessing datasets provided by the Findata authority or public registers.
+
+</div>
+
+## Overview
+
+![Virtual desktop and volume](https://a3s.fi/docs-files/sensitive-data/SD_Desktop/VM_internet.png){ style="float: right; margin: 0 3em 3em 3em; width: 45%;" }
+
+
+Sensitive Data (SD) Desktop allows you to analyze sensitive research data from your web browser securely isolated from internet. With this user interface, you can easily manage (create, use, delete) virtual computers (here called a virtual desktop, technically defined as virtual machine) and external volumes. 
+
+ In addition, SD Desktop provides a secure workspace for collaborative research projects. Once a virtual desktop has been created, all members of your CSC project can access it. Import and copy your data via Data Gateway application to a volume for analysis and you can start your research.
+
+
+## Key features and limitations
+
+<div class="grid cards" markdown>
+
+- :material-check-circle:{ .lg .middle } **Key features**
+  { .csc-grid-card-success }
 
     ---
 
@@ -37,21 +43,23 @@ Sensitive Data (SD) Desktop allows you to analyze sensitive research data from y
     
     * The secure analysis environment is isolated from the internet. The only way to import and export data is via the SD Connect service.
 
-- :material-alert-outline:{ .lg .middle } **Limitations**
+
+- :material-alert:{ .lg .middle } **Limitations**
+  { .csc-grid-card-warning }
 
     ---
 
-    * The project manager's or group leader's responsibility is to frequently review the list of members belonging to a project in MyCSC and verify who can access SD Desktop or SD Connect. Remove the project members who do not need access to the data when their contribution is no longer needed.
-    
+    * The project manager or group leader should regularly check project members in MyCSC and verify who can access SD Desktop or SD Connect. Remove members who no longer need access to the data.
+
     * Only open-source software is available.
-    
-    * We do not provide virtual desktops with Windows operating systems. 
 
-</div> 
+    * We do not provide virtual desktops with GPUs or Windows operating systems. 
+
+</div>
 
 
 
-## 3. Your next steps in this guide
+## Your next steps in this guide:
 
 If you have already created a CSC account and are part of a CSC project, you can proceed with the following steps:
 
@@ -66,4 +74,3 @@ If you have already created a CSC account and are part of a CSC project, you can
 * [Export data programmatically](./sd-desktop-export-commandline.md)
 * [Using HPC resources for sensitive data](./tutorials/sdsi.md)
 * [Troubleshooting](./sd-desktop-troubleshooting.md)
-
