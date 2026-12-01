@@ -31,9 +31,10 @@ Sensitive Data (SD) Desktop allows you to analyze sensitive research data from y
 <div class="grid cards" markdown>
 
 - :material-check-circle:{ .lg .middle } **Key features**
-  { .csc-grid-card-success }
+  { .success-card }
 
     ---
+
 
     * Accessible from any operating system (Mac, Linux or Windows) via a web browser (e.g., Google Chrome, Firefox) from the public internet (without the need to install a client or use a VPN).  
     
@@ -44,8 +45,9 @@ Sensitive Data (SD) Desktop allows you to analyze sensitive research data from y
     * The secure analysis environment is isolated from the internet. The only way to import and export data is via the SD Connect service.
 
 
-- :material-alert:{ .lg .middle } **Limitations**
-  { .csc-grid-card-warning }
+
+- :material-close-circle:{ .lg .middle } **Limitations**
+  { .error-card }
 
     ---
 
