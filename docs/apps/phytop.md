@@ -38,12 +38,13 @@ module load bio-apps/v202603
 module load phytop/0.3
 ```
 
-The module also loads [ASTER](aster.md), which includes ASTRAL. PhyTop needs the
-species tree from ASTRAL run with the option `-u 2`, which adds the support for all
-three topologies of each branch. For example, from a file of gene trees:
+The module also loads [ASTER](aster.md), which includes ASTRAL-IV (`astral4`).
+PhyTop needs the species tree from ASTRAL run with the option `-u 2`, which adds the
+support for all three topologies of each branch. For example, from a file of gene
+trees:
 
 ```bash
-astral -t 4 -u 2 -o astral.tree genetrees.nwk
+astral4 -t 4 -u 2 -o astral.tree genetrees.nwk
 ```
 
 Then draw the charts:
@@ -74,7 +75,7 @@ node to `astral.tree.info.tsv`. Use `-pie` for pie charts instead of bar charts 
 module load bio-apps/v202603
 module load phytop/0.3
 
-astral -t $SLURM_CPUS_PER_TASK -u 2 -o astral.tree genetrees.nwk
+astral4 -t $SLURM_CPUS_PER_TASK -u 2 -o astral.tree genetrees.nwk
 phytop astral.tree
 ```
 

@@ -37,9 +37,12 @@ module load bio-apps/v202603
 module load orthofinder/3.2
 ```
 
-The module also loads the programs OrthoFinder runs: DIAMOND, MCL, FAMSA, FastTree,
-ASTRAL-Pro, FastME and MAFFT for the default methods, and BLAST+, MMseqs2, MUSCLE,
-IQ-TREE and RAxML for the alternative methods.
+The module also loads the programs OrthoFinder runs. With the default options,
+OrthoFinder uses DIAMOND, MCL, FAMSA and FastTree. The other programs are used only
+with the options that choose them: BLAST+, MMseqs2, MAFFT, MUSCLE, IQ-TREE and RAxML
+for the alternative methods listed below, FastME for DendroBLAST gene trees
+(`-M dendroblast`), and ASTRAL-Pro for species trees with `-ST astral-pro` and when
+adding species with `--assign`.
 
 ### Input
 
