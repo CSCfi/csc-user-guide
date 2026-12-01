@@ -12,7 +12,7 @@
 - :material-alert:{ .lg .middle } 
   { .warning-card }
   
-    Data under the Secondary Use of Health and Social Data Act can't be processed in the standard SD Desktop service. For processing secondary use health and social data, please check this manual: [SD Desktop for secondary use](secondarydata-access.md) to learn about the precise requirements for accessing datasets provided by the Findata authority or public registers.
+    **Data under the Secondary Use of Health and Social Data Act can't be processed in the standard SD Desktop service.** For processing secondary use health and social data, please check this manual: [SD Desktop for secondary use](secondarydata-access.md) to learn about the precise requirements for accessing datasets provided by the Findata authority or public registers.
 
 </div>
 
