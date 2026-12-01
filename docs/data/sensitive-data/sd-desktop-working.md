@@ -28,9 +28,10 @@ Below is an image showing the basic functions of a virtual desktop. Click the im
 <div class="grid cards" markdown>
 
 - :material-check-circle:{ .lg .middle } **Key features**
-  { .csc-grid-card-success }
+  { .success-card }
 
     ---
+
 
     * **Shared file access for team members:** All CSC project members can access the virtual desktop. Files saved in the shared directory or external volume are available to others, enabling safe collaboration.
 
@@ -41,8 +42,9 @@ Below is an image showing the basic functions of a virtual desktop. Click the im
     * **A maximum of 10** CSC project members can be logged in and use a virtual desktop at the same time.
 
 
-- :material-alert:{ .lg .middle } **Limitations**
-  { .csc-grid-card-warning }
+- :material-close-circle:{ .lg .middle } **Limitations**
+  { .error-card }
+
 
     ---
 
