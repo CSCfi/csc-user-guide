@@ -14,7 +14,7 @@
 <div class="grid cards" markdown>
 
 - :material-alert:{ .lg .middle } 
-  { .csc-grid-card-warning }
+  { .warning-card }
 
     If you run into any issues, try clearing your browser history and cookies before logging in again. 
 
