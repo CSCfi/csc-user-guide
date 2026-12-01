@@ -10,8 +10,8 @@
 <div class="grid cards" markdown>
 
 - :material-alert:{ .lg .middle } 
-  { .csc-grid-card-warning }
-
+  { .warning-card }
+  
     Data under the Secondary Use of Health and Social Data Act can't be processed in the standard SD Desktop service. For processing secondary use health and social data, please check this manual: [SD Desktop for secondary use](secondarydata-access.md) to learn about the precise requirements for accessing datasets provided by the Findata authority or public registers.
 
 </div>
@@ -48,6 +48,7 @@ Sensitive Data (SD) Desktop allows you to analyze sensitive research data from y
 
 - :material-close-circle:{ .lg .middle } **Limitations**
   { .error-card }
+
 
     ---
 
