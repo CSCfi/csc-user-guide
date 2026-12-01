@@ -24,6 +24,7 @@ The virtual desktop will open in your browser. If it's your first time using it,
 ## 2. Log out from virtual desktop
 
 1. Click **Power icon** in top right corner of the desktop. 
+2. Confirm by clicking large **Power icon** in the new window. 
 2. Click **Log Out** in the new window.
 3. Confirm by clicking **Log Out**.
 4. You will see a black sreen with two buttons. Click **Home** to return to SD Desktop home page. 
