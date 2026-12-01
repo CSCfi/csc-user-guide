@@ -103,9 +103,9 @@ For security reasons, copy-pasting from your own computer to SD Desktop is limit
  
 <div class="grid cards" markdown>
 
-  - :material-alert:{ .lg .middle } 
-    { .csc-grid-card-warning }
-
+- :material-alert:{ .lg .middle } 
+  { .warning-card }
+  
       - Copy-paste works only in one direction: **from your computer to virtual desktop**.
       - You need to **enable the copy-paste function each time** you start a virtual desktop session.
 
