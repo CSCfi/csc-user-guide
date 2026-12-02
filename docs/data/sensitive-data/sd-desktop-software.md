@@ -18,7 +18,7 @@ The virtual desktop comes with a limited selection of pre-installed open-source 
 
     ---
     
-    * **Install software via SD Software Installer:** an easy-to-use tool provided and maintained by CSC that makes it simple to install selected, commonly used [**software**](#software-available-via-sd-software-installer) on your virtual desktop.
+    * **Install software via SD Software Installer:** an easy-to-use tool provided and maintained by CSC that makes it simple to install selected, commonly used [**software**](#software-in-your-virtual-desktop) on your virtual desktop.
     * **Apptainer software container tool** can be used to add new software to your desktop environment. You can also import software for example as AppImage files, Ubuntu 22.04 compatible binaries or as source code.
 
 
@@ -92,7 +92,7 @@ Below you can find:
 
 ![SD Software Installer](https://a3s.fi/docs-files/sensitive-data/SD_Desktop/SD_Installer.png){ style="float: right; margin: 0 3em 3em 3em; width: 40%;" }
 
-The SD Software Installer is a CSC‑provided tool that makes it easy to install selected, commonly used [**software**](#software-available-via-sd-software-installer) on SD Desktop, such as RStudio 4.5.1, Whisper, VS Code, and GATK.
+The SD Software Installer is a CSC‑provided tool that makes it easy to install selected, commonly used [**software**](#software-in-your-virtual-desktop) on SD Desktop, such as RStudio 4.5.1, Whisper, VS Code, and GATK.
 
 You can’t add your own software to the Software Installer, but you can request new tools by [contacting CSC Service Desk](../../support/contact.md) (subject: SD Desktop). 
 
@@ -163,7 +163,7 @@ All software is installed to the directory `/shared-directory/sd-tools/` where t
 
 #### 3.1 Using the Software Installer
 
-The project member can follow the [**steps**](#step-2-install-sd-software-installer-to-your-virtual-desktop) shown earlier: open the Data Gateway, copy the Software Installer to the desktop and launch it.
+The project member can follow the [**steps**](#21-install-sd-software-installer) shown earlier: open the Data Gateway, copy the Software Installer to the desktop and launch it.
 
 The Software Installer will detect the tool in the shared folder, skip setup, and automatically create a desktop icon and update the terminal.
 
