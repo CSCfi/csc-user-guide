@@ -108,8 +108,10 @@ GPU searches must run on a GPU node. Use a batch job on a GPU partition (see the
 [example batch script](#example-batch-script)) for searches against the large
 databases. For short tests, you can also start an interactive session with
 [`sinteractive`](../supercomputing/running/interactive-usage.md) on `roihu-gpu.csc.fi`,
-but interactive sessions will get a GPU slice with only 12 GiB of GPU memory once
+but interactive sessions will get a GPU slice with only a fraction of GPU memory once
 slicing is configured, so use a small database such as `afdb_swissprot_pad` there.
+
+See more details about [GPU slices](../supercomputing/running/batch-job-partitions.md#roihu-gpu-interactive-use).
 
 For your own databases, make a padded copy with `makepaddedseqdb`:
 
