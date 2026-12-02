@@ -115,7 +115,7 @@ and automatically provides a GPU slice when run from a Roihu-GPU login node.
 | `gpuinteractive`  | G               | 12 hours   | 1      | TBA       | TBA            | GPU (slice)                             |
 
 !!! info "What is a GPU slice?"
-    The Roihu gpuinteractive partition consists of two nodes, each containing four GH200 GPUs.
+    The Roihu `gpuinteractive` partition consists of two nodes, each containing four GH200 GPUs.
     Each GPU can be divided into up to four 1g.24gb MIG slices, providing up to 32 GPU slices across the partition.
     Each slice provides one-seventh of the GPU compute capacity and one-quarter of the GPU memory capacity (24 GiB) of a full GH200 GPU.
 

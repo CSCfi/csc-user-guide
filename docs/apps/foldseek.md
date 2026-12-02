@@ -111,7 +111,8 @@ databases. For short tests, you can also start an interactive session with
 but interactive sessions will get a GPU slice with only a fraction of GPU memory once
 slicing is configured, so use a small database such as `afdb_swissprot_pad` there.
 
-See more details about [GPU slices](../supercomputing/running/batch-job-partitions.md#roihu-gpu-interactive-use).
+See the [GPU slice specifications](../supercomputing/running/batch-job-partitions.md#roihu-gpu-interactive-use)
+for more details.
 
 For your own databases, make a padded copy with `makepaddedseqdb`:
 
