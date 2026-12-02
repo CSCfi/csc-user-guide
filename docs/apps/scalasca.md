@@ -69,31 +69,31 @@ Using Scalasca involves three steps:
 
 === "Roihu-CPU"
 
-  Scalasca uses
-  [the Score-P measurement infrastructure](https://perftools.pages.jsc.fz-juelich.de/cicd/scorep/tags/scorep-7.1/html/)
-  for instrumentation of the target application. Score-P can be used
-  also as a stand-alone tool without Scalasca.
+    Scalasca uses
+    [the Score-P measurement infrastructure](https://perftools.pages.jsc.fz-juelich.de/cicd/scorep/tags/scorep-7.1/html/)
+    for instrumentation of the target application. Score-P can be used
+    also as a stand-alone tool without Scalasca.
 
-  In order to instrument an application, you need to recompile the
-  application using the Score-P instrumentation command `scorep`, which is added
-  as a prefix to the original compile and link commands:
+    In order to instrument an application, you need to recompile the
+    application using the Score-P instrumentation command `scorep`, which is added
+    as a prefix to the original compile and link commands:
 
-  ```bash
-  module load scorep
-  scorep mpicc -o my_prog my_prog.c
-  ```
+    ```bash
+    module load scorep
+    scorep mpicc -o my_prog my_prog.c
+    ```
 
-  or setting in a Makefile for C/C++ codes:
+    or setting in a Makefile for C/C++ codes:
 
-  ```bash
-  CC=scorep mpicc
-  ```
+    ```bash
+    CC=scorep mpicc
+    ```
 
-  or, similarly, for Fortran codes:
+    or, similarly, for Fortran codes:
 
-  ```bash
-  F90=scorep mpif90
-  ```
+    ```bash
+    F90=scorep mpif90
+    ```
 
 === "Roihu-GPU"
 
