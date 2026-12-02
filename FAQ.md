@@ -250,10 +250,10 @@ properdocs serve --dirty
 You can also run the tests locally with
 
 ```bash
-PROPERDOCS_ENV=test bash tests/run_tests.sh
+PROPERDOCS_ENV=test bash tests/run_test_scripts.bash
 ```
 
-The tests depend on the Conda environment, so remember to activate it before running them, or use `conda run -n docs-env PROPERDOCS_ENV=test bash tests/run_tests.sh`.
+The tests depend on the Conda environment, so remember to activate it before running them, or use `conda run -n docs-env PROPERDOCS_ENV=test bash tests/run_test_scripts.bash`.
 
 
 ## How and who should I ask to review my PR?

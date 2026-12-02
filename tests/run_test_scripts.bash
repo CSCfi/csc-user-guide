@@ -1,4 +1,4 @@
-#!/urs/bin/env bash
+#!/usr/bin/env bash
 #run from top level
 
 
@@ -21,15 +21,12 @@ fi
 
 ERROR=false
 
-TRAVIS=$(dirname "$0")/../.travis.yml
-
-tests=$(grep script -A 200 "$TRAVIS" | grep "^\s*-" | cut -d "-" -f2 )
-
-which misspell &> /dev/null
+SPELLCHECKER=codespell
+which $SPELLCHECKER &> /dev/null
 
 if [[ $? -eq 1 ]];then
-    echo -e "\nWARN: misspell not found, skipping spelling test"
-    tests=$(echo "$tests" | grep -v misspell )
+    echo -e "\nWARN: $SPELLCHECKER not found, skipping spelling test"
+    tests=$(echo "$tests" | grep -v $SPELLCHECKER)
 fi
 
 TEST_LOG="$(dirname "$0")/test.log"
@@ -38,13 +35,13 @@ if [[ -f $TEST_LOG ]]; then rm "$TEST_LOG"; fi
 touch "$TEST_LOG"
 echo -e "\nRUNNING TESTS, output in $TEST_LOG"
 echo    "--------------------------------------------"
-while IFS= read -r cmd; do
-    t_name=$(echo "$cmd" | rev |cut -d "/" -f 1 | rev | cut -d "." -f 1 )
+for test_script in "$(dirname "$0")"/check_*.bash;
+do
+    t_name=$(echo "$test_script" | rev |cut -d "/" -f 1 | rev | cut -d "." -f 1 )
     STAT="${GREEN}OK${NC}"
     LN=""
-    out=$(eval "$cmd")
 
-    if ! out=$(eval "$cmd");
+    if ! out=$(eval "bash $test_script");
     then
       STAT="${RED}FAILED${NC}"
       LN=", see $TEST_LOG line $(wc -l "$TEST_LOG" | awk '{print $1+2}')"
@@ -53,7 +50,7 @@ while IFS= read -r cmd; do
     echo -e "\n--------------- $t_name" >> "$TEST_LOG"
     echo "$out" >> "$TEST_LOG"
     echo -e "$t_name  $STAT $LN"
-done <<< "$tests"
+done
 
 if $ERROR
 then

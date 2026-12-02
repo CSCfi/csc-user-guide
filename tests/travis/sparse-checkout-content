@@ -1,0 +1,9 @@
+/docs/
+!/docs/**/*.jpg
+!/docs/**/*.jpeg
+!/docs/**/*.png
+!/docs/**/*.svg
+!/docs/**/*.pdf
+/tests/
+
+/.codespellrc

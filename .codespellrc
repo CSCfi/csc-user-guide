@@ -1,0 +1,51 @@
+[codespell]
+
+; -S SKIP, --skip SKIP  comma-separated list of files to skip. It accepts
+;                     globs as well. E.g.: if you want codespell to skip
+;                     .eps and .txt files, you'd give "*.eps,*.txt" to this
+;                     option.
+
+skip = *.svg,*.pdf,docs/ref.md
+
+
+; --ignore-regex IGNORE_REGEX
+;                     regular expression that is used to find patterns to
+;                     ignore by treating as whitespace. When writing regular
+;                     expressions, consider ensuring there are boundary non-
+;                     word chars, e.g., "\bmatch\b". Defaults to
+;                     empty/disabled.
+
+ignore-regex = \b\w+\.tre\b|^ans =$|\bbwa sampe\b|\b(mailto:|module \w+ |srun |/|\.)namd\d?\b
+
+
+; --ignore-multiline-regex IGNORE_MULTILINE_REGEX
+;                     regular expression that is used to ignore text that
+;                     may span multi-line regions. The regex is run with
+;                     re.DOTALL. For example to allow skipping of regions of
+;                     Python code using begin/end comments one could use:
+;                     --ignore-multiline-regex '# codespell:ignore-begin
+;                     *\n.*# codespell:ignore-end *\n'. Defaults to
+;                     empty/disabled.
+
+ignore-multiline-regex = ""
+
+
+; -I FILES, --ignore-words FILES
+;                     comma-separated list of files that contain words to be
+;                     ignored by codespell. Files must contain 1 word per
+;                     line. Words are case sensitive based on how they are
+
+ignore-words = tests/codespell/ignore-words.txt
+
+
+; -x FILES, --exclude-file FILES
+;                     ignore whole lines that match those in the comma-
+;                     separated list of files EXCLUDE. The lines in these
+;                     files should match the to-be-excluded lines exactly
+
+exclude-file = tests/codespell/exclude-file.txt
+
+; -C LINES, --context LINES
+;                     print LINES of surrounding context
+
+context = 0
