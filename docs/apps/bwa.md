@@ -50,7 +50,8 @@ can check whether the genomes used in Chipster provide a ready-made index for th
 you want to use. This is done with the [chipster_genomes](chipster_genomes.md) tool:
 
 ```bash
-module load chipster_genomes
+module load bio-apps/v202603
+module load chipster-genomes/2026.11.26
 chipster_genomes bwa
 ```
 
@@ -142,7 +143,7 @@ You can submit the batch job file to the batch job system with the command:
 sbatch batch_job_file.sh
 ```
 
-See [creating a batch job script for Roihu](../computing/running/creating-job-scripts-roihu.md) for more information about running batch jobs.
+See [creating a batch job script for Roihu](../supercomputing/running/creating-job-scripts-roihu.md) for more information about running batch jobs.
 
 ## Support
 
