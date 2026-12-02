@@ -14,19 +14,25 @@ catalog:
 
 # Scalasca
 
---8<-- "puhti-mahti-cleanup-notice.md"
-
 [Scalasca](https://www.scalasca.org/) is an open-source software tool
 that supports the performance optimization of parallel programs by
 measuring and analyzing their runtime behavior via event traces. The analysis
 identifies potential performance bottlenecks - in particular those
 concerning communication and synchronization - and offers guidance in
-exploring their causes. Scalasca supports applications using MPI,
-OpenMP, POSIX threads, or MPI+OpenMP/Pthreads parallelization.
+exploring their causes.
+
+Scalasca supports applications using MPI, OpenMP, POSIX threads and hybrid
+MPI+OpenMP or MPI+Pthreads parallelization. On Roihu-GPU, Score-P can also
+profile CUDA applications, although Scalasca's trace analysis is limited to
+host-side events.
+
+For general-purpose profiling and CUDA performance measurements, see also
+[TAU](./tau.md).
 
 ## Available
 
 * Roihu-CPU: 2.6.2
+* Roihu-GPU: 2.6.2
 
 ## License
 
@@ -40,42 +46,72 @@ Using Scalasca involves three steps:
 2. Execution measurement collection & analysis
 3. Analysis report examination
 
-Scalasca can be loaded as a module directly in Roihu-CPU's default environment:
+### Loading the modules
 
-```bash
-module load scalasca
-```
+=== "Roihu-CPU"
+
+    Scalasca can be loaded in the default module environment:
+
+    ```bash
+    module load scalasca
+    ```
+
+=== "Roihu-GPU"
+
+    Scalasca is built with GCC 15.2.0 and CUDA 13.0.2. Load the modules with:
+
+    ```bash
+    module load gcc/15.2.0 cuda/13.0.2
+    module load scalasca
+    ```
 
 ### Instrumentation
 
-Scalasca uses
-[the Score-P measurement infrastructure](https://perftools.pages.jsc.fz-juelich.de/cicd/scorep/tags/scorep-10.1/html/)
-for instrumentation of the target application. Score-P can be used
-also as a stand-alone tool without Scalasca.
+=== "Roihu-CPU"
 
-In order to instrument an application, you need to recompile the
-application using the Score-P instrumentation command `scorep`, which is added
-as a prefix to the original compile and link commands:
+  Scalasca uses
+  [the Score-P measurement infrastructure](https://perftools.pages.jsc.fz-juelich.de/cicd/scorep/tags/scorep-7.1/html/)
+  for instrumentation of the target application. Score-P can be used
+  also as a stand-alone tool without Scalasca.
 
-```bash
-module load scorep
-scorep mpicc -o my_prog my_prog.c
-```
+  In order to instrument an application, you need to recompile the
+  application using the Score-P instrumentation command `scorep`, which is added
+  as a prefix to the original compile and link commands:
 
-or setting in a Makefile for C/C++ codes:
+  ```bash
+  module load scorep
+  scorep mpicc -o my_prog my_prog.c
+  ```
 
-```
-CC=scorep mpicc
-```
+  or setting in a Makefile for C/C++ codes:
 
-or, similarly, for Fortran codes:
+  ```bash
+  CC=scorep mpicc
+  ```
 
-```
-F90=scorep mpif90
-```
+  or, similarly, for Fortran codes:
 
-For hybrid MPI+OpenMP codes, compile with the usual OpenMP flag (`-fopenmp`).
-Score-P detects it and instruments the OpenMP constructs as well.
+  ```bash
+  F90=scorep mpif90
+  ```
+
+=== "Roihu-GPU"
+
+    To instrument a CUDA application using MPI, enable CUDA instrumentation
+    with `--cuda`:
+
+    ```bash
+    scorep --cuda --mpp=mpi nvcc -arch=sm_90 -ccbin mpicxx -o my_app my_app.cu
+    ```
+
+    For applications that do not use CUDA, follow the Roihu-CPU instrumentation
+    instructions using the Roihu-GPU module environment.
+
+    !!! note "GPU trace analysis is not supported in Scalasca"
+        Scalasca 2.6.2 cannot analyze event traces containing GPU locations and
+        may report `Locations of non-CPU type not yet supported`. You can still
+        collect CUDA profiles using Score-P or analyze host-side traces with
+        CUDA measurement disabled (see below).
 
 ### Measurement collection and analysis
 
@@ -105,6 +141,23 @@ For hybrid MPI+OpenMP runs, set the number of threads as usual:
 module load scalasca
 
 export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK
+scan srun ./my_app
+```
+
+When profiling a CUDA program, include the `SCOREP_CUDA_ENABLE` environment
+variable:
+
+```bash
+...
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=4
+#SBATCH --gres=gpu:gh200:1
+
+module load gcc/15.2.0 cuda/13.0.2
+module load scalasca
+
+export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK
+export SCOREP_CUDA_ENABLE=yes
 scan srun ./my_app
 ```
 
@@ -227,7 +280,7 @@ You may install Scalasca or Cube on your local workstation, and copy the experim
 directory there for analysis, e.g. on your local workstation:
 
 ```bash
-rsync -r roihu-cpu.csc.fi:/scratch/.../rundir/scorep_my_app_32_trace .
+rsync -r username@roihu-cpu.csc.fi:/scratch/.../rundir/scorep_my_app_32_trace .
 square scorep_my_app_32_trace
 ```
 
