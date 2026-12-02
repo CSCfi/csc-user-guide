@@ -14,7 +14,7 @@ The virtual desktop comes with a limited selection of pre-installed open-source 
 <div class="grid cards" markdown>
 
 - :material-check-circle:{ .lg .middle } **Key features**
-  { .csc-grid-card-success }
+  { .success-card }
 
     ---
     
@@ -22,8 +22,9 @@ The virtual desktop comes with a limited selection of pre-installed open-source 
     * **Apptainer software container tool** can be used to add new software to your desktop environment. You can also import software for example as AppImage files, Ubuntu 22.04 compatible binaries or as source code.
 
 
-- :material-alert:{ .lg .middle } **Limitations**
-  { .csc-grid-card-warning }
+- :material-close-circle:{ .lg .middle } **Limitations**
+  { .error-card }
+
 
     ---
 
@@ -193,10 +194,15 @@ In Ubuntu24-based virtual machines you can use also Podman container manager. On
 
 * [Using Podman in SD Desktop](./tutorials/podman-in-sd-desktop.md)
 
+
+
+  
+     
+
 <div class="grid cards" markdown>
 
 - :material-alert:{ .lg .middle } **Do you need additional software**
-  { .csc-grid-card-warning }
+  { .warning-card }
 
     ---
     
