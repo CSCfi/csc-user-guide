@@ -37,8 +37,7 @@ The virtual desktop comes with a limited selection of pre-installed open-source 
 
 Below you can find:
 
-* [Software available via SD Software Installer](#software-available-via-sd-software-installer)
-* [Default software available in your virtual desktop](#default-software)
+* [Software in your virtual desktop](#software-in-your-virtual-desktop)
 * [Add software provided by CSC via SD Software Installer](#add-software-provided-by-csc-via-sd-software-installer)
 * [Add your software via Apptainer and Podman (advanced)](#add-your-software-via-apptainer-and-podman-advanced)
 

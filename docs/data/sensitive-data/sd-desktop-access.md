@@ -65,7 +65,7 @@ With the steps below, you ensure that all project members have read and write ac
 
 ??? default "Method 1: Use CSC Tools to set access permissions"
 
-    1. If you haven't **SD Tools installer** already installed on your virtual desktop, follow these [instructions (Steps 1-2)](./sd-desktop-software.md#step-1-send-a-request).
+    1. If you haven't **SD Tools installer** already installed on your virtual desktop, follow these [instructions (Steps 1-2)](./sd-desktop-software.md#step-1-send-a-request-to-csc-service-desk).
     2. Launch **SD Tools installer**. Remember that you've to have **Data Gateway** application open for it to work.
     3. Install **CSC Tools** by clicking corresponding button. Wait for confirmation.
     ![Gateway copy to volume](https://a3s.fi/docs-files/sensitive-data/SD_Desktop/Desktop_CSCTools_1.png)
