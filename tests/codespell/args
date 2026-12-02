@@ -1,0 +1,7 @@
+docs/
+includes/
+overrides/
+translation/dictionary.yml
+properdocs.yml
+LICENSE.txt
+*.md

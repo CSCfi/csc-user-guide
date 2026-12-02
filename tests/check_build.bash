@@ -1,4 +1,6 @@
-#!/usr/loca/env bash
+#!/usr/bin/env bash
+
+# Note that this script is not used in .travis.yml.
 
 build_out=$(properdocs build --strict 2>&1)
 res_val=$?

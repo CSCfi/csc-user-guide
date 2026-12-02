@@ -1,35 +1,38 @@
----
 os: linux
-dist: jammy
+dist: noble
 language: python
 python:
   - "3.12"
-before_install:
-  - curl -L https://git.io/misspell | BINDIR=~/.local/bin sh
-env:
-  global:
-    - PROPERDOCS_ENV=test
-    - ENABLED_GIT_REVISION_DATE=false
-script:
+jobs:
+  include:
+    - name: Site build check
+      env: PROPERDOCS_ENV=test ENABLED_GIT_REVISION_DATE=false
+      git:
+        sparse_checkout: tests/travis/sparse-checkout-build
+      install:
+        - pip install --no-deps -r requirements.txt
+      script:
+        - properdocs build --strict
 
-  # Checks all files for commonly misspelled English words with client9's misspell
-  - bash tests/misspell.bash
+    - name: Content source checks
+      env: CODESPELL_VERSION=2.4.3
+      git:
+        sparse_checkout: tests/travis/sparse-checkout-content
+      install:
+        - pip install codespell==$CODESPELL_VERSION
+      script:
+        - codespell @tests/codespell/args
 
-  # Testing if the build works (some tests also run as MkDocs hooks here)
-  - bash tests/checkbuild.bash
-
-  # Test if iframes contain src attribute
-  - bash tests/check_youtube_embed.sh
-
-
-  # Testing style-guide and slurm erros
-  # Valid slurm commands
-  - bash tests/check_commands.sh
-  # Valid partitions
-  - bash tests/check_partitions.sh
-  # Dont set mail on by default
-  - bash tests/check_mail_commands.sh
-  # Use long slurm flags
-  - bash tests/check_long_slurm_flags.sh
-  # Test that no files are masked by folder/index.md
-  - bash tests/check_masked.sh
+      # Testing style-guide and slurm erros
+        # Valid slurm commands
+        - bash tests/check_commands.bash
+         # Valid partitions
+        - bash tests/check_partitions.bash
+        # Dont set mail on by default
+        - bash tests/check_mail_commands.bash
+        # Use long slurm flags
+        - bash tests/check_long_slurm_flags.bash
+        # Test that no files are masked by folder/index.md
+        - bash tests/check_masked.bash
+        # Test if iframes contain src attribute
+        - bash tests/check_youtube_embed.bash
