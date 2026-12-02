@@ -44,6 +44,8 @@ For a single sample, assemble the target loci from paired-end reads:
 hybpiper assemble -t_dna target_file.fasta -r sample_R1.fastq sample_R2.fastq --prefix sample --cpu 8
 ```
 
+To detect and phase hybrids in the HybPiper results, see [HybPhaser](hybphaser.md).
+
 ### Example batch script
 
 ```bash
