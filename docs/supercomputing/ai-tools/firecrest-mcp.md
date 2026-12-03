@@ -436,6 +436,7 @@ The checks in the server and the config prevent, for example, the following:
 | The agent uploads private files, such as SSH keys | `upload` only accepts paths in `local_paths`, and never sends the token, the config or the project's `.git/` |
 | A job is billed to the wrong project | `submit` always passes an account from `accounts` |
 | The agent submits a large job before the code is tested | `submit` only uses partitions from `partitions` |
+| The agent cancels another user's jobs | Job tools only work on your own jobs |
 | The agent reads, cancels or runs commands in the jobs of another of your projects | `job_metadata`, `cancel_job` and `attach_to_job` only work on jobs under a project in `accounts` |
 | The agent shares files with the wrong group | `chgrp` only sets groups from `groups` |
 
