@@ -118,6 +118,7 @@ Each entry shows the module name and its versions; load a version with
 - [abyss](abyss.md) 2.3.10
 - [admixtools](admixtools.md) 8.0.2
 - [admixture](admixture.md) 1.4.0
+- [afin](afin.md) 2016.08.17
 - [angsd](angsd.md) 0.940
 - [antismash](antismash.md) 8.0.4
 - [aster](aster.md) 1.25
@@ -143,6 +144,7 @@ Each entry shows the module name and its versions; load a version with
 - [canu](canu.md) 2.2
 - [cdhit](cd-hit.md) 4.8.1
 - [checkm2](checkm2.md) 1.1.0
+- [chipster-genomes](chipster_genomes.md) 2026.11.26
 - [clumpp](clumpp.md) 1.1.2
 - [clustal-omega](clustal-omega.md) 1.2.4
 - [clustalw](clustalw.md) 2.1
@@ -168,6 +170,7 @@ Each entry shows the module name and its versions; load a version with
 - [hisat2](hisat2.md) 2.2.1
 - [hmmer](hmmer.md) 3.4
 - [humann](humann.md) 3.9, 4.0.0a2
+- [hybphaser](hybphaser.md) 2.1
 - [hybpiper](hybpiper.md) 2.3.4
 - [hyphy](hyphy.md) 2.5.51hf
 - [igv](igv.md) 2.19.7
@@ -178,6 +181,7 @@ Each entry shows the module name and its versions; load a version with
 - [kraken2](kraken.md) 2.17.1, 2.17.2
 - [mafft](mafft.md) 7.525
 - [magscot](magscot.md) 1.1
+- [mapdamage](mapdamage.md) 2.2.3
 - [mash](mash.md) 2.3
 - [megahit](megahit.md) 1.2.9
 - [meme](meme.md) 5.5.7
@@ -193,13 +197,18 @@ Each entry shows the module name and its versions; load a version with
 - [ncbi-toolkit](ncbi-toolkit.md) 28_0_12
 - [nextflow](nextflow.md) 25.10.2-standalone, 26.04.6-standalone
 - [ngs-primerplex](ngs-primerplex.md) 1.3.4
+- [nquire](nquire.md) 2018.04.05
+- [obitools4](obitools4.md) 4.4.46, 4.5.2
+- [orthofinder](orthofinder.md) 3.2
 - [perl-bioperl](bioperl.md) 1.7.8
 - [phylip](phylip.md) 3.697
 - [phylonet](phylonet.md) 3.8.5
 - [phyparts](phyparts.md) 0.0.1
+- [phytop](phytop.md) 0.3
 - [picard](picard.md) 3.3.0
 - [plink](plink.md) 1.9.0
 - [plink2](plink.md) 2.0.0-a.6.9, 2.0.0-b.1.3
+- ploidyfrost 2022.09.27
 - [prodigal](prodigal.md) 2.6.3
 - [prokka](prokka.md) 1.15.6
 - [py-bakta](bakta.md) 1.11.4
@@ -233,6 +242,7 @@ Each entry shows the module name and its versions; load a version with
 - [sanspanz](pannzer.md) 3.20250512
 - [seqkit](seqkit.md) 2.10.0, 2.13.0
 - [seqtk](seqtk.md) 1.4
+- [smudgeplot](smudgeplot.md) 0.5.4
 - [snakemake](snakemake.md) 7.32.4, 9.14.0, 9.16.2, 9.27.1
 - [sortmerna](sortmerna.md) 7.0.0
 - [spades](spades.md) 4.2.0, 4.3.0
