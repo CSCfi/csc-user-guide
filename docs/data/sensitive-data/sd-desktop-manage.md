@@ -74,7 +74,7 @@ ___
 
 ??? default "Method 1: Use CSC Tools to set access permissions"
 
-    If you haven't **SD Tools installer** already installed on your virtual desktop, follow these [instructions](sd-desktop-software.md#step-1-send-a-request).
+    If you haven't **SD Tools installer** already installed on your virtual desktop, follow these [instructions](sd-desktop-software.md#step-1-send-a-request-to-csc-service-desk).
 
     1. Keep the **Data Gateway** connection open or launch Data Gateway:
         - Select **SD Connect**.
