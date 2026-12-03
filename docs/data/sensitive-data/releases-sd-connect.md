@@ -4,6 +4,8 @@ This page provides an accessible overview of the major SD Connect releases, focu
 
 Version shortcuts:
 
+[SD Connect v.3.0.19](#sd-connect-v3019)
+
 [SD Connect v.3.0.2](#sd-connect-v302)
 
 [SD Connect v3.0.0 ](#sd-connect-v300)
@@ -11,6 +13,48 @@ Version shortcuts:
 [SD Connect v2.0.0](#sd-connect-v200-currently-in-use)
 
 [SD Connect v1.0.0](#sd-connect-v100-discontinued)
+
+
+
+
+
+## SD Connect v.3.0.19
+
+This release includes a number of improvements to the SD Connect bucket conversion tool and SD Connect command lien tool. 
+
+#### SD Connect bucket conversion tool (2026.9.5 → 2026.10.7)
+
+- Improved migration reliability for both CLI and GUI, including fixes for migration state tracking, multipart copy operations, token expiration handling, timeout management, retry logic, and empty-file processing.
+  
+- Enhanced support for large-scale migrations through reduced memory consumption, improved garbage collection, and more robust handling of large files.
+Improved compatibility across environments, including Windows filename support, Unicode bucket names, and slow network connections.
+
+- Added better operational visibility with automatic CLI log files and end-of-migration reports.
+  
+- Strengthened handling of SD Connect v1/v2/v3 bucket migrations, including shared bucket permissions, object segment discovery, access preservation, and safeguards to prevent accidental deletion of unsupported v1 objects.
+
+- Improved migration reporting, progress tracking, verification, and overall user experience.
+
+
+#### SD Connect command lien tools (2026.10.0 → 2026.10.5)
+
+- Added tools to preserve and repair shared bucket access permissions during SD Connect v2 to v3 conversions.
+  
+- Improved stability and compatibility of shared bucket permission management.
+  
+- Increased performance of SD Connect v3 uploads through the adoption of presigned URLs.
+  
+- Improved reliability for large file downloads through increased timeout thresholds.
+  
+- Enhanced usability with automatic version reporting and corrected version flag handling.
+
+- New fix-shared-bucket-segment-access command for migration-related access management.
+  
+- New --force-shared-upload option to restrict uploads to shared buckets only.
+  
+- Deprecation warning for legacy Swift mode.
+
+
 
 ## SD Connect v3.0.2 
 
