@@ -162,7 +162,7 @@ srun --interactive -p small -t 00:10:00 -n 8 -A project_2001659 bash -c "visit -
 
 ### Supported file formats
 
-VisIt reads a large number of file formats. The Roihu-CPU module includes,
+VisIt reads a large number of file formats. The Roihu-CPU module (3.5.0) includes,
 among others, support for Silo, HDF5, NetCDF, ADIOS2, Conduit Blueprint,
 MFEM, VLSV and the VTK formats.
 
