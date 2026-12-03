@@ -108,7 +108,13 @@ uv tool install git+https://github.com/CSCfi/firecrest-mcp.git
 !!! warning "Alpha version"
     The server is an alpha version. Use it with care. Bug fixes can be released at any time, so
     keep your installation up to date. The server checks its version itself and tells you when a
-    newer version is available. To update the server to the latest version, run:
+    newer version is available. To see the installed version, run:
+
+    ```bash
+    firecrest-mcp --version
+    ```
+
+    To update the server to the latest version, run:
 
     ```bash
     uv tool upgrade firecrest-mcp
@@ -398,7 +404,7 @@ or GPU nodes only, list only those partitions in `partitions`.
 |---|---|---|
 | <code style="white-space: nowrap">remote_paths</code> | Paths on Roihu that the file, transfer and job tools accept | Use a subdirectory of your own, not the whole project directory, which also contains the data of other project members. |
 | <code style="white-space: nowrap">local_paths</code> | Paths on your workstation that `upload` sends from, `download` writes to and `submit` reads job scripts from | Use absolute paths. Do not add your home directory, `~/.ssh` or other places with credentials. |
-| <code style="white-space: nowrap">accounts</code><br><code style="white-space: nowrap">default_account</code> | Projects that `submit` and the tools that may start a transfer job bill | If you are a member of several projects, list only the project that the local project belongs to. |
+| <code style="white-space: nowrap">accounts</code><br><code style="white-space: nowrap">default_account</code> | Projects that jobs from `submit` and transfer jobs are billed to. Also the projects whose jobs `job_metadata`, `cancel_job` and `attach_to_job` act on. | If you are a member of several projects, list only the project that the local project belongs to. |
 | <code style="white-space: nowrap">partitions</code><br><code style="white-space: nowrap">default_partition</code> | [Partitions][partitions] that `submit` uses | Start with test partitions such as `test` or `gputest`, and add larger ones once the code works. |
 | <code style="white-space: nowrap">reservations</code> | Reservations that `submit` accepts | Add a reservation only while you need it, for example during a course. |
 | <code style="white-space: nowrap">groups</code> | Groups that `chgrp` can set | Without the key, the agent cannot change the group of any file. |
@@ -416,8 +422,9 @@ If there is no default either, the tool fails. The tools that may start a transf
 
 The config is invalid if it contains an unknown key, for example a misspelled one, if
 `default_account` is not in `accounts`, or if `default_partition` is not in `partitions`. Every
-tool that reads an invalid config fails until you fix it. The status tools, and the job tools
-other than `submit`, also work without a config.
+tool that reads an invalid config fails until you fix it. The status tools and the `job_info`
+tool also work without a config. The other job tools act only on jobs under a project in
+`accounts`, so they need a config.
 
 ## What the server protects against
 
@@ -430,6 +437,7 @@ The checks in the server and the config prevent, for example, the following:
 | A job is billed to the wrong project | `submit` always passes an account from `accounts` |
 | The agent submits a large job before the code is tested | `submit` only uses partitions from `partitions` |
 | The agent cancels another user's jobs | Job tools only work on your own jobs |
+| The agent reads, cancels or runs commands in the jobs of another of your projects | `job_metadata`, `cancel_job` and `attach_to_job` only work on jobs under a project in `accounts` |
 | The agent shares files with the wrong group | `chgrp` only sets groups from `groups` |
 
 ## What the server does not protect against
@@ -449,3 +457,8 @@ shows. Check the job script and its environment variables before you approve a j
 
 In addition, the server does not check where symlinks on Roihu lead, and the file and transfer tools
 can start transfer jobs in the `interactive` partition, even if it is not in `partitions`.
+
+`job_info` lists all of your jobs, including those of projects that are not in `accounts`. It
+shows their working directories, job names and the names of their steps. A step started with
+`srun` is named after the program it runs unless the script names it. The agent can therefore see
+which programs the jobs of your other projects run, but not their arguments or data.
