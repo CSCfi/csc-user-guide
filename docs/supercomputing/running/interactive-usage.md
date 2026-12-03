@@ -54,7 +54,7 @@ for information on the available resources.
 
 Once GPU slicing is implemented, the GH200 GPUs in the `gpuinteractive` partition
 will be divided into smaller Multi-Instance GPU (MIG) slices using the `1g.24gb` profile.
-Each slice will provide one-seventh of the GPU compute capacity and one-quarter of the
+Each slice will provide one seventh of the GPU compute capacity and one quarter of the
 GPU memory capacity of a full GH200 GPU, giving each slice 24 GiB of GPU memory. With
 two nodes, four GPUs per node, and up to four slices per GPU, the partition can provide
 up to 32 GPU slices in total.

@@ -332,7 +332,7 @@ Note that the `--gres` reservation is on a per-node basis. There are 4 GPUs per 
     The MIGs are not configured yet.
 
 In the `gpuinteractive` partition, the GH200 GPUs are sliced into smaller Multi-Instance GPUs (MIG).
-Each MIG has one-seventh of the compute capacity and one-quarter of the GPU memory capacity of a full GH200 GPU, providing 24 GiB of GPU memory.
+Each MIG has one seventh of the compute capacity and one quarter of the GPU memory capacity of a full GH200 GPU, providing 24 GiB of GPU memory.
 
 The maximum number of CPU cores and the amount of CPU memory available to a job is less than on a partition with full GPUs.
 These limits will be documented once the MIG configuration has been finalized.
