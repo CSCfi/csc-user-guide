@@ -1,8 +1,8 @@
 # Cloud services
 
-## Pukki: Mariadb 12.3.4 added, 3.12.2026
+## Pukki: MariaDB 12.3.4 added, 3.12.2026
 
-Mariadb 12.3.4 is now available in Pukki. See [MariaDB's documentation](https://mariadb.com/docs/release-notes/community-server) for release notes.
+MariaDB 12.3.4 is now available in Pukki. See [MariaDB's documentation](https://mariadb.com/docs/release-notes/community-server) for release notes.
 
 ## Pukki: PostgreSQL 14 removed and PostgreSQL 17.12 added, 25.11.2026
 
