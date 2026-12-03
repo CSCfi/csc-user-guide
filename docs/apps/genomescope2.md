@@ -56,6 +56,8 @@ genomescope.R -i reads.histo -o genomescope_out -k 21
 The plots and a summary of the estimated genome properties are written to
 `genomescope_out`. Use `-p` to set the ploidy if it is not 2.
 
+To infer the ploidy from the same reads, see [Smudgeplot](smudgeplot.md).
+
 ### Example batch script
 
 Counting the k-mers takes the most time and memory, so run the whole analysis as a
