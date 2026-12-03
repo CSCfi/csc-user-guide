@@ -21,6 +21,9 @@ some extra time for the procedure.
 * It's only possible to rebuild instances specifically marked as requiring a rebuild from
   the web GUI. To rebuild other database instances, you have to use the command-line tools. See
   section [below](#rebuilding-database-instances-using-the-openstack-command-line-client).
+* The certificate on the database instances will be recreated in case you are verifiying the
+  certificate of your database instance you need to ensure that you are updating your client
+  configuration.
 
 
 ## Rebuilding database instances using the web GUI interface
