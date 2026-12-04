@@ -29,6 +29,9 @@
     "files.associations": {
         "**/overrides/**/*.html": "jinja-html",
         "**/overrides/**/*.jinja.css": "jinja-css",
+        "**/development/packages*.txt": "pip-requirements",
+        "**/tests/travis/sparse-checkout-*": "ignore",
+        ".codespellrc": "ini",
     },
     // Set line endings for new files explicitly to LF ("\n") instead of CRLF ("\r\n").
     "files.eol": "\n",
