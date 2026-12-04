@@ -5,7 +5,7 @@
 ;                     .eps and .txt files, you'd give "*.eps,*.txt" to this
 ;                     option.
 
-skip = *.svg,*.pdf,docs/ref.md
+skip = *.svg,*.pdf,docs/ref.md,includes/snippets/ref/*.md
 
 
 ; --ignore-regex IGNORE_REGEX
