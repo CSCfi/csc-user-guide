@@ -1,6 +1,6 @@
 # SD Connect: release page
 
-This page provides an accessible an user friendly overview of the major SD Connect releases, focusing on improvements in usability, security, automation and backward compatibility. The service offers both a web interface and command‑line tools. For a more detailed technical overview of all changes, please refer to the release notes available on GitHub [SD Connect Command line tool](https://github.com/CSCfi/sd-lock-util/releases) and [SD Connect bucket Conversion tools](https://github.com/CSCfi/sd-connect-s3-migrate/releases).
+This page provides an accessible and user-friendly overview of the major SD Connect releases, focusing on improvements in usability, security, automation and backward compatibility. The service offers both a web interface and command‑line tools. For a more detailed technical overview of all changes, please refer to the release notes available on GitHub [SD Connect Command line tool](https://github.com/CSCfi/sd-lock-util/releases) and [SD Connect bucket Conversion tools](https://github.com/CSCfi/sd-connect-s3-migrate/releases).
 
 Version shortcuts:
 
