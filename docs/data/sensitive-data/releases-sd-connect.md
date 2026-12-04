@@ -1,8 +1,13 @@
 # SD Connect: release page
 
-This page provides an accessible overview of the major SD Connect releases, focusing on improvements in usability, security, automation and backward compatibility. The service offers both a web interface and command‑line tools.
+This page provides an accessible and user-friendly overview of the major SD Connect releases, focusing on improvements in usability, security, automation and backward compatibility. The service offers both a web interface and command‑line tools. For a more detailed technical overview of all changes, please refer to the release notes available on GitHub [SD Connect Command line tool](https://github.com/CSCfi/sd-lock-util/releases) and [SD Connect bucket Conversion tools](https://github.com/CSCfi/sd-connect-s3-migrate/releases).
 
 Version shortcuts:
+
+
+[SD Connect v.3.0.26](#sd-connect-v3026)
+
+[SD Connect v.3.0.19](#sd-connect-v3019)
 
 [SD Connect v.3.0.2](#sd-connect-v302)
 
@@ -11,6 +16,67 @@ Version shortcuts:
 [SD Connect v2.0.0](#sd-connect-v200-currently-in-use)
 
 [SD Connect v1.0.0](#sd-connect-v100-discontinued)
+
+
+## SD Connect v.3.0.26
+
+This release includes a number of improvements to the SD Connect bucket conversion tool and SD Connect command line tool. 
+
+####  SD Connect Command line tool (2026.10.5 →2026.12.0)
+
+- Uploads in S3 mode are now faster, and the sd-unlock command no longer asks for CSC credentials when they aren't needed.
+- Added support for more Linux platforms, including ARM-based systems, and introduced a new option to ensure files are uploaded only to a shared bucket when required.
+- Users will  now receive a notification when using Swift mode, as it is being phased out.
+- In addition, this release includes behind-the-scenes improvements to reliability, maintenance, and the build process.
+
+
+
+##### SD Connect bucket conversion tool (2026.10.7→ 2026.12.1)
+
+
+-  improved error handling so that empty files no longer cause unexpected failures, and users will now see clearer messages when action is needed.
+- the conversion tool CLI now validates URLs and authentication tokens before a migration starts, helping prevent configuration mistakes.
+- We have also fixed an issue that could interrupt migrations due to invalid object part numbering. In addition, the GUI now reuses existing valid EC2 credentials instead of creating new ones unnecessarily.
+- updated dependencies and improved our build and testing processes to enhance overall stability and performance.
+
+
+
+
+## SD Connect v.3.0.19
+
+This release includes a number of improvements to the SD Connect bucket conversion tool and SD Connect command line tool. 
+
+#### SD Connect command line tools (2026.10.0 → 2026.10.5)
+
+- Added tools to preserve and repair shared bucket access permissions during SD Connect v2 to v3 conversions.
+  
+- Improved stability and compatibility of shared bucket permission management.
+  
+- Increased performance of SD Connect v3 uploads through the adoption of presigned URLs.
+  
+- Improved reliability for large file downloads through increased timeout thresholds.
+  
+- Enhanced usability with automatic version reporting and corrected version flag handling.
+
+- New fix-shared-bucket-segment-access command for migration-related access management.
+  
+
+
+#### SD Connect bucket conversion tool (2026.9.5 → 2026.10.7)
+
+- Improved migration reliability for both CLI and GUI, including fixes for migration state tracking, multipart copy operations, token expiration handling, timeout management, retry logic, and empty-file processing.
+  
+- Enhanced support for large-scale migrations through reduced memory consumption, improved garbage collection, and more robust handling of large files.
+Improved compatibility across environments, including Windows filename support, Unicode bucket names, and slow network connections.
+
+- Added better operational visibility with automatic CLI log files and end-of-migration reports.
+  
+- Strengthened handling of SD Connect v1/v2/v3 bucket migrations, including shared bucket permissions, object segment discovery, access preservation, and safeguards to prevent accidental deletion of unsupported v1 objects.
+
+- Improved migration reporting, progress tracking, verification, and overall user experience.
+
+
+
 
 ## SD Connect v3.0.2 
 
