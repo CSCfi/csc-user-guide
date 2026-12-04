@@ -15,12 +15,27 @@ Version shortcuts:
 [SD Connect v1.0.0](#sd-connect-v100-discontinued)
 
 
+## SD Connect v.3.0.23
+
+This release includes a number of improvements to the SD Connect bucket conversion tool and SD Connect command line tool. 
+
+#### 
+
+
+##### SD Connect bucket conversion tool (2026.10.7→ 2026.12.1)
+
+This release includes several improvements to make conversion more reliable and easier to use:
+-  improved error handling so that empty files and empty segmented objects no longer cause unexpected failures, and users will now see clearer messages when action is needed.
+- the conversion tool CLI now validates URLs and authentication tokens before a migration starts, helping prevent configuration mistakes.
+- We have also fixed an issue that could interrupt migrations due to invalid object part numbering. In addition, the GUI now reuses existing valid EC2 credentials instead of creating new ones unnecessarily.
+- updated dependencies and improved our build and testing processes to enhance overall stability and performance.
+
 
 
 
 ## SD Connect v.3.0.19
 
-This release includes a number of improvements to the SD Connect bucket conversion tool and SD Connect command lien tool. 
+This release includes a number of improvements to the SD Connect bucket conversion tool and SD Connect command line tool. 
 
 #### SD Connect bucket conversion tool (2026.9.5 → 2026.10.7)
 
@@ -36,7 +51,7 @@ Improved compatibility across environments, including Windows filename support, 
 - Improved migration reporting, progress tracking, verification, and overall user experience.
 
 
-#### SD Connect command lien tools (2026.10.0 → 2026.10.5)
+#### SD Connect command line tools (2026.10.0 → 2026.10.5)
 
 - Added tools to preserve and repair shared bucket access permissions during SD Connect v2 to v3 conversions.
   
