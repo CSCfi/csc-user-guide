@@ -60,10 +60,6 @@ This release includes a number of improvements to the SD Connect bucket conversi
 
 - New fix-shared-bucket-segment-access command for migration-related access management.
   
-- New --force-shared-upload option to restrict uploads to shared buckets only.
-  
-- Deprecation warning for legacy Swift mode.
-
 
 
 #### SD Connect bucket conversion tool (2026.9.5 → 2026.10.7)
