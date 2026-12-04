@@ -103,7 +103,7 @@ However, you should avoid mixing protocols. If an object is loaded using `allas:
 
 ## Create buckets and upload objects
 
-The data in Allas is arranged into containers called buckets. You can consider them as root-level directories. All buckets in Allas must have unique names – you cannot create a bucket if some other project has already used that bucket name. It is a good rule of thumb to have something project- or user-specific in the bucket name, e.g. _2000620-raw-data_. See the [checklist](../introduction.md#naming-buckets-and-objects) for how to name a bucket. Further avoid upper case letters and spcial characters, including uderscore (_) in the bucket names. In the object names inside the bucket these scahracters are allowed.
+The data in Allas is arranged into containers called buckets. You can consider them as root-level directories. All buckets in Allas must have unique names – you cannot create a bucket if some other project has already used that bucket name. It is a good rule of thumb to have something project- or user-specific in the bucket name, e.g. _2000620-raw-data_. See the [checklist](../introduction.md#naming-buckets-and-objects) for how to name a bucket. Further avoid upper case letters and special characters, including uderscore (_) in the bucket names. In the object names inside the bucket these scahracters are allowed.
 
 In the case of _Rclone_, create a bucket:
 ```text

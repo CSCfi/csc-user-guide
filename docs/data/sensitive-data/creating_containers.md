@@ -223,7 +223,7 @@ source ${HOME}/allas-cli-utils/allas_conf -u kkayttaj --sdc
 
 The command above asks for the password of the CSC user account and then lists the SD Connect projects that the user account has available.
 In this case we select the number that defines project _project_2000123_. After that the command ask for project specific API Key that can be created in the SD Connect web interface: [https://sd-connect.csc.fi](https://sd-connect.csc.fi).
-After the configuation the SD Connect connection to the selected project will remain active for the next 24 hours.
+After the configuration the SD Connect connection to the selected project will remain active for the next 24 hours.
 
 Now we can access SD Connect with [a-tools](../Allas/using_allas/a_commands.md). 
 Next we upload the container image we just created to SD Connect with command:

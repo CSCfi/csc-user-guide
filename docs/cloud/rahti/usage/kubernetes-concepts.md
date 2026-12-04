@@ -315,7 +315,7 @@ data:
   data.prop.a: hello
   data.prop.b: bar
   data.prop.long: |-
-    fo=bar
+    foo=bar
     baz=notbar
 ```
 
@@ -379,7 +379,7 @@ spec:
 Deploy the pod using the `oc create -f configmap-pod.yaml` command. The output log of this container, obtained with the command `oc logs my-config-map-pod`, should be:
 
 ```
-fo=bar
+foo=bar
 baz=notbar
 
 DATA_PROP_A=hello

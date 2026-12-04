@@ -140,7 +140,7 @@ data in a secure environment.
 </div>
 
 
-Before creating a Big Memory or GPU desktop option, please provide the following information by writing to servicedesk@csc.fi (subjet SD Desktop):
+Before creating a Big Memory or GPU desktop option, please provide the following information by writing to servicedesk@csc.fi (subject SD Desktop):
 
 - Expected usage timeline
 - Software or applications to be used, including type of analysis to be performed

@@ -54,7 +54,7 @@ always contact the owner of the dataset in question.
 
 ## Discover research data
 
-When utilizing and re-using data collected or produced by others, the origin,
+When utilizing and reusing data collected or produced by others, the origin,
 content, location, license, restrictions of use, and other necessary
 information are needed. Search services include descriptive information
 (metadata) on research datasets. The better the description of the dataset is,
