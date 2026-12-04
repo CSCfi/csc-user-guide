@@ -21,7 +21,7 @@ Containers are the running instances of Docker images.
 
 To better explain these concepts, let's follow some examples. First, in order to run images you will need to install a 
 container engine like [Docker](https://docs.docker.com/engine/install/) or [Podman](https://podman.io/docs/installation),
-in this bellow example we consider docker but the same commands works with podman. In a local terminal, run the
+in this below example we consider docker but the same commands works with podman. In a local terminal, run the
 following command
 
 

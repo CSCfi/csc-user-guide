@@ -74,7 +74,7 @@ useful in the future, this is not always possible, as archiving everything
 could prove to be costly and time-consuming and in some cases, unethical. If
 you are gathering data from human research participants, you will also need to
 ensure that you have gained their informed and valid consent for the specific
-archival, share and re-use. Files that are not published, archived or preserved
+archival, share and reuse. Files that are not published, archived or preserved
 should be deleted when they have fulfilled their purpose. Researchers have a
 legal responsibility for collected data and sensitive data should be
 appropriately disposed. Deleting files is not enough as tools are available to

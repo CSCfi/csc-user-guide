@@ -55,6 +55,6 @@
 * Tuomas Yrttimaa, UEF: [Matlab and Puhti as tools for processing terrestrial laser scanning data](https://a3s.fi/gis-workshops/2022_point_cloud_workshop/yrttimaa_tls_matlab.pdf)
 * Jon Atherton, University of Helsinki: [Optical sensing and 4D modelling of plant ecophysiological traits](https://a3s.fi/gis-workshops/2022_point_cloud_workshop/atherton_4d_modeling_odm.pdf)
 * Jiri Pyörälä, University of Helsinki, NLS/FGI: [Experiences with PCLpy on Puhti](https://a3s.fi/gis-workshops/2022_point_cloud_workshop/pyorala_pclpy.pdf)
-* Timo Pitkänen, LUKE: [Constructing forest trees from laser scanning points - automatized analyses using Matlab and R](https://a3s.fi/gis-workshops/2022_point_cloud_workshop/pitkanen_r_matlab.pdf)
+* Timo Pitkänen, LUKE: [Constructing forest trees from laser scanning points - automatized analyses using Matlab and R](https://a3s.fi/gis-workshops/2022_point_cloud_workshop/pitkanen_r_matlab.pdf)<!-- codespell:ignore automatized -->
 * Ville Tuominen, LUKE: [Using Agisoft Metashape in cPouta virtual machine](https://a3s.fi/gis-workshops/2022_point_cloud_workshop/tuominen_agisoft_metashape_in_cpouta.pdf)
 * [Discussion notes](https://hackmd.io/@GeospatialCSC/pointcloud_workshop)

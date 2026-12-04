@@ -19,7 +19,7 @@
 
 Sensitive Data (SD) Connect enables the secure storage and sharing of sensitive data. It automatically encrypts files during upload through an easy-to-use interface. For uploads larger than 100 GB, a command-line tool is available which also provides automated key management.
 
-With secondary use data, it is essential to **follow the practises presented in this user guide to comply with the Findata regulation and the Secodary Use Act**. Researches can access the data delivered for them only on SD Desktop service and via a specific Secondary Use type CSC project, which restricts the data access only to the authorized individuals and for the duration of the data permit.
+With secondary use data, it is essential to **follow the practises presented in this user guide to comply with the Findata regulation and the Secondary Use Act**. Researches can access the data delivered for them only on SD Desktop service and via a specific Secondary Use type CSC project, which restricts the data access only to the authorized individuals and for the duration of the data permit.
 
 <div class="grid cards" markdown>
 
@@ -179,7 +179,7 @@ In addition, you can cancel the data access either permanently or temporarily by
 2. In the Share window **scroll down to This bucket is shared to title**. Delete permission by clicking **Delete** button on the right side of the project.
 ![Change permissions](https://a3s.fi/docs-files/sensitive-data/SD_Connect/SD-ConnectNew_ShareDeletePermission1.png)
 
-3. A notification will open above the project list. **You may have to scroll up to see it.** Confirm your choise by clicking **Delete Permissions** button.
+3. A notification will open above the project list. **You may have to scroll up to see it.** Confirm your choice by clicking **Delete Permissions** button.
 ![Accept](https://a3s.fi/docs-files/sensitive-data/SD_Connect/SD-ConnectNew_ShareDeletePermission2.png)
 
 

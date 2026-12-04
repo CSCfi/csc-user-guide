@@ -139,7 +139,7 @@ If course instructor or if another member of your CSC project has already instal
 * Copy the file sd-installer-ubuntu22.desktop from this folder  and paste it to the virtual desktop.
 * Right-click the copied file on the desktop and select “Allow Launching”. Then double-click the file. This opens the installer tool.
 * Click the “Whisper” button in the tool to install the speech recognition software.
-* Note that this step will also install bu default VS Code and automatically add the launch icons for any software that other project members have placed in the shared folder.
+* Note that this step will also install by default VS Code and automatically add the launch icons for any software that other project members have placed in the shared folder.
 
     ![Open apps](https://a3s.fi/docs-files/sensitive-data/SD_Desktop/sd-installer1.png)
 
