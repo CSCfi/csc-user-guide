@@ -282,6 +282,7 @@ GPU-accelerated tools:
 - [nextflow](nextflow.md) 25.10.2-standalone, 26.04.6-standalone
 - [py-medaka](medaka.md) 2.2.2
 - [snakemake](snakemake.md) 7.32.4, 9.14.0, 9.16.2, 9.27.1
+- [topaz](topaz.md) 0.3.21
 
 </div>
 
