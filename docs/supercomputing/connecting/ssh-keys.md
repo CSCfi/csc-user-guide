@@ -84,8 +84,8 @@ You can add your public key through the
     ![New key added](https://a3s.fi/docs-files/ssh-key-added.png 'New key added')
 
 !!! info "Supported key types and formatting"
-    Supported key types are Ed25519 and RSA 4096 through 16384. **We strongly
-    recommend Ed25519**.
+    Currently supported key types are Ed25519 and RSA 4096 through 16384. **We strongly
+    recommend RSA and support for Ed25519 keys will be phased out**.
 
     Your public key should consist of the SSH key type, the key sequence and an
     optional comment, all separated by single spaces. Make sure to add the
@@ -93,7 +93,7 @@ You can add your public key through the
     space characters. If your key is improperly formatted, an error message is
     displayed. A key in the correct format looks like this:
     ```
-    ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDlapOdeoxNvz/1AZFRjGAPnPj8pzzz3skI+a+yJS5b7 optional-comment
+    ssh-rsa AAAAAB3NzaC1yc2EAAAADAQABAAACAQDZ1Jfw2SfCzF3G/mS7pR9yBxGr0/uY/YzzQOE7iC3Ju3Jrj1jvqRjn8HuH36SzIIO2Ysa68WIPMCEKGKg9womvlkukYizmEP8yLPWDPnHV5oy6IEwZ8p9mB/h5n7fvfbwFERimyFU4sWdFJrpjO7mggd7y+0QGlI5OFJjpZ++OWvzvSIsuegyGhTM2hZwHgLU9UdV43n66R+BtWOEGS7SWK8DAJkZOLuwQxbnVlaLGEebnTkcvKhPOoIRym3PQZopUszoFBg+bweH8uwsyuWgvMoqtOfOtJoeeDVf1GpPN2XaVA2cvv2GR9CiFhah3FCxXqYfhXVGB2Iw2jrivLlMrLEzeV3fpDd1OAVJLVLnhef3hOGPMo0Djhjpf0y0faV72uTHYDwGGguk/SRqWyvRlclmYDiCWVSWGy05lUFkFwse/qbTtK0vVxcIpbfRDPp4yZ7XL0x1Hy+uDAyCpAWJ7LJBVC7bh67xLlTj06ZeSxAU0CEqgbto2jmC8vbB3300XXxVdp6O8GQZG7ATDzMkP5ZlYJIEUUDkqsK3BhKnfTTTg0vpV+UnUj8VdffnWBgHAXFNFFyXuUR79d7fPja7tX/vhVaucYN9h33wF87uvS8bqm3BVmPLNVBAIJ5eWpIl1DjWagc0V/yOLhpzVIzlottivkyrVXyiUN1hwIIM3uQ== optional-comment
     ```
 
 Users can check their public key file on Roihu using the command:
@@ -141,8 +141,8 @@ We recommend trying the MyCSC workflow first, since it should work out-of-the-bo
         connecting, working with SSH agent, etc.
 
         For example, if you've stored your SSH private key in
-        `~/.ssh/id_ed25519`, please save your SSH certificate as
-        `~/.ssh/id_ed25519-cert.pub`.
+        `~/.ssh/id_rsa`, please save your SSH certificate as
+        `~/.ssh/id_rsa-cert.pub`.
 
 1. **Connect to Roihu following these instructions**:
 
@@ -213,7 +213,7 @@ following instructions illustrate only basic usage.
             - The signed certificate is automatically downloaded and added to
               your SSH agent.
             - The signed certificate is saved as
-              `<key>-cert.pub` (e.g., `~/.ssh/id_ed25519-cert.pub`).
+              `<key>-cert.pub` (e.g., `~/.ssh/id_rsa-cert.pub`).
         6. You now have everything ready to **[connect to Roihu following these instructions](ssh-unix.md#basic-usage)**.
 
     === "Windows"
