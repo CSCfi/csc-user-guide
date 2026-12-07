@@ -31,7 +31,7 @@ This release includes a number of improvements to the SD Connect bucket conversi
 
 
 
-##### SD Connect bucket conversion tool (2026.10.7→ 2026.12.1)
+#### SD Connect bucket conversion tool (2026.10.7→ 2026.12.1)
 
 
 -  improved error handling so that empty files no longer cause unexpected failures, and users will now see clearer messages when action is needed.
