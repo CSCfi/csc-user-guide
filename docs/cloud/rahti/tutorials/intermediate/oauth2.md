@@ -3,6 +3,9 @@
 
 # How to deploy OAuth2 Proxy in Rahti
 
+!!! note Quickstart
+    This tutorial is part of the [Rahti Quick Starts](../../get-started/web-interface.md#quick-starts). You can find it [here](https://console.rahti.csc.fi/quickstart?quickstart=qs-oauth2-proxy)
+
 We will explain how to deploy and use [OAuth2 Proxy](https://oauth2-proxy.github.io/oauth2-proxy/) to provide authentication control
 using Providers such as Google, GitHub, and others.
 
