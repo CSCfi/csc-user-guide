@@ -22,7 +22,7 @@ Version shortcuts:
 
 This release includes a number of improvements to the SD Connect bucket conversion tool and SD Connect command line tool. 
 
-####  SD Connect Command line tool (2026.10.5 →2026.12.0)
+####  SD Connect Command line tool (2026.10.6 →2026.12.0)
 
 - Uploads in S3 mode are now faster, and the sd-unlock command no longer asks for CSC credentials when they aren't needed.
 - Added support for more Linux platforms, including ARM-based systems, and introduced a new option to ensure files are uploaded only to a shared bucket when required.
