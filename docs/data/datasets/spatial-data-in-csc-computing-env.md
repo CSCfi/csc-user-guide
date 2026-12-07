@@ -60,9 +60,9 @@ CSC has added to some datasets virtual rasters to Roihu. There are two variants 
 	*   NLS 2m DEM: `/dataset/project_2019680/mml/dem2m/dem2m_hierarchical.vrt`
 
 ## Paituli STAC
-STAC is a great option to search and download raster data. [Paituli STAC](https://paituli.csc.fi/stac) currently includes around 175 Finnish raster datasets:
+STAC is a great option to search and download raster data. [Paituli STAC](https://paituli.csc.fi/stac) currently includes around 185 Finnish raster datasets:
 
-* ~125 datasets from Paituli. All Paituli datasets have 2 assets - one with public URL-link to data and one Puhti-specific path. Puhti-specific paths can and should be used ONLY when working on CSC supercomputer Puhti.
+* ~125 datasets from Paituli. All Paituli datasets have 2 assets - one with public URL-link to data and one Roihu-specific path. Roihu-specific paths can and should be used ONLY when working on CSC supercomputer Roihu.
 * [ESA, Sentinel-2 products](http://urn.fi/urn:nbn:fi:fd-e1007ae5-1529-3e5c-8bf2-b218c77e25a5), processed to Level-2A (Surface Reflectance), a selection of mostly cloud-free products from Finland. Downloaded to CSC Allas by Maria Yli-Heikkilä (LUKE), Arttu Kivimäki (NLS/FGI) and Matias Heino (Aalto).
 * ~40 [Geoportti geocube datasets](https://vm0160.kaj.pouta.csc.fi/geocubes/datasets/), all recalculated to common grid at several different resolutions.
 * 12 [datasets from FMI Tuulituhohaukka STAC catalog](https://pta.data.lit.fmi.fi/stac/root.json), including Sentinel-1, Sentinel-2 and Landsat mosaics and indices.
