@@ -139,7 +139,7 @@ You can now disconnect the Data Gateway by clicking **Disconnect and sign out** 
 
 ### 4. Log out
 
-[Log out](sd-desktop-access-vm.md#log-out-from-virtual-desktop) from virtual desktop.
+[Log out](./sd-desktop-access-vm.md#log-out-from-virtual-desktop#2-log-out-from-virtual-desktop) from virtual desktop.
 
 ## Your next steps in this guide
 
