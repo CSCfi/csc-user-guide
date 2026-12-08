@@ -123,7 +123,7 @@ Some Finnish EO datasets are available locally at CSC. [Paituli STAC](https://pa
     
 [**NASA Earthdata**](https://search.earthdata.nasa.gov) provides among many others [harmonized Landsat 8 and Sentinel-2 dataset](https://hls.gsfc.nasa.gov/). [NASA STAC](https://cmr.earthdata.nasa.gov/search/site/docs/search/stac)
 
-**[Amazon Web Service (AWS) open EO data](https://registry.opendata.aws/?search=tags:gis,earth%20observation,events,mapping,meteorological,environmental,transportation)** is a collection of worldwide EO datasets provided by different organizations, including Landsat and Sentinel. Some of the data can be downloaded only on "requestor pays" basis. Currently, [Sentinel-2 L2A Cloud-optimized Geotiffs](https://registry.opendata.aws/sentinel-2-l2a-cogs/) by Element 84 are available for free, inc. STAC.
+**[Amazon Web Service (AWS) open EO data](https://registry.opendata.aws/?search=tags:gis,earth%20observation,events,mapping,meteorological,environmental,transportation)** is a collection of worldwide EO datasets provided by different organizations, including Landsat and Sentinel. Some of the data can be downloaded only on "requester pays" basis. Currently, [Sentinel-2 L2A Cloud-optimized Geotiffs](https://registry.opendata.aws/sentinel-2-l2a-cogs/) by Element 84 are available for free, inc. STAC.
 
 **[Microsoft planetary computer](https://planetarycomputer.microsoft.com)** provides a STAC of all available data, which includes Sentinel, Landsat, MODIS. 
 
@@ -177,7 +177,7 @@ There is no single software perfect for every task and taste. The right software
 * Technical aspects:
     * Reproducibility: Does the tool provide the possibility to record work steps?
     * Supported operating systems: Can the tool be installed to the operating system available to you?
-    * Automation possibility: Can the tool execution be automatized for big data processing, if needed?
+    * Automation possibility: Can the tool execution be automatized for big data processing, if needed?<!-- codespell:ignore automatized -->
     * Combination possibility: Can you combine the tool with other tools?
     * Computational efficiency: Does the tool make good use of the available computational resources (especially GPUs)?
     * Support for parallel computing or batch processing

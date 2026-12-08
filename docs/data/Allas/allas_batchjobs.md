@@ -47,7 +47,7 @@ you can try again:
 ```text
 unset OS_PASSWORD
 ```
-To be able to use the automatized connection creation in batch jobs, you need to add the option `-f` to the
+To be able to use the automated connection creation in batch jobs, you need to add the option `-f` to the
 command, to skip certain internal checks that are not compatible with batch jobs.
 Further, _allas-conf_ is just an alias of a _source_ command that reads the Allas configuration script `allas_conf`.
 This aliased command is not available in batch jobs, so instead of _allas-conf_, you must use the command:

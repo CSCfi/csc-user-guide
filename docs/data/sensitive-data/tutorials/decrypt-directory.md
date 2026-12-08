@@ -7,8 +7,8 @@ of files and in those cases doing encryption or decryption file-by-file
 can be too laborious.
 
 These instructions provide simple scripting examples to
-illustrate how decryption process can be automatized.
-In practice automatized decryption process requires two
+illustrate how decryption process can be automated.
+In practice automated decryption process requires two
 functionalities:
 
   1. Constructing a loop that finds encrypted files
