@@ -133,9 +133,14 @@ After copying files to volume, adjust permissions for folders and files to enabl
 
 You can now disconnect the Data Gateway by clicking **Disconnect and sign out** if you no longer need to access to the data or import new data.
 
-!!! Note
-    If more than 10 Data Gateway connection are left open, Data Gateway will stop working. In this case, [contact CSC Service Desk](../../support/contact.md) (subject: SD Desktop).
+<div class="grid cards" markdown>
 
+- :material-alert:{ .lg .middle } **Note**
+  { .warning-card }
+
+    If more than 10 Data Gateway connection are left open, Data Gateway will stop working. In this case, [contact CSC Service Desk](../../support/contact.md) (subject: SD Desktop).
+    
+</div>
 
 ### 4. Log out
 
