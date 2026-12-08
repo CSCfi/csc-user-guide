@@ -2,6 +2,10 @@ docs/
 includes/
 overrides/
 translation/dictionary.yml
-properdocs.yml
+CONTRIBUTING.md
+FAQ.md
+GETTING_STARTED.md
 LICENSE.txt
-*.md
+properdocs.yml
+README.md
+STYLEGUIDE.md
