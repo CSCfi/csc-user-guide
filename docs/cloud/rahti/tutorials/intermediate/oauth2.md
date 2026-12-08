@@ -64,7 +64,7 @@ spec:
         - --redirect-url=https://demo-oauth2.rahtiapp.fi/oauth2/callback
         - --email-domain=*
         - --reverse-proxy=true
-        - --upstream=http://rahti-flask-hello.helm-demo.svc.cluster.local:8080/
+        - --upstream=http://rahti-flask-hello.<YOUR_CSC_PROJECT_NAME>.svc.cluster.local:8080/
         - --http-address=0.0.0.0:4180
         - --set-authorization-header=true
         - --set-xauthrequest=true
@@ -122,6 +122,7 @@ The most important things are:
 - `--client-id=` Copy from the GitHub OAuth Apps created previously
 - `--client-secret=` Copy from the GitHub OAuth Apps created previously
 - `--cookie-secret=` You can generate one by running this command: `openssl rand -base64 16`
+- `--upstream=` Replace `<YOUR_CSC_PROJECT_NAME>` by the name of your Rahti project
 
 Once done, apply the configuration:
 
@@ -157,7 +158,7 @@ Once you have validated your credentials and let GitHub access your data, you sh
 
 Congrats! You managed to deploy an OAuth2 Proxy to access your website.
 
-This example use the local service name `rahti-flask-hello.helm-demo.svc.cluster.local` of the Python Flask app in the Oauth2 yaml file. To make redirection work using the local service name, both apps (OAuth2 and the Python Flask app) must be deployed in the same Rahti project (namespace).
+This example use the local service name `rahti-flask-hello.<YOUR_CSC_PROJECT_NAME>.svc.cluster.local` of the Python Flask app in the Oauth2 yaml file. To make redirection work using the local service name, both apps (OAuth2 and the Python Flask app) must be deployed in the same Rahti project (namespace).
 
 If you want to have the two containers in the same pod, you can take a look at the advanced tutorial about [sidecars](../advanced/sidecar-proxy-authentication.md)
 
