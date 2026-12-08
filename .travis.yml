@@ -23,7 +23,7 @@ jobs:
       script:
         - codespell @tests/codespell/args
 
-      # Testing style-guide and slurm erros
+      # Testing style-guide and slurm errors
         # Valid slurm commands
         - bash tests/check_commands.bash
          # Valid partitions
