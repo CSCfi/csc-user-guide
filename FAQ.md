@@ -8,13 +8,14 @@ The [contributing guide](CONTRIBUTING.md) outlines the basic steps of starting c
   - [How to embed an external video?](#how-to-embed-an-external-video)
   - [How to add links?](#how-to-add-links)
   - [My PR did not pass the tests, what to do?](#my-pr-did-not-pass-the-tests-what-to-do)
+    - [The spell check failed](#the-spell-check-failed)
   - [How can I preview my edits?](#how-can-i-preview-my-edits)
     - [Using the preview feature for active branches hosted on Rahti](#using-the-preview-feature-for-active-branches-hosted-on-rahti)
     - [Locally using the ProperDocs tool](#locally-using-the-properdocs-tool)
       - [Venv](#venv)
       - [Conda](#conda)
       - [Preview server](#preview-server)
-      - [Tets](#tests)
+      - [Tests](#tests)
   - [How and who should I ask to review my PR?](#how-and-who-should-i-ask-to-review-my-pr)
   - [I was asked to review a PR, what should I do?](#i-was-asked-to-review-a-pr-what-should-i-do)
   - [When reviewing a PR, how to leave comments/suggest changes so that they appear as a diff in the conversation tab?](#when-reviewing-a-pr-how-to-leave-commentssuggest-changes-so-that-they-appear-as-a-diff-in-the-conversation-tab)
@@ -132,8 +133,11 @@ Tests are run to check, for example, that your pull request complies with the CS
 1. To the right of the failed test, click `Details`, which opens the `Checks` tab.
 1. Under the `Build Failed` section, click the link at `The build failed` to open the Travis CI page with logged details on the build.
     - Alternatively, look for your PR in the [list of csc-user-guide pull requests at Travis CI](https://app.travis-ci.com/github/CSCfi/csc-user-guide/pull_requests).
+1. The build consists of two jobs. Open the job that failed:
+    - **Site build check** builds the site with ProperDocs in strict mode. Strict mode fails on any warning, such as a broken link or a page missing from the navigation, and the testing hook runs further checks during the build.
+    - **Content source checks** runs the spell checker [codespell](https://github.com/codespell-project/codespell) and the `check_*.bash` scripts in the `tests` folder, which check, for example, Slurm batch script examples against the style guide.
 1. Scan through the Job log for any text marked in red. These are errors that the test found, and the reason for them is written before the red text.
-1. An example error is shown below. Here, Travis is performing a test build of the site in "strict mode" to see if ProperDocs reports any warnings. Look for lines starting with `WARNING - `:
+1. An example error from the Site build check job is shown below. Look for lines starting with `WARNING - `:
 
     ```console
     INFO    -  whats_new-hook: What's new entries read from 'support/wn/data-new.md'.
@@ -161,10 +165,28 @@ Tests are run to check, for example, that your pull request complies with the CS
     INFO    -  testing-hook: No internal links should point to the site domain.
 
     Aborted with 4 warnings in strict mode!
-    The command "bash tests/checkbuild.bash" exited with 1.
+    The command "properdocs build --strict" exited with 1.
     ```
 
 1. Fix the errors, commit and push the revised files to the same branch and the tests should now pass.
+
+### The spell check failed
+
+codespell reports each suspected misspelling as `path/to/file.md:LINE: word ==> suggestion`. Usually it's a real typo that you should just fix. If the word is correct, for example a software name, a command or an abbreviation, you can make codespell ignore it. Prefer the narrowest option that works, so that real typos elsewhere still get caught:
+
+- To ignore a word on a single line, add an inline `codespell:ignore` comment to that line. Name the word(s) to ignore, separated by commas. A bare `codespell:ignore` ignores every word on the line. In Markdown, use an HTML comment so that it isn't shown on the rendered page:
+
+    ```markdown
+    Run the analysis with Mapp and Teh. <!-- codespell:ignore mapp,teh -->
+    ```
+
+    Don't use this inside code blocks, where the comment would show up on the page. Use one of the options below instead.
+- To ignore whole lines, add them to [`tests/codespell/exclude-file.txt`](tests/codespell/exclude-file.txt). The lines must match exactly, including any leading whitespace, so a line stops being ignored if it is edited.
+- To ignore a word only in a specific context, such as a file name or a command, add a regular expression to `ignore-regex` in [`.codespellrc`](.codespellrc).
+- To ignore a word everywhere, add it to [`tests/codespell/ignore-words.txt`](tests/codespell/ignore-words.txt), one word per line. Note that this ignores the word in all files checked, so a real typo with the same spelling won't be caught either. The words are case sensitive.
+- To skip whole files, add a glob to `skip` in [`.codespellrc`](.codespellrc).
+
+See [codespell's README](https://github.com/codespell-project/codespell#readme) for more details on these options.
 
 ## How can I preview my edits?
 
@@ -255,6 +277,12 @@ PROPERDOCS_ENV=test bash tests/run_test_scripts.bash
 
 The tests depend on the Conda environment, so remember to activate it before running them, or use `conda run -n docs-env PROPERDOCS_ENV=test bash tests/run_test_scripts.bash`.
 
+The spell check needs codespell, which isn't included in the Conda environment. If codespell isn't found, the spell check is skipped with a warning. To include it, install codespell in the environment with `pip install codespell`. You can also run only the spell check, the same way the test automation runs it:
+
+```bash
+codespell @tests/codespell/args
+```
+
 
 ## How and who should I ask to review my PR?
 
@@ -264,10 +292,10 @@ The tests depend on the Conda environment, so remember to activate it before run
 
 ## I was asked to review a PR, what should I do?
 
-1. Read any comments left by the requestor. If you understand the content of the PR and have time, you're up for the task. Otherwise, communicate to the requestor that you're unable to review the PR so that they can request someone else.
-2. Ensure that all tests have passed. If the tests are failing, notify the requestor. [See also above](FAQ.md#my-pr-did-not-pass-the-tests-what-to-do).
+1. Read any comments left by the requester. If you understand the content of the PR and have time, you're up for the task. Otherwise, communicate to the requester that you're unable to review the PR so that they can request someone else.
+2. Ensure that all tests have passed. If the tests are failing, notify the requester. [See also above](FAQ.md#my-pr-did-not-pass-the-tests-what-to-do).
 3. Check which files have been modified under tab `Files changed`. The panel shows the _diff_, i.e. which lines have been deleted and which have been added. Focus on these changes, but also look that the content looks good and is correct overall. Are there typos, is the text clear and concise, is the content accessible (see [Style Guide](STYLEGUIDE.md#accessibility))?
-4. Go to the [Rahti preview page](https://csc-guide-preview.rahtiapp.fi/origin/) of the branch and check that the formatting of the page looks good. If the requestor has not left the preview link as a comment, select the branch from list. The name of the branch can be seen in the PR under the title (e.g. `username wants to merge N commits into master from name-of-branch`). It's important that you view the page in the preview because the preview feature of GitHub does not show all formatting correctly, e.g. indentation of bullet-point lists. Check that links work. Note that absolute internal links will not work in the preview, but work on docs.csc.fi.
+4. Go to the [Rahti preview page](https://csc-guide-preview.rahtiapp.fi/origin/) of the branch and check that the formatting of the page looks good. If the requester has not left the preview link as a comment, select the branch from list. The name of the branch can be seen in the PR under the title (e.g. `username wants to merge N commits into master from name-of-branch`). It's important that you view the page in the preview because the preview feature of GitHub does not show all formatting correctly, e.g. indentation of bullet-point lists. Check that links work. Note that absolute internal links will not work in the preview, but work on docs.csc.fi.
 5. If there are small errors, for example typos, you can correct these directly in the PR: In the `Files changed` tab go the file you want to correct, select `Edit file` (behind the three dots in the top right corner). *Commit the corrections to the same branch so that they get added to the PR!*
 6. If there are substantial revisions that should be made, click the green `Review changes` button in the top right corner and select `Request changes`. You can also leave general feedback without explicit approval. It's a good idea to suggest changes so that they appear as a diff in the conversation tab, [see here](FAQ.md#when-reviewing-a-pr-how-to-leave-commentssuggest-changes-so-that-they-appear-as-a-diff-in-the-conversation-tab).
 7. Once all corrections have been made, approve the changes (also behind the `Review changes` button). Someone with merge privileges will merge the PR into master.
