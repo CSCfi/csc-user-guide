@@ -15,7 +15,7 @@ skip = *.svg,*.pdf,docs/ref.md,includes/snippets/ref/*.md
 ;                     word chars, e.g., "\bmatch\b". Defaults to
 ;                     empty/disabled.
 
-ignore-regex = \b\w+\.tre\b|^ans =$|\bbwa sampe\b|\b(mailto:|module \w+ |srun |/|\.)namd\d?\b
+ignore-regex = \b\w+\.tre\b|\b\w+\.sav\b|^ans =$|\bbwa sampe\b|\b(mailto:|module \w+ |srun |/|\.)namd\d?\b
 
 
 ; --ignore-multiline-regex IGNORE_MULTILINE_REGEX
