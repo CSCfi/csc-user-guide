@@ -14,7 +14,7 @@ Once a virtual desktop is created, each CSC project member can access it through
 - :material-close-circle:{ .lg .middle } **Desktop storage limit**
   { .error-card }
     
-    Desktops have 80 GB of storage by default. **If you save more than 80 GB of data to your desktop, it becomes unresponsive and you may lose your data**. To avoid this, please create and attach a [**volume**](sd-desktop-create.md#create-volume) to your desktop and save your data there.
+    Desktops have 80 GB of storage by default. **If you save more than 80 GB of data to your desktop, it becomes unresponsive and you may lose your data**. To avoid this, please create and attach a [**volume**](sd-desktop-create.md#1-create-volume) to your desktop and save your data there.
 
 </div>
 
@@ -139,12 +139,12 @@ You can now disconnect the Data Gateway by clicking **Disconnect and sign out** 
   { .warning-card }
 
     If more than 10 Data Gateway connection are left open, Data Gateway will stop working. In this case, [contact CSC Service Desk](../../support/contact.md) (subject: SD Desktop).
-    
+
 </div>
 
 ### 4. Log out
 
-[Log out](./sd-desktop-access-vm.md#log-out-from-virtual-desktop#2-log-out-from-virtual-desktop) from virtual desktop.
+[Log out](./sd-desktop-access-vm.md#2-log-out-from-virtual-desktop) from virtual desktop.
 
 ## Your next steps in this guide
 
