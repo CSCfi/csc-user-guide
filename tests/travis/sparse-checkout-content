@@ -9,7 +9,7 @@
 
 /translation/dictionary.yml
 /properdocs.yml
-LICENSE.txt
-*.md
+/LICENSE.txt
+/*.md
 
 /.codespellrc
