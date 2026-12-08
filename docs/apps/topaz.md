@@ -78,7 +78,10 @@ topaz extract -r 14 -x 4 -o particles.txt processed/*.mrc
 Without `-m`, Topaz uses its pretrained `resnet16` model. The `-r` option sets the
 extraction radius in pixels of the downsampled micrographs, usually about the
 radius of the particles, and `-x` scales the coordinates back up to the original
-micrographs. Each particle gets a score. The `topaz convert` command keeps the
+micrographs. The micrographs are scored on the GPU, and the particles are then
+extracted from the scores on the CPU, by default in one process. Set
+`--num-workers` to extract from several micrographs in parallel. Each particle gets
+a score. The `topaz convert` command keeps the
 particles above a score threshold with `-t`, and writes them in another format, for
 example a STAR file, with `--to star`.
 
@@ -99,7 +102,9 @@ topaz extract -r 14 -x 4 -m models/model_epoch10.sav -o predicted.txt processed/
 
 The `-n` option is the expected number of particles per micrograph. The model is
 saved after each epoch (10 by default, set with `--num-epochs`), and
-`models/training.txt` reports the training and test metrics of each epoch.
+`models/training.txt` reports the training metrics of each epoch. To also get test
+metrics, give a held-out set of micrographs and their particles with
+`--test-images` and `--test-targets`.
 
 ### Denoising
 
@@ -134,7 +139,7 @@ module load bio-apps/v202603
 module load topaz/0.3.21
 
 topaz preprocess -s 4 -t $SLURM_CPUS_PER_TASK -o processed/ raw/*.mrc
-topaz extract -r 14 -x 4 -o particles.txt processed/*.mrc
+topaz extract -r 14 -x 4 --num-workers $SLURM_CPUS_PER_TASK -o particles.txt processed/*.mrc
 ```
 
 Replace `<project>` with your CSC project (for example `project_2001234`).
