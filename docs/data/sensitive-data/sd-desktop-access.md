@@ -6,12 +6,13 @@
 * [Create virtual desktop](sd-desktop-create.md)
 * [Access virtual desktop](sd-desktop-access-vm.md)
 
-Once a virtual desktop is created, each CSC project member can access it through their web browsers. The virtual desktop is isolated from the internet, so data access must be done through the Data Gateway application. This application allows you to import data from SD Connect or SD Apply. 
+Once a virtual desktop is created, each CSC project member can access it through their web browsers. The virtual desktop is isolated from the internet, so data access must be done through the Data Gateway application. This application allows you to import data from SD Connect or SD Apply. You can import data via Data Gateway application or programmatically.
+
 
 <div class="grid cards" markdown>
 
 - :material-close-circle:{ .lg .middle } **Desktop storage limit**
-  { .csc-grid-card-error }
+  { .error-card }
     
     Desktops have 80 GB of storage by default. **If you save more than 80 GB of data to your desktop, it becomes unresponsive and you may lose your data**. To avoid this, please create and attach a [**volume**](sd-desktop-create.md#create-volume) to your desktop and save your data there.
 
@@ -21,7 +22,8 @@ Once a virtual desktop is created, each CSC project member can access it through
 
 ## Step by step
 
-You can import data via Data Gateway application or programmatically.
+
+### 1.1 Import data to your virtual desktop via the Data Gateway application
 
 <div class="grid cards" markdown>
 
@@ -31,8 +33,6 @@ You can import data via Data Gateway application or programmatically.
     In SD Desktop, **you can access only encrypted files.** Accessing unencrypted data or files encrypted only with your public encryption key will result in an error.
     
 </div>
-
-### 1.1 Import data to your virtual desktop via the Data Gateway application
 
 1. Launch **Data Gateway** by clicking icon on the left side of desktop.
 2. Select:
@@ -65,11 +65,6 @@ You can import data via Data Gateway application or programmatically.
     ![Copy and paste files](https://a3s.fi/docs-files/sensitive-data/SD_Desktop/SD-DesktopNew_Import5.png)
 
 
-
-
-### 1.2 Import data to your virtual desktop programmatically
-
-1. 
 
 ### 2. Set permissions for shared access
 
@@ -134,7 +129,7 @@ After copying files to volume, adjust permissions for folders and files to enabl
         
     **Note:** If you open the enclosed file permission settings again, it looks like the settings haven't changed even though the permissions have been set correctly.
 
-### 4. Close Data Gateway
+### 3. Close Data Gateway
 
 You can now disconnect the Data Gateway by clicking **Disconnect and sign out** if you no longer need to access to the data or import new data.
 
@@ -142,7 +137,7 @@ You can now disconnect the Data Gateway by clicking **Disconnect and sign out** 
     If more than 10 Data Gateway connection are left open, Data Gateway will stop working. In this case, [contact CSC Service Desk](../../support/contact.md) (subject: SD Desktop).
 
 
-### 5. Log out
+### 4. Log out
 
 [Log out](sd-desktop-access-vm.md#log-out-from-virtual-desktop) from virtual desktop.
 
