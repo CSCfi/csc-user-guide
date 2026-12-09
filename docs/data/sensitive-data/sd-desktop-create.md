@@ -17,7 +17,7 @@ ___
 - :material-alert:{ .lg .middle } **Note**
   { .warning-card }
   
-  If you are new to SD services or unsure which virtual desktop or volume to choose, please contact [CSC Service Desk](../../support/contact.md) with the subject "SD Services". **We can provide general introduction to the service, guidance and, if needed, arrange an online support session**.
+    If you are new to SD services or unsure which virtual desktop or volume to choose, please contact [CSC Service Desk](../../support/contact.md) with the subject "SD Services". **We can provide general introduction to the service, guidance and, if needed, arrange an online support session**.
 
 </div>
 
@@ -83,7 +83,7 @@ In the next steps, you will be guided to **choose a volume size that matches the
 - :material-alert:{ .lg .middle } **Note**
   { .warning-card }
   
-  A volume **can only be extended** with additional storage before any data or files are saved on it. To request a storage extension, contact CSC Service Desk (subject: SD Desktop).
+    A volume **can only be extended** with additional storage before any data or files are saved on it. To request a storage extension, contact CSC Service Desk (subject: SD Desktop).
 
 </div>
 
@@ -124,6 +124,7 @@ data in a secure environment.
 
 - :material-alert:{ .lg .middle } **Need assistance?**
   { .warning-card } 
+    ___
 
     All virtual Big Memory or GPU desktops created **without prior approval** will be deleted to ensure optimal use of limited resources. Please contact servicedesk@csc.fi (subject "Sensitive Data") for more information and planning. 
 
@@ -197,7 +198,9 @@ After returning to the main page, you’ll see a list of your desktops in **Desk
 
 - :material-close-circle:{ .lg .middle } **Desktop storage limit**
   { .error-card }
-    
+
+    ___
+
     Desktops have 80 GB of storage by default. **If you save more than 80 GB of data to your desktop, it becomes unresponsive and you may lose your data**. To avoid this, please create and attach a **volume** to your desktop and save your data there.
 
 </div>
@@ -270,7 +273,7 @@ Once created, your virtual desktop and any associated storage volumes begin cons
 - :material-alert:{ .lg .middle } **Need assistance?**
   { .warning-card } 
   
-  If you're uncertain about which desktop to choose or need support for your research, contact [CSC Service Desk](../../support/contact.md) with the subject "SD Services".
+    If you're uncertain about which desktop to choose or need support for your research, contact [CSC Service Desk](../../support/contact.md) with the subject "SD Services".
 
 </div>
   
