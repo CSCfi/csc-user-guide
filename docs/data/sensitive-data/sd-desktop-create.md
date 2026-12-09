@@ -57,7 +57,9 @@ In the next steps, you will be guided to **choose a volume size that matches the
 
 3. In the top-right corner, click **Create volume**. This opens a new Create volume window.
 
-Here:
+![Create volume.](https://a3s.fi/docs-files/sensitive-data/SD_Desktop/SD-DesktopNew_CreateVolume.png)
+
+#### In Create volume window:
 
 1. **Select a name** for your volume. Choose a clear and descriptive name - especially if you're working on multiple projects - and make sure it only contains letters or numbers, with no special characters or spaces.
 
@@ -80,13 +82,9 @@ Here:
 </div>
 
 
-![Create volume.](https://a3s.fi/docs-files/sensitive-data/SD_Desktop/SD-DesktopNew_CreateVolume.png)
-
 ![Create volume window.](https://a3s.fi/docs-files/sensitive-data/SD_Desktop/SD-DesktopNew_CreateVolume2.png)
 
 ![Volumes.](https://a3s.fi/docs-files/sensitive-data/SD_Desktop/SD-DesktopNew_Volumes.png)
-
-
 
 
 
@@ -116,7 +114,11 @@ data in a secure environment.
 | **GPU**| **This option is available only upon request providing [required information](#requesting-big-memory-or-gpu-virtual-desktops)** |  Cores 12; GPU 1; Memory 219, Root disk 80, Ephemeral disk 3000 GB.  | gpu4.1gpu Redundant power: yes; GPU: NVIDIA L40S (48 GB);CPU: Intel(R) Xeon(R) Gold 6542Y Network: Redundant 100 Gb/s; Disk flavor: Local NVMe disks, RAID-1; Stored in the central storage; Notes: Instance can be lost due to a single-node or disk failure.| 195 Cloud Billing Units/h |
 | **Big Picture project**| This option is limited only to Big Picture project members upon request. Please contact servicedesk@csc.fi  (subject 'SD Desktop') before creation to confirm availability and receive further details |  | |  195 Cloud Billing Units/h |
 
-!!! note
+<div class="grid cards" markdown>
+
+- :material-alert:{ .lg .middle } **Need assistance?**
+  { .warning-card } 
+
     All virtual Big Memory or GPU desktops created **without prior approval** will be deleted to ensure optimal use of limited resources. Please contact servicedesk@csc.fi (subject "Sensitive Data") for more information and planning. 
 
 
@@ -145,9 +147,14 @@ If GPU resources are only occasionally needed, consider keeping a Heavy Computat
 
 As GPU resources are among the most heavily utilized resources in CSC's cloud environment, please stop, shelve, or delete GPU desktops when they are no longer actively needed so that resources remain available for other workloads.
 
-!!! Note
-    Please note: only storage volumes created separately through the SD Desktop user interface can be moved between supported virtual desktops. The 3 TB local ephemeral disk included with GPU desktops is instance-specific and cannot be transferred between desktop types. When a GPU virtual desktop is deleted, the ephemeral disk and all data stored on it are permanently deleted.
+<div class="grid cards" markdown>
 
+- :material-alert:{ .lg .middle } **Note**
+  { .warning-card } 
+
+    Please note that only storage volumes created separately through the SD Desktop user interface can be moved between supported virtual desktops. The 3 TB local ephemeral disk included with GPU desktops is instance-specific and cannot be transferred between desktop types. When a GPU virtual desktop is deleted, the ephemeral disk and all data stored on it are permanently deleted.
+
+</div>
 
 
 ### Step by step
@@ -215,27 +222,27 @@ Once you have created a virtual desktop and a volume, you can connect them. Each
 
 ___
 
-## 4. Make sure your CSC project has sufficient Billing Units (BU).
+## 4. Make sure your CSC project has sufficient Billing Units (BU)
 
 Once created, your virtual desktop and any associated storage volumes begin consuming resources, measured in Cloud Billing Units (BU), from your project allocation.
 
 **Please review the following important information:**
 
-1. Ensure sufficient Billing Units (BU) are available in your project before creating a virtual desktop. If necessary, [apply for additional BU by following the step-by-step guide, which includes example estimates to help you determine your requirements.](sd-billing-units.md). 
+* Ensure sufficient Billing Units (BU) are available in your project before creating a virtual desktop. If necessary, [apply for additional BU by following the step-by-step guide, which includes example estimates to help you determine your requirements.](sd-billing-units.md). 
 
-2. Virtual desktops consume Billing Units based on the selected option. When a virtual desktop is [paused](./sd-desktop-manage.md#pausing-or-unpausing-a-virtual-desktop), consumption is significantly reduced; however, approximately 3,200 BU per year will still be charged until the virtual desktop is deleted [deleted](./sd-desktop-manage.md#deleting-a-virtual-desktop).
+* Virtual desktops consume Billing Units based on the selected option. When a virtual desktop is [paused](./sd-desktop-manage.md#pausing-or-unpausing-a-virtual-desktop), consumption is significantly reduced; however, approximately 3,200 BU per year will still be charged until the virtual desktop is deleted [deleted](./sd-desktop-manage.md#deleting-a-virtual-desktop).
 
-3. External volumes consume Billing Units continuously based on their allocated size. Charges apply regardless of whether the volume is attached to a virtual desktop or whether the desktop is running or paused. Billing continues until the volume is deleted.
+* External volumes consume Billing Units continuously based on their allocated size. Charges apply regardless of whether the volume is attached to a virtual desktop or whether the desktop is running or paused. Billing continues until the volume is deleted.
 
-4. If your project's BU balance becomes negative:
+* If your project's BU balance becomes negative:
 
-* All virtual desktops in the project will be automatically paused.
+    * All virtual desktops in the project will be automatically paused.
 
-* You will not be able to create new virtual desktops.
+    * You will not be able to create new virtual desktops.
 
-* The CSC project will be scheduled for closure after 60 days. After approximately 90 days, the project and all associated content will be permanently deleted.
+    * The CSC project will be scheduled for closure after 60 days. After approximately 90 days, the project and all associated content will be permanently deleted.
 
-You will receive automated email notifications throughout the process, including warnings, status updates, and instructions on any actions that may be required.
+* You will receive automated email notifications throughout the process, including warnings, status updates, and instructions on any actions that may be required.
 
 
 ## 5. Important considerations
@@ -250,12 +257,13 @@ You will receive automated email notifications throughout the process, including
 
 
 
- <div class="grid cards" markdown>
+
+<div class="grid cards" markdown>
 
 - :material-alert:{ .lg .middle } **Need assistance?**
   { .warning-card } 
-
-    If you're uncertain about which desktop to choose or need support for your research, contact [CSC Service Desk](../../support/contact.md) with the subject "SD Services".
+  
+  If you're uncertain about which desktop to choose or need support for your research, contact [CSC Service Desk](../../support/contact.md) with the subject "SD Services".
 
 </div>
   
