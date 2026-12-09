@@ -2,11 +2,18 @@
 
 Relies on the restic configuration (RESTIC_REPOSITORY, RESTIC_PASSWORD,
 RESTIC_HOST, OS_*) being present in the environment.
+
+Outside the translate mode, the read-only commands run with --no-lock so that
+they write nothing to the repository. Otherwise a failed unlock (e.g. a Swift
+401) would leave a stale lock behind from a run that should not have touched
+the repository at all.
 """
 import json
 import logging
 import subprocess
 from collections.abc import Iterable
+
+from .mode import Mode, get_mode
 
 
 logger = logging.getLogger(__name__)
@@ -29,10 +36,16 @@ def _run(args: list[str],
     return result.stdout if capture else None
 
 
+def _lock_args() -> list[str]:
+    """Returns ['--no-lock'] unless running in the translate mode.
+    """
+    return [] if get_mode() is Mode.TRANSLATE else ["--no-lock"]
+
+
 def snapshots(path: str) -> list[dict]:
     """Returns the metadata of the snapshots containing 'path'.
     """
-    output = _run(["--json", "snapshots", "--path", path], capture=True)
+    output = _run([*_lock_args(), "--json", "snapshots", "--path", path], capture=True)
 
     return json.loads(output or "[]") or []
 
@@ -40,7 +53,8 @@ def snapshots(path: str) -> list[dict]:
 def restore_latest(path: str, target: str) -> None:
     """Restores the latest snapshot containing 'path' into 'target'.
     """
-    _run(["restore",
+    _run([*_lock_args(),
+          "restore",
           "--exclude-xattr", "*",
           "--path", path,
           "--target", target,
