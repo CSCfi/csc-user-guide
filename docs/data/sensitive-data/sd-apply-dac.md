@@ -44,7 +44,7 @@ Before you can add information to SD Apply, CSC service desk needs to create an 
 Catalogue item enables applying access to your dataset via SD Apply. When you add datasets to SD Apply, you have to first create:
 
 * **Form:** Application form where applicants can provide the reasoning for their data access request.
-* **Policy (optional):** Data access agreements which describe how applicants can re-use data.
+* **Policy (optional):** Data access agreements which describe how applicants can reuse data.
 * **DAC:** Data Access Committee process applications.
 * **Identifier:** a technical identifier for the dataset, for example a DOI.
 

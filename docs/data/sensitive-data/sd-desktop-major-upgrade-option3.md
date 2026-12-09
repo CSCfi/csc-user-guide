@@ -46,7 +46,7 @@ When you open the connection, a virtual desktop will open in your browser in a n
 
 *  Move your mouse over the black bar in the bottom of the screen.
     * Right-click and **Paste** the command you copied. 
-    * Command will appear in the terminal. Presss **Enter**. Update will start.
+    * Command will appear in the terminal. Press **Enter**. Update will start.
 
 ![Use Clipboardß](https://a3s.fi/docs-files/sensitive-data/SD_Desktop/SD-Desktop_Clipboard3.png)
 

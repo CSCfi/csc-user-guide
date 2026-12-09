@@ -16,7 +16,7 @@ These include:
 
 # Sensitive Data (SD)-palveluiden evästekäytäntö
 
-Käytämme vain välttämättömiä evästeitä varmistaaksemme SD-palveluiden toimivuuden. Nämä evästeet ovat tarpeellisia SD Applyn, SD Connectin, SD Desktopin ja Federated EGA:n käytössä, eikä niitä voi poistaa käytöstä.
+Käytämme vain välttämättömiä evästeitä varmistaaksemme SD-palveluiden toimivuuden. Nämä evästeet ovat tarpeellisia SD Applyn, SD Connectin, SD Desktopin ja Federated EGA:n käytössä, eikä niitä voi poistaa käytöstä.<!-- codespell:ignore connectin -->
 
 Evästeet sisältävät:
 

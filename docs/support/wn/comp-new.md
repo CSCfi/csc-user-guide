@@ -582,7 +582,7 @@ Also the ssh keys of login nodes have changed and check sums of new keys are:
 | SHA256 checksum                             | Key                                |
 |---------------------------------------------|------------------------------------|
 | WC9Lb5tmKDzUJqsQjaZLvp9T7LTs3aMUYSIy2OCdtgg | ssh_host_ecdsa_key.pub (ECDSA)     |
-| tE+1jA4Et1enbbat1V3dMRWlLtJgA8t7ZrkyIkU4ooo | ssh_host_ed25519_key.pub (ED25519) |
+| tE+1jA4Et1enbbat1V3dMRWlLtJgA8t7ZrkyIkU4ooo | ssh_host_ed25519_key.pub (ED25519) | <!-- codespell:ignore -->
 | 0CxM3ECpD2LhAnMfHnm3YaXresvHrhW4cevvcPb+HNw | ssh_host_rsa_key.pub (RSA)         |
 
 When logging into mahti.csc.fi for the first time after the RHEL8 upgrade, you will
