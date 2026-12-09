@@ -20,11 +20,11 @@ The user has been created in the VM, but nobody has access to it. To give access
 
 ## Configure Authorized keys
 
-Before you start, you will need a **public** ssh key. This public key must have been created by the new person that will be given access to this VM. When an SSH key pair is created, two keys are created, the **public** SSH key and the **private** key. The public one can be publicly published to the whole world, for example, GitHub publishes the keys of all its users. On the other hand, the **private** key must never be shared with anyone, and should not leave the computer where it was created.
+Before you start, you will need a **public** SSH key. This public key must have been created by the new person that will be given access to this VM. When an SSH key pair is created, two keys are created, the **public** SSH key and the **private** key. The public one can be publicly published to the whole world, for example, GitHub publishes the keys of all its users. On the other hand, the **private** key must never be shared with anyone, and should not leave the computer where it was created.
 
 ### Create SSH key pair
 
-It is recommended to create a new ssh key pair per user and service, this way if the **private** key is leaked, the damage is limited to that user in that service. If you use the same key for every VM, every one of them will be potentially compromised and will have to be recreated. In Linux and Mac you can create a new private/public key pair by doing:
+It is recommended to create a new SSH key pair per user and service, this way if the **private** key is leaked, the damage is limited to that user in that service. If you use the same key for every VM, every one of them will be potentially compromised and will have to be recreated. In Linux and Mac you can create a new private/public key pair by doing:
 
 ```sh
 $ ssh-keygen 
@@ -50,7 +50,7 @@ The key's randomart image is:
 +----[SHA256]-----+
 ```
 
-The example above created two files: `id_rsa` the **private** key, and `id_rsa.pub` the **public** key. For reference, a **public** ssh key looks like this:
+The example above created two files: `id_rsa` the **private** key, and `id_rsa.pub` the **public** key. For reference, a **public** SSH key looks like this:
 
 
 ```
