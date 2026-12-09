@@ -12,7 +12,7 @@ On which system are running? Have you or your colleague compiled the code? Which
 
 ## Include actual commands and error messages
 
-We cover this below, but it’s so important it needs to be mentioned at the top, too: include the actual commands you run and the actual error messages (also Slurm error and output). Copy and paste.
+We cover this below, but it’s so important it needs to be mentioned at the top, too: include the actual commands you run and the actual error messages (also Slurm error and output). Copy and paste. It's also fine to attach files.
 
 ## Give a descriptive subject
 
@@ -61,7 +61,7 @@ To avoid the XY problem, if you struggle with Y but really what you are after is
 
 ## Create an example which reproduces the problem
 
-Create an example that we can ideally just copy/paste and run and which demonstrates the problem. It is otherwise very time consuming if the support team needs to write input files and run scripts based on your possibly incomplete description. See also next point. Make this example available to us. We do not search and read read-protected files without your permission (and only very few even can).
+Create an example that we can ideally just copy/paste and run and which demonstrates the problem. It is otherwise very time consuming if the support team needs to write input files and run scripts based on your possibly incomplete description. See also next point. Make this example available to us. We do not search and read read-protected files.
 
 ## Make the example as small and fast as possible
 
