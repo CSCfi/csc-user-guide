@@ -69,7 +69,7 @@ a-put –sdc ollama_models.tar -b 200xxxx-ollama
 ## Step 2. Using Ollama in SD Desktop
 
 Ollama can be installed to SD Desktop virtual machines
-using the [SD Tool Installer](../sd-desktop-software.md#41-using-the-software-installer):
+using the [SD Tool Installer](../sd-desktop-software.md/#add-software-provided-by-csc-via-sd-software-installer):
 
 Open DataGateway connection to SD Connect, open the SD Tool Installer and press *Ollama* button.
 

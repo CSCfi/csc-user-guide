@@ -24,14 +24,14 @@ The virtual desktop will open in your browser. If it's your first time using it,
 ## 2. Log out from virtual desktop
 
 1. Click **Power icon** in top right corner of the desktop. 
-2. Select **Power Off/Log out**, then select **Log Out**.
-3. In the confirmation window, select Log Out again.
-4. Select **Home** to return to SD Desktop home page. 
+2. Confirm by clicking large **Power icon** in the new window. 
+2. Click **Log Out** in the new window.
+3. Confirm by clicking **Log Out**.
+4. You will see a black sreen with two buttons. Click **Home** to return to SD Desktop home page. 
 
-This will close all applications and disconnect the work session. You can access the same desktop anytime after logging in to the services.
-![Log out from desktop](https://a3s.fi/docs-files/sensitive-data/SD_Desktop/Desktop_LogOut1.png)
+This will close all applications and disconnect the work session. You can access the same desktop anytime after logging in to SD Desktop.
 
-![Return to main view](https://a3s.fi/docs-files/sensitive-data/SD_Desktop/Desktop_LogOut2.png)
+![Log out from desktop](https://a3s.fi/docs-files/sensitive-data/SD_Desktop/SD-DesktopNew_Logout.png)
 
 ## 3. Keeping long-running processes active 
 
@@ -44,7 +44,8 @@ This will close all applications and disconnect the work session. You can access
 
 ## 4. Limitations
 
- * Each virtual desktop allows a **maximum of 10 simultaneous connections**. This means that up to 10 CSC project members can be logged in and using the system at the same time. If more than 10 CSC project members attempt to connect to the same virtual desktop, additional users will not be able to access the system until one of the active sessions is disconnected.
+ * **A maximum of 10** CSC project members can be logged in and use a virtual desktop at the same time. Additional users will not be able to access the desktop until one of the active members has logged out.
+
    
 * If a connection remains inactive for two consecutive days, the system will automatically log the user out to free up resources. Please ensure you log out manually when you're finished to avoid this.
 
