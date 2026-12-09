@@ -23,6 +23,7 @@
 *[IMAP]: Internet Message Access Protocol
 *[SFTP]: SSH File Transfer Protocol
 *[FTPS]: FTP Secure
+*[SCP]: Secure Copy Protocol
 *[CNAME]: Canonical Name (DNS record type)
 *[ACME]: Automated Certificate Management Environment
 *[ECDSA]: Elliptic Curve Digital Signature Algorithm
