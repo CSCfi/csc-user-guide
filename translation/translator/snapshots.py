@@ -1,13 +1,12 @@
 """Provides functions for handling restic snapshot metadata.
 """
 import os
-import re
 import pathlib
 import logging
 import functools
 from datetime import datetime
 
-from .utils import check_environment, FORCE_TAG_PREFIX
+from .utils import check_environment, is_sha1_hash, FORCE_TAG_PREFIX
 
 
 logger = logging.getLogger(__name__)
@@ -38,10 +37,6 @@ def _snapshot_path_filter(snapshot):
     return _has_lang_code(snapshot.get("paths", []))
 
 
-def _is_sha1_hash(tag):
-    return re.match("^[0-9a-f]{40}$", tag, re.IGNORECASE) is not None
-
-
 def _snapshot_datetime(snapshot):
     isotime = snapshot.get("time", datetime.min.isoformat())
     return datetime.fromisoformat(isotime)
@@ -50,7 +45,7 @@ def _snapshot_reducer(tags, snapshot):
     return tags + [tag
                    for tag
                    in snapshot.get("tags", [])
-                   if _is_sha1_hash(tag)]
+                   if is_sha1_hash(tag)]
 
 def _find_commit_sha(snapshots):
     lang_snapshots = filter(_snapshot_path_filter, snapshots)

@@ -34,6 +34,13 @@ def _get_attrs(obj, attr_names):
             if attr in attr_names}
 
 
+def is_sha1_hash(value: str) -> bool:
+    """Return True if 'value' is a SHA-1 hash, i.e. a hexadecimal string 40
+    characters in length.
+    """
+    return re.fullmatch("[0-9a-f]{40}", value, re.IGNORECASE) is not None
+
+
 def check_environment(*env_var_names):
     """Asserts that every variable in 'env_var_names' is defined in the
     environment.

@@ -4,7 +4,7 @@ import os
 import sys
 import logging
 
-from translator.persistence import SwiftCache as TranslationCache
+from translator.persistence import FileCache as TranslationCache
 from translator.utils import check_environment
 from translator.mode import Mode, get_mode
 

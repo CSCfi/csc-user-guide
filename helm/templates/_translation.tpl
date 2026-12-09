@@ -31,6 +31,14 @@ force
 /etc/translator
 {{- end -}}
 
+{{/*
+Translation cache on the builds volume, used for continuing a failed
+translation run without translating the same pages again.
+*/}}
+{{- define "translation.cacheMountPath" -}}
+/var/cache/translator
+{{- end -}}
+
 {{- define "translation.forceVolume" -}}
 - name: {{ include "translation.forceVolumeName" . }}
   configMap:
@@ -150,12 +158,13 @@ requiredDuringSchedulingIgnoredDuringExecution:
           name: {{ $translatorsecretname }}
           key: translator.openAi.apiKey
 {{- end }}
-    - name: CACHE_CONTAINER
-      value: {{ $args.cacheContainer | squote }}
-    - name: CACHE_PREFIX
-      value: {{ $args.cachePrefix | squote }}
+    - name: TRANSLATION_CACHE_DIR
+      value: {{ include "translation.cacheMountPath" $ | squote }}
   volumeMounts:
 {{ include "translation.translatorMounts" $ | indent 4 }}
+    - name: {{ include "translation.buildsVolumeName" $ }}
+      mountPath: {{ include "translation.cacheMountPath" $ }}
+      subPath: {{ $args.languageCode | printf "translator-cache/%s" }}
 {{- if $.Values.components.translator.force }}
 {{ include "translation.forceMount" $ | indent 4 }}
 {{- end }}
@@ -196,7 +205,6 @@ requiredDuringSchedulingIgnoredDuringExecution:
 {{- $ := index . 0 -}}
 {{- $args := index . 1 -}}
 {{- $translatorrestic := $.Values.components.translator.restic | default dict -}}
-{{- $translatorcache := $.Values.components.translator.cache | default dict -}}
 metadata:
   labels:
 {{ include "docs-csc.labels" $ | indent 4 }}
@@ -214,8 +222,6 @@ spec:
         "resticRepository" ($translatorrestic.repository | required "translator.restic.repository not provided!")
         "resticHost" ($translatorrestic.host | required "translator.restic.host not provided!")
         "osAuthUrl" ($.Values.os.authUrl | required "os.authUrl not provided!")
-        "cacheContainer" ($translatorcache.container | required "translator.cache.container not provided!")
-        "cachePrefix" ($translatorcache.prefix | required "translator.cache.prefix not provided!")
    | list $
    | include "translation.translatorContainer" | indent 4 }}
   containers:

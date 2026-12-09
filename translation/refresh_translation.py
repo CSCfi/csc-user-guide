@@ -16,7 +16,7 @@ from translator.snapshots import (find_commit_sha,
                                   applied_force_tags,
                                   write_snapshot_tags)
 from translator import restic
-from translator.persistence import SwiftCache
+from translator.persistence import FileCache
 from translator.pages import Translations
 from translator.mode import Mode, get_mode
 
@@ -51,11 +51,11 @@ def _translator_and_cache():
         from translator.dryrun import translate_markdown, ReadOnlyCache
 
         logger.info("Dry run: pages are not translated or cached.")
-        return translate_markdown, ReadOnlyCache(SwiftCache(repo_path))
+        return translate_markdown, ReadOnlyCache(FileCache(repo_path))
 
     from translator.api import translate_markdown
 
-    return translate_markdown, SwiftCache(repo_path)
+    return translate_markdown, FileCache(repo_path)
 
 
 def _main(dest_dir: str,
