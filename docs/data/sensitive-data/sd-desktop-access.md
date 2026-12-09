@@ -9,10 +9,10 @@
 
 ## On this page: 
 
-[1. Import data to your virtual desktop via the Data Gateway application](#1-import-data-to-your-virtual-desktop-via-the-data-gateway-application)
-[2. Set permissions for shared access](#2-set-permissions-for-shared-access)
-[3. Close Data Gateway](#3-close-data-gateway)
-[4. Log out](#4-log-out)
+- [1. Import data to your virtual desktop via the Data Gateway application](#1-import-data-to-your-virtual-desktop-via-the-data-gateway-application)
+- [2. Set permissions for shared access](#2-set-permissions-for-shared-access)
+- [3. Close Data Gateway](#3-close-data-gateway)
+- [4. Log out](#4-log-out)
 
 Once a virtual desktop is created, each CSC project member can access it through their web browsers. The virtual desktop is isolated from the internet, so data access must be done through the Data Gateway application. This application allows you to import data from SD Connect or SD Apply. You can import data via Data Gateway application or programmatically.
 
