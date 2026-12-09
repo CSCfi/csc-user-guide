@@ -164,15 +164,10 @@ components:
       # This is not the server hostname. Only used as the hostname in restic snapshots:
       host: docs.csc.fi
 
-    # This probably shouldn't be touched. Determines the path where
-    # the translated files are cached before they're saved into
-    # a restic snapshot. Used for continuing an errored translation
-    # without having to start over:
-    cache:
-      container: docs-restic
-      prefix: cache
-
-    # Defaults to 2Gi if not set:
+    # Size of the volume holding the built translated sites and the
+    # translation cache. Translations are cached there until they're saved
+    # into a restic snapshot, for continuing an errored translation without
+    # having to start over. Defaults to 2Gi if not set:
     storageCapacity: null
 
   alternate:
