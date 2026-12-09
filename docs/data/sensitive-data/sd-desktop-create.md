@@ -11,9 +11,15 @@
 - [5. Important considerations](#5-important-considerations)
 ___
 
-!!! Note
-    If you are new to SD services or unsure which virtual desktop or volume to choose, please contact [CSC Service Desk](../../support/contact.md) with the subject "SD Services". **We can provide general introduction to the service, guidance and, if needed, arrange an online support session**.
 
+<div class="grid cards" markdown>
+
+- :material-alert:{ .lg .middle } **Note**
+  { .warning-card }
+  
+  If you are new to SD services or unsure which virtual desktop or volume to choose, please contact [CSC Service Desk](../../support/contact.md) with the subject "SD Services". **We can provide general introduction to the service, guidance and, if needed, arrange an online support session**.
+
+</div>
 
 ___
 
@@ -24,11 +30,11 @@ In this section, you will start preparing your secure working environment by cre
 
 ## 1. Create volume
 
-**A storage volume is a secure storage space where you import and store a working copy of the data you want to analyse**. Think of a volume as a virtual USB stick: you can attach it to one virtual desktop at a time and move it between virtual desktops within the same CSC project. You can create up to five volumes per CSC project. 
+**A storage volume is a secure storage space where you import and store a working copy of the data you want to analyse**. Think of a volume as a virtual USB stick: you can attach it to one virtual desktop at a time and move it between virtual desktops within the same CSC project. You can create **up to five volumes** per CSC project. 
 
 - Your data remains stored on the volume if the virtual desktop becomes unresponsive.
   
--  If you delete the virtual desktop, the volume is automatically detached and remains available for you to attach to another virtual desktop (**notice: this feature is available only for virtual desktops created after 28 September 2028**) or for permanently deleting it in a separate step.
+-  If you delete the virtual desktop, the volume is automatically detached and remains available for you to attach to another virtual desktop (**Notice: this feature is available only for virtual desktops created after 28 September 2028**) or for permanently deleting it in a separate step.
 
 In the next steps, you will be guided to **choose a volume size that matches the total amount of storage you expect to need for your data, scripts, and analysis results**: 200 GB, 500 GB, or 1 TB. 
 
@@ -76,8 +82,8 @@ In the next steps, you will be guided to **choose a volume size that matches the
 
 - :material-alert:{ .lg .middle } **Note**
   { .warning-card }
-    
-     A volume **can only be extended** with additional storage before any data or files are saved on it. To request a storage extension, contact CSC Service Desk (subject: SD Desktop).
+  
+  A volume **can only be extended** with additional storage before any data or files are saved on it. To request a storage extension, contact CSC Service Desk (subject: SD Desktop).
 
 </div>
 
@@ -95,7 +101,7 @@ data in a secure environment.
 
 - Desktops have only 80 GB of storage by default. If you save more than 80 GB of data directly to your desktop, it becomes unresponsive and you may lose your data. To avoid this, please **create and attach a volume to your desktop and save your data there**, do not skip the last step. 
 
-- You can create up to three desktops within a single CSC project, with up to 10 project members allowed to connect simultaneously to each desktop. As the storage volume, your virtual desktop is accessible to all project members upon creation.
+- You can create **up to three desktops** within a single CSC project, with **up to 10 project members** allowed to connect simultaneously to each desktop. As the storage volume, your virtual desktop is accessible to all project members upon creation.
 
 - You can choose between different virtual desktops options based on your needs. 
 
@@ -121,6 +127,7 @@ data in a secure environment.
 
     All virtual Big Memory or GPU desktops created **without prior approval** will be deleted to ensure optimal use of limited resources. Please contact servicedesk@csc.fi (subject "Sensitive Data") for more information and planning. 
 
+</div>
 
 ### Requesting Big Memory or GPU virtual desktops
 
