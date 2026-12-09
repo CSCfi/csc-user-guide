@@ -106,7 +106,7 @@ reserve fast local disk for them.
 For interactive batch jobs, see [sinteractive](../supercomputing/running/interactive-usage.md) documentation.
 
 For example, the batch job script below runs the denoising step of the
-[QIIME moving pictures tutorial](https://docs.qiime2.org/2019.7/tutorials/moving-pictures/#option-1-dada2 )
+[QIIME moving pictures tutorial](https://docs.qiime2.org/en/stable/tutorials/moving-pictures/#XiJa3Gyg8D)
 as a batch job using eight cores.
 
 ```bash

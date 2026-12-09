@@ -94,5 +94,5 @@ See [creating a batch job script for Roihu](../supercomputing/running/creating-j
 
 ## More information
 
-* [TreeMix repository](https://bitbucket.org/nygcresearch/treemix)
+* [TreeMix repository](https://github.com/joepickrell/treemix)
 * [Pickrell, J.K. & Pritchard, J.K. (2012). Inference of population splits and mixtures from genome-wide allele frequency data. PLOS Genetics 8, e1002967](https://doi.org/10.1371/journal.pgen.1002967)
