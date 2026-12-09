@@ -12,12 +12,13 @@ logger = logging.getLogger(__name__)
 class Mode(enum.StrEnum):
     """What a translation run is allowed to do.
 
-    TRANSLATE: translate with the OpenAI API, write to the Swift cache and
-        back up to restic.
+    TRANSLATE: translate with the OpenAI API, write to the translation cache
+        and back up to restic.
     DRY_RUN: run the translator without the OpenAI API, writing the source
         page with a notice instead of a translation. Nothing is written to the
-        Swift cache or to restic.
-    RESTORE_ONLY: only restore the latest snapshot, nothing is translated.
+        translation cache or to the restic repository, not even locks.
+    RESTORE_ONLY: only restore the latest snapshot, without locking the
+        restic repository. Nothing is translated.
     """
     TRANSLATE = "translate"
     DRY_RUN = "dry-run"
