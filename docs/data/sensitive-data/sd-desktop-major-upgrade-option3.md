@@ -135,7 +135,7 @@ After returning to the main page, you’ll see a list of your desktops in **Desk
 
 4. Click **Create**. The window will now close and volume creation will start.
 
-Back on the main page, you will see a list of your volumes in **Volumes tab**. You can now proceed to [attach](sd-desktop-manage.md#attaching-or-detaching-a-volume) it to your desktop.
+Back on the main page, you will see a list of your volumes in **Volumes tab**. You can now proceed to [attach](sd-desktop-manage.md#1-attaching-or-detaching-a-volume) it to your desktop.
 
 
 <div class="grid cards" markdown>
