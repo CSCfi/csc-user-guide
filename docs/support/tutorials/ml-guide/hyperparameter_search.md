@@ -1,21 +1,20 @@
 # Hyperparameter search
 
---8<-- "puhti-mahti-cleanup-notice.md"
-
-This guide explains how to do hyperparameter search for machine learning on
-CSC's supercomputers. It is part of our [Machine learning guide](index.md).
+This guide explains how to do hyperparameter search for machine learning on CSC's supercomputers. It is part of our [Machine learning guide](index.md).
 
 ## Introduction
 
 In machine learning (ML), one key component in model selection is to select a suitable set of model configurations for solving a given statistical problem. These model configurations are known as *hyperparameters*.
 
-This is in no way an easy task. Statistical estimation problems assumes that there exists an optimal solution, however in many real-world problems there is no guarantee that such a solution exists. For example, in biological and medical applications the variability of observations makes near impossible to obtain optimal, separable decision boundaries; whereas (the canonical) seabass and salmon sorting does have a more (or less) optimally defined solutions; and in linguistics they maybe statistically optimal solutions, however semantically the results may be incomprehensible to humans. The lack of an optimal solution makes it difficult to give recommendations for setting up hyperparameters in a ML for a given problem. For this reason, this document chooses to use the term **search** instead of **optimization** (as optimization appears more frequently in ML literature). 
+This is in no way an easy task. Statistical estimation problems assume that there exists an optimal solution, however in many real-world problems there is no guarantee that such a solution exists. For example, in biological and medical applications the variability of observations makes it near impossible to obtain optimal, separable decision boundaries; whereas (the canonical) seabass and salmon sorting does have a more (or less) optimally defined solution; and in linguistics they may be statistically optimal solutions, however semantically the results may be incomprehensible to humans. The lack of an optimal solution makes it difficult to give recommendations for setting up hyperparameters in a ML for a given problem. For this reason, this document chooses to use the term **search** instead of **optimization** (as optimization appears more frequently in ML literature). 
+The sub-problem of **neural architecture search** in the context of artificial neural networks, i.e. the search for good hyperparameters like number of layers or number of neurons per layers, can also be considered covered by it, even though they are sometimes discussed separately in the literature.
 
-Some key points when attempting hyperparameter searching:
+Some key considerations when attempting hyperparameter searching:
 
 + the amount of available data
 + choice of loss function ( determines the type of estimator to be used )
 + choice of solver
++ choice of model architecture ( in the case of neural networks )
 
 These points are conditioned on each other. Hyperparameters can be numerical (discrete or continuous) or categorical (type of regularization, activation functions, solvers), and additionally many hyperparameters (may) have both linear and nonlinear effects on each other. Since ML models are applied to statistical problems, there is no substitute for good statistical knowledge of the problem at hand: this helps setting some possible hyperparameter options and their ranges and choosing the right type of estimator. For example, if all patterns, or almost all, are considered important to the problem at hand, parallel learning methods are preferable (such as neural networks); then if only some patterns are considered important then sequential statistical methods should be preferred. Choosing suitable hyperparameters can be done either manually or automatically. This documentation focuses on automated searching.
 
@@ -55,10 +54,16 @@ Grid and Random search approaches do not take into account the previously evalua
 
 This documentation is biased towards the Python programming languages. We present here software packages which have a clearer API, documentation and are suitable usage in CSC's computing infrastructure.
 
-Due to package dependencies, you should load the python-data module with the latest python version:
+For traditional ML, the `python-data` module on the CPU partition of Roihu provides the discussed software:
 
 ```bash
-module load python-data/3.9-1
+module load python-data/3.12-20.4
+```
+
+for neural networks, use the pytorch module on the GPU partition, since model candidates are usually trained during the search:
+
+```bash
+module load python-pytorch/2.13
 ```
 
 
