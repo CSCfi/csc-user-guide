@@ -6,6 +6,7 @@ import logging
 
 from translator.persistence import SwiftCache as TranslationCache
 from translator.utils import check_environment
+from translator.mode import Mode, get_mode
 
 
 logger = logging.getLogger(__name__)
@@ -20,6 +21,12 @@ except:
 
 
 def _main(cached_objs_path: str):
+    mode = get_mode()
+    if mode is not Mode.TRANSLATE:
+        logger.info("%s: not clearing the translation cache.", mode)
+        return
+
+    failed = []
     try:
         failed = list(TranslationCache.clear_from_file(cached_objs_path))
     except AssertionError as e:

@@ -9,6 +9,7 @@ import logging
 import pathlib
 
 from translator import restic
+from translator.mode import Mode, get_mode
 from translator.snapshots import read_snapshot_tags
 
 
@@ -29,6 +30,11 @@ def _backup(snapshot_path: str, tags_file: str):
     if not pathlib.Path(snapshot_path).is_dir():
         logger.warning("'%s' is not a directory, skipping backup.",
                        snapshot_path)
+        return
+
+    if get_mode() is not Mode.TRANSLATE:
+        logger.info("%s: not backing up '%s', tags would be: %s",
+                    get_mode(), snapshot_path, ", ".join(tags))
         return
 
     restic.backup(snapshot_path, tags)

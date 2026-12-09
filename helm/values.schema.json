@@ -344,9 +344,15 @@
           },
           "minItems": 1
         },
-        "restoreOnly": {
-          "type": "boolean",
-          "default": false
+        "mode": {
+          "description": "Translator run mode: translate, dry-run (no OpenAI API calls, translation cache or restic writes) or restore-only.",
+          "type": "string",
+          "enum": [
+            "translate",
+            "dry-run",
+            "restore-only"
+          ],
+          "default": "translate"
         },
         "suspend": {
           "$ref": "#/$defs/cronSuspend"

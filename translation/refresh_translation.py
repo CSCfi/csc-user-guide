@@ -16,9 +16,9 @@ from translator.snapshots import (find_commit_sha,
                                   applied_force_tags,
                                   write_snapshot_tags)
 from translator import restic
-from translator.persistence import SwiftCache as TranslationCache
+from translator.persistence import SwiftCache
 from translator.pages import Translations
-from translator.api import translate_markdown
+from translator.mode import Mode, get_mode
 
 
 logger = logging.getLogger(__name__)
@@ -36,14 +36,36 @@ try:
     SNAPSHOT_PATH = os.getenv("SNAPSHOT_PATH")
     FORCE_OVERRIDE_PATH = os.getenv("FORCE_OVERRIDE_PATH")
     repo_path = pathlib.Path(os.getenv("CLONE_PATH"))
+    MODE = get_mode()
 except:
     logger.error("Failed to initialize translator.")
     raise
 
 
+def _translator_and_cache():
+    """Returns the translation function and the cache for the mode. The
+    OpenAI client is only imported, and its API key only required, when
+    actually translating.
+    """
+    if MODE is Mode.DRY_RUN:
+        from translator.dryrun import translate_markdown, ReadOnlyCache
+
+        logger.info("Dry run: pages are not translated or cached.")
+        return translate_markdown, ReadOnlyCache(SwiftCache(repo_path))
+
+    from translator.api import translate_markdown
+
+    return translate_markdown, SwiftCache(repo_path)
+
+
 def _main(dest_dir: str,
           snapshot_tags_path: str,
           cache_dump_path: str):
+    if MODE is Mode.RESTORE_ONLY:
+        logger.info("Restore only: skipping translation.")
+        return
+
+    translate_markdown, cache = _translator_and_cache()
     repo = Repo(repo_path)
 
     head_commit_sha = repo.head.commit.hexsha
@@ -58,7 +80,7 @@ def _main(dest_dir: str,
 
     translations = Translations(repo_path / DOCS_DIR,
                                 pathlib.Path(dest_dir),
-                                TranslationCache(repo_path))
+                                cache)
 
     forced = get_forced_filepaths(repo,
                                   latest_commit_sha,

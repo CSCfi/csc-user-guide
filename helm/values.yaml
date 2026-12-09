@@ -124,7 +124,7 @@ components:
     force: null
 
     # Translator secrets. Format is
-    #   translator.openAi.apiKey: <string> (not needed if translator.restoreOnly is set)
+    #   translator.openAi.apiKey: <string> (only needed if translator.mode is translate)
     #   translator.restic.password: <string>
     #
     # Has no effect if useResourceLookup is true. Keys are case-sensitive:
@@ -144,11 +144,16 @@ components:
       #   name: Swedish
       #   matomoSiteId: ??
 
-    # Allows for a deployment where pages are not translated,
-    # but only restored from the latest restic snapshot.
-    # If set to true, translator.openAi.apiKey is not needed in secretsFile.
-    # Defaults to false:
-    restoreOnly: false
+    # Translator run mode:
+    #   translate     translate with the OpenAI API, cache translations and
+    #                 back up to restic
+    #   dry-run       run the translator, but write the original pages with a
+    #                 notice instead of translations, without writing to the
+    #                 translation cache or to restic
+    #   restore-only  only restore the latest restic snapshot
+    # translator.openAi.apiKey is only needed in secretsFile for translate.
+    # Defaults to translate:
+    mode: translate
 
     # The translation schedule as cron expression.
     # Defaults to '0 0 * * 1-5', i.e. weekday midnights:
