@@ -219,7 +219,7 @@ Run the application as in the previous section. When multiple metrics are
 recorded, TAU stores the profiles in separate `MULTI__*` subdirectories, such
 as `MULTI__TIME` and `MULTI__PAPI_TOT_INS`.
 
-The availability of different ounters depends on the processor architecture and system
+The availability of different counters depends on the processor architecture and system
 configuration. Run `papi_avail` on a compute node to list the available PAPI
 counters.
 
