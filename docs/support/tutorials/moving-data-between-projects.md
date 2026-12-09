@@ -114,7 +114,7 @@ a-put  job_33  -b  data-from-2000111
 ```txt
 rclone copy -P -transfers 16 job_33  s3allas:data-from-2000111 
 ```
-*Upload option 3.* Files from job_33 are stored to the [allas-backup](../../data/Allas/using_allas/allas-backup.md)
+*Upload option 3.* Files from job_33 are stored to the [allas-backup](../../data/Allas/using_allas/a_backup.md)
 repository of project_2000222
 ```txt
 allas-backup  job_33 
