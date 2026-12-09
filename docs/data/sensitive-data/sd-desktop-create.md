@@ -268,7 +268,7 @@ Once created, your virtual desktop and any associated storage volumes begin cons
 
 * All desktops come with a set of pre-installed open-source software managed by CSC. Read more about [pre-installed software and customization.](./sd-desktop-software.md).
 
-* **Delete or pause unused desktops**: Ensure to [delete](./sd-desktop-manage.md#deleting-a-virtual-desktop) or [pause](./sd-desktop-manage.md#pausing-or-unpausing-a-virtual-desktop) your desktop when not in use. You will receive email notifications after 14 days of inactivity.
+* **Delete or pause unused desktops**: Ensure to [delete](./sd-desktop-manage.md#4-deleting-a-virtual-desktop) or [pause](./sd-desktop-manage.md#2-pausing-or-unpausing-a-virtual-desktop) your desktop when not in use. You will receive email notifications after 14 days of inactivity.
 
 
 
