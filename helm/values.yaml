@@ -12,15 +12,15 @@ timeZone: Europe/Helsinki
 
 base:
   image: ubi9/ubi-minimal
-  tag:  9.8-1791898448
+  tag:  9.9-1796160797
 
 builder:
   image: ubi9/python-312
-  tag: 9.8-1791998425
+  tag: 9.9-1796314436
 
 server:
   image: ubi9/nginx-126
-  tag: 9.8-1792401364
+  tag: 9.9-1796261424
 
 restic:
   image: ghcr.io/restic/restic
