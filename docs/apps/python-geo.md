@@ -36,7 +36,7 @@ includes following python packages:
 -   [esda](https://github.com/pysal/esda) - Exploratory Spatial Data Analysis. 
 -   [fiona] - reads and writes spatial data files.   
 -   [geoalchemy2]  - provides extensions to [SQLAlchemy] for working with spatial databases, primarily PostGIS.
--   [geocube](https://corteva.github.io/geocube/stable/readme.html) - convert geopandas vector data into rasterized xarray data. 
+-   [geocube](https://vylor.github.io/geocube/stable/) - convert geopandas vector data into rasterized xarray data.
 -   [geodatasets](https://geodatasets.readthedocs.io/) download and cache spatial data example files. 
 -   **[geopandas]** - GeoPandas extends the datatypes used by [pandas].
 -   [geoparquet-io](https://geoparquet.io/) - fast reader for GeoParquet files. NEW 2026
@@ -96,7 +96,7 @@ includes following python packages:
 -   [stackstac](https://stackstac.readthedocs.io/) - STAC data to xarray, [STAC example in CSC geocomputing Github](https://github.com/csc-training/geocomputing/tree/master/python/STAC/stacstac(old)). Has not been updated lately, use rather `odc-stac`.
 -   [swiftclient, keystoneclient](https://docs.openstack.org/python-swiftclient/latest/) - for working with SWIFT storage, for example Allas. [Allas Swift example in CSC geocomputing Github](https://github.com/csc-training/geocomputing/blob/master/python/allas/working_with_allas_from_Python_Swift.py).
 -   [whiteboxtools](https://www.whiteboxgeo.com/) -  wide-scope processing of geospatial data, many tools operate in parallel, see [CSC whiteboxtools page](whiteboxtools.md) for details. Also Whitebox Workflows for Python.
--   **[xarray](http://xarray.pydata.org)** - for multidimensional raster data, inc. [rioxarray](https://corteva.github.io/rioxarray). [STAC example in CSC geocomputing Github](https://github.com/csc-training/geocomputing/tree/master/python/STAC).
+-   **[xarray](http://xarray.pydata.org)** - for multidimensional raster data, inc. [rioxarray](https://vylor.github.io/rioxarray/stable/). [STAC example in CSC geocomputing Github](https://github.com/csc-training/geocomputing/tree/master/python/STAC).
     -   [cf_xarray](https://cf-xarray.readthedocs.io/en/latest/) - interpret Climate and Forecast metadata convention attributes present on xarray objects. NEW 2026
     -   [flox](https://flox.readthedocs.io/en/latest/) - fast GroupBy reductions for Xarray. NEW 2026
     -   [xarray-eopf](https://eopf-sample-service.github.io/xarray-eopf/) - for reading the ESA EOPF data products in Zarr format. NEW 2026
@@ -227,26 +227,24 @@ Python-geo conda environment files and `download_wbt` and `start_wbt.py` needed 
 -   [Geographic Data Science with Python](https://geographicdata.science/book/) by Sergio Rey, Dani Arribas-Bel, Levi Wolf
 -   [Python Foundation for Spatial Analysis](https://courses.spatialthoughts.com/python-foundation.html) by Ujaval Gandhi
 
-------------------------------------------------------------------------
 
-
-  [cartopy]: http://scitools.org.uk/cartopy/
-  [descartes]: https://pypi.python.org/pypi/descartes
-  [fiona]: https://pypi.python.org/pypi/Fiona
-  [gdal]: https://pypi.python.org/pypi/GDAL
-  [geoalchemy2]: https://geoalchemy-2.readthedocs.io/en/latest/
-  [GMT]: https://www.generic-mapping-tools.org/
-  [SQLAlchemy]: http://sqlalchemy.org 
-  [geopandas]: http://geopandas.org/
-  [jupyter]: https://jupyter.org/
-  [pandas]: http://pandas.pydata.org 
-  [networkx]: https://networkx.github.io/
-  [pyproj]: https://pypi.python.org/pypi/pyproj?
-  [pysal]: https://pysal.org/
-  [osmnx]: https://osmnx.readthedocs.io/en/stable/index.html
-  [rasterio]: https://rasterio.readthedocs.io/en/latest/
-  [rasterstats]: http://pythonhosted.org/rasterstats/
-  [rtree]: http://toblerity.org/rtree/
-  [shapely]: https://pypi.python.org/pypi/Shapely
-  [skimage]: http://scikit-image.org/
-  [scikit-learn]: https://scikit-learn.org/stable/
+[cartopy]: http://scitools.org.uk/cartopy/
+[descartes]: https://pypi.python.org/pypi/descartes
+[fiona]: https://pypi.python.org/pypi/Fiona
+[gdal]: https://pypi.python.org/pypi/GDAL
+[geoalchemy2]: https://geoalchemy-2.readthedocs.io/en/latest/
+[GMT]: https://www.generic-mapping-tools.org/
+[SQLAlchemy]: http://sqlalchemy.org
+[geopandas]: http://geopandas.org/
+[jupyter]: https://jupyter.org/
+[pandas]: http://pandas.pydata.org
+[networkx]: https://networkx.github.io/
+[pyproj]: https://pypi.python.org/pypi/pyproj?
+[pysal]: https://pysal.org/
+[osmnx]: https://osmnx.readthedocs.io/en/stable/index.html
+[rasterio]: https://rasterio.readthedocs.io/en/latest/
+[rasterstats]: http://pythonhosted.org/rasterstats/
+[rtree]: http://toblerity.org/rtree/
+[shapely]: https://pypi.python.org/pypi/Shapely
+[skimage]: http://scikit-image.org/
+[scikit-learn]: https://scikit-learn.org/stable/
