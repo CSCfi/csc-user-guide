@@ -17,15 +17,10 @@ ___
 
 ___
 
-In this section, you will start preparing your secure working environment by creating a volume to store a working copy of your data and a virtual desktop where you will analyse it. You will then connect them so your environment is ready for data import form SC Connect.
-
-
 ![Virtual desktop and volume](https://a3s.fi/docs-files/sensitive-data/SD_Desktop/VM_and_volume.png){ style="float: right; margin: 0 3em 3em 3em; width: 45%;" }
 
+In this section, you will start preparing your secure working environment by creating a volume to store a working copy of your data and a virtual desktop where you will analyse it. You will then connect them so your environment is ready for data import from SD Connect.
 
-
-
-## Step by step
 
 ## 1. Create volume
 
@@ -110,7 +105,7 @@ data in a secure environment.
 
 
 
-#### Virtual desktop options
+### Virtual desktop options
 
 | Computation option | Use  | Technical specifications | Corresponding Pouta Flavor | Cloud Billing Units consumption |
 |-|-|-|-|-|
@@ -155,13 +150,16 @@ As GPU resources are among the most heavily utilized resources in CSC's cloud en
 
 
 
-## Step by step
+### Step by step
 
 1. In the main Select correct CSC project from dropdown on the left side.
 
 2. On the top right corner, Click **Create desktop**. This will open a new window.
 
-Here: 
+![Create desktop.](https://a3s.fi/docs-files/sensitive-data/SD_Desktop/SD-DesktopNew_CreateDesktop.png)
+
+
+#### In Create desktop window: 
 
 1. **Select a name** for your desktop. Choose a clear and descriptive name - especially if you're working on multiple projects - and make sure it only contains letters or numbers, with no special characters or spaces.
    
@@ -175,9 +173,6 @@ Here:
 
 After returning to the main page, you’ll see a list of your desktops in **Desktops tab**. Creating a desktop can take up to 15 minutes, during which the status label **Creating** will appear next to its name. If you try to open it too soon, you’ll get an error message. Once the status changes to **Running**, the desktop is ready for the next step and for being accessed. 
 
-
-
-![Create desktop.](https://a3s.fi/docs-files/sensitive-data/SD_Desktop/SD-DesktopNew_CreateDesktop.png)
 
 ![Create desktop window.](https://a3s.fi/docs-files/sensitive-data/SD_Desktop/SD-DesktopNew_CreateDesktop2.png)
 
@@ -206,20 +201,21 @@ Once you have created a virtual desktop and a volume, you can connect them. Each
 
 2. On the right side of the virtual desktop, click **Manage volumes**. The **Manage volumes window opens**.
 
+![Manage volumes.](https://a3s.fi/docs-files/sensitive-data/SD_Desktop/SD-DesktopNew_ManageVolumes.png)
+
+
 3. Here, locate the volume you want to attach.
 
 4. Click **Attach** on the right side of the volume.
 
 5. Once the volume is attached, close the Manage volumes window.
 
- 
-![Manage volumes.](https://a3s.fi/docs-files/sensitive-data/SD_Desktop/SD-DesktopNew_ManageVolumes.png)
 
 ![Attach volume.](https://a3s.fi/docs-files/sensitive-data/SD_Desktop/SD-DesktopNew_AttachVolume.png)
 
 ___
 
-### 4. Make sure your CSC project has sufficient Billing Units (BU).
+## 4. Make sure your CSC project has sufficient Billing Units (BU).
 
 Once created, your virtual desktop and any associated storage volumes begin consuming resources, measured in Cloud Billing Units (BU), from your project allocation.
 
@@ -251,10 +247,18 @@ You will receive automated email notifications throughout the process, including
 * All desktops come with a set of pre-installed open-source software managed by CSC. Read more about [pre-installed software and customization.](./sd-desktop-software.md).
 
 * **Delete or pause unused desktops**: Ensure to [delete](./sd-desktop-manage.md#deleting-a-virtual-desktop) or [pause](./sd-desktop-manage.md#pausing-or-unpausing-a-virtual-desktop) your desktop when not in use. You will receive email notifications after 14 days of inactivity.
-  
 
-!!! info "Need assistance?"
+
+
+ <div class="grid cards" markdown>
+
+- :material-alert:{ .lg .middle } **Need assistance?**
+  { .warning-card } 
+
     If you're uncertain about which desktop to choose or need support for your research, contact [CSC Service Desk](../../support/contact.md) with the subject "SD Services".
+
+</div>
+  
 
 
 ## Your next steps in this guide
