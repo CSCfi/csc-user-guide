@@ -21,7 +21,7 @@ Before you begin, make sure you read the instructions carefully and agree on the
 
 1. [Login](./sd-desktop-login.md) to SD Desktop. Select the correct CSC project in the top left corner. Now you can see all desktops in this project.
 
-2. Make sure the virtual desktop you want to access is running. If it is paused, you need to [unpause](sd-desktop-manage.md#unpausing-a-virtual-desktop) it before you can access it.
+2. Make sure the virtual desktop you want to access is running. If it is paused, you need to [unpause](sd-desktop-manage.md#2-pausing-or-unpausing-a-virtual-desktop) it before you can access it.
   
 3. Access virtual desktop by clicking **Access desktop** on right side of the desktop name.
 

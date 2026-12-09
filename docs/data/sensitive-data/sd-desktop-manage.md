@@ -152,7 +152,7 @@ ___
 
 ## 2. Pausing or unpausing a virtual desktop
 
-**Desktops consume Cloud Billing Units** from your CSC project while they are running. To avoid unnecessary usage, ensure you [pause](./sd-desktop-manage.md#pausing-or-unpausing-a-virtual-desktop) or [delete](./sd-desktop-manage.md#deleting-a-virtual-desktop) desktops when not in use. Desktops that remain inactive trigger email notifications after 14 days of inactivity.
+**Desktops consume Cloud Billing Units** from your CSC project while they are running. To avoid unnecessary usage, ensure you [pause](#pausing-a-virtual-desktop) or [delete](#4-deleting-a-virtual-desktop) desktops when not in use. Desktops that remain inactive trigger email notifications after 14 days of inactivity.
 
 **Volumes consume Cloud Billing Units** starting from the moment they are created - whether or not they’re attached to a virtual desktop and whether or not the desktop a volume is attached to is paused.
 

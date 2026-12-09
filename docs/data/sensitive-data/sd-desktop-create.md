@@ -105,7 +105,7 @@ data in a secure environment.
 
 - You can choose between different virtual desktops options based on your needs. 
 
-- Before starting a virtual desktop, ensure that your CSC project has sufficient Cloud Billing Units available to cover the expected usage (see more information below). To avoid unnecessary usage, [pause](./sd-desktop-manage.md#pausing-or-unpausing-a-virtual-desktop) or [delete](./sd-desktop-manage.md#deleting-a-virtual-desktop) desktops when not in use. Desktops that remain inactive trigger email notifications after 14 days of inactivity.
+- Before starting a virtual desktop, ensure that your CSC project has sufficient Cloud Billing Units available to cover the expected usage (see more information below). To avoid unnecessary usage, [pause](./sd-desktop-manage.md#2-pausing-or-unpausing-a-virtual-desktop) or [delete](./sd-desktop-manage.md#4-deleting-a-virtual-desktop) desktops when not in use. Desktops that remain inactive trigger email notifications after 14 days of inactivity.
 
 
 
