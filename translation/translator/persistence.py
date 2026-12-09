@@ -17,6 +17,7 @@ from git import Repo, BadName
 
 from .utils import check_environment, mkparents, is_sha1_hash
 from .classes import TranslationCache, CachePath, FileWas, FileIs
+from .mode import Mode, get_mode
 
 
 logger = logging.getLogger(__name__)
@@ -190,3 +191,22 @@ class FileCache(TranslationCache):
             logger.info("Retrieved '%s' from cache.", docs_src)
         except AttributeError:
             logger.warning("No cache entry for '%s' found.", docs_src)
+
+
+def clear_cache(cached_objs_path: str):
+    """Deletes the cached translations listed in 'cached_objs_path' after a
+    successful run. Does nothing outside TRANSLATE mode.
+    """
+    mode = get_mode()
+    if mode is not Mode.TRANSLATE:
+        logger.info("%s: not clearing the translation cache.", mode)
+        return
+
+    failed = []
+    try:
+        failed = list(FileCache.clear_from_file(cached_objs_path))
+    except AssertionError as e:
+        logger.warning("Failed to clear cache: '%s'", str(e))
+
+    for f in failed:
+        logger.warning("Could not delete cached page '%s'.", f)
