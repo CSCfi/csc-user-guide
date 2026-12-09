@@ -183,21 +183,6 @@
         "host"
       ]
     },
-    "cacheConfig": {
-      "type": "object",
-      "properties": {
-        "container": {
-          "type": "string"
-        },
-        "prefix": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "container",
-        "prefix"
-      ]
-    },
     "emailConfig": {
       "type": ["object", "null"],
       "properties": {
@@ -364,9 +349,6 @@
         "restic": {
           "$ref": "#/$defs/resticConfig"
         },
-        "cache": {
-          "$ref": "#/$defs/cacheConfig"
-        },
         "storageCapacity": {
           "type": [
             "string",
@@ -388,8 +370,7 @@
           "required": [
             "secretsFile",
             "languages",
-            "restic",
-            "cache"
+            "restic"
           ],
           "properties": {
             "secretsFile": {
@@ -400,8 +381,7 @@
         "else": {
           "required": [
             "languages",
-            "restic",
-            "cache"
+            "restic"
           ]
         }
       }

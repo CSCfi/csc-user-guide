@@ -3,5 +3,4 @@
 # frozen environment.
 openai
 GitPython
-python-swiftclient
-python-keystoneclient
+PyYAML

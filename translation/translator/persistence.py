@@ -1,146 +1,68 @@
-"""Keep track of cached translations.
+"""Keep track of cached translations on the local filesystem.
+
+Translations are cached under TRANSLATION_CACHE_DIR, which is expected to be on
+a persistent volume, as <commit_sha>/<docs_src>, where <commit_sha> is the HEAD
+commit of the run that produced the translation. The cache lets a run that
+failed part-way be retried without translating the same pages again, and is
+cleared once a translation run has been backed up.
 """
 import os
 import json
+import shutil
 import logging
 import pathlib
-import tempfile
-import shutil
-from functools import reduce
-from itertools import chain, takewhile
-from collections.abc import Iterable, Callable
-from types import SimpleNamespace
+from collections.abc import Iterable
 
-from git import Repo
-from swiftclient.service import SwiftService, SwiftError, SwiftUploadObject
+from git import Repo, BadName
 
-from .utils import check_environment, mkparents
+from .utils import check_environment, mkparents, is_sha1_hash
 from .classes import TranslationCache, CachePath, FileWas, FileIs
 
 
-logging.getLogger("requests").setLevel(logging.CRITICAL)
-logging.getLogger("swiftclient").setLevel(logging.ERROR)
 logger = logging.getLogger(__name__)
 
 
-def _restic_collision(swift_ns):
-    restic_repo = os.getenv("RESTIC_REPOSITORY")
-    if restic_repo is not None:
-        collision = f":{swift_ns.cache_container}:/{swift_ns.cache_prefix}"
-        return restic_repo.endswith(collision)
-    return False
-
-
 try:
-    check_environment("LANG_CODE",
-                      "OS_AUTH_URL",
-                      "OS_APPLICATION_CREDENTIAL_ID",
-                      "OS_APPLICATION_CREDENTIAL_SECRET",
-                      "CACHE_CONTAINER",
-                      "CACHE_PREFIX",
+    check_environment("TRANSLATION_CACHE_DIR",
                       "DOCS_DIR")
 
-    LANG_CODE = os.getenv("LANG_CODE")
+    CACHE_DIR = pathlib.Path(os.getenv("TRANSLATION_CACHE_DIR")).absolute()
     DOCS_DIR = os.getenv("DOCS_DIR")
-    SWIFT = SimpleNamespace(
-        cache_container=os.getenv("CACHE_CONTAINER"),
-        cache_prefix=os.getenv("CACHE_PREFIX"),
-        service_opts={
-            "auth_version": "3",
-            "os_auth_type": "v3applicationcredential"
-        },
-        operation_opts={
-            "prefix": f"{os.getenv('CACHE_PREFIX')}/{LANG_CODE}"
-        }
-    )
-
-    assert not _restic_collision(SWIFT), "Cache path collides with restic."
 except:
     logger.error("Failed to initialize '%s'.", __name__)
     raise
 
 
-class SwiftCache(TranslationCache):
-    """Implements TranslationCache using python-swiftclient.
+# store() writes '.<name>.md.tmp' and renames it into place. A file left
+# behind by an interrupted write never matches the '*.md' cache scan.
+_TEMP_SUFFIX = ".tmp"
+
+
+class FileCache(TranslationCache):
+    """Implements TranslationCache on the local filesystem.
     """
     @staticmethod
-    def __remove_prefix(path: str) -> str:
-        return path.removeprefix(f"{SWIFT.operation_opts['prefix']}/")
-
-    @staticmethod
-    def __item_mapper(item: dict) -> str:
-        return item.get("name", "")
-
-    @staticmethod
-    def __item_filter(item: dict) -> bool:
-        return item.get("content_type") == "text/markdown"
+    def __prune_empty_parents(path: pathlib.Path):
+        for parent in path.parents:
+            if parent == CACHE_DIR or not parent.is_relative_to(CACHE_DIR):
+                break
+            try:
+                parent.rmdir()
+            except OSError:
+                break
 
     @classmethod
-    def __upload_mapper(cls, upload: dict) -> str:
-        return cls.__remove_prefix(upload.get("object", ""))
+    def __clear_temporary_files(cls):
+        if not CACHE_DIR.is_dir():
+            return
 
-    @classmethod
-    def __page_reducer(cls, listing: Iterable, page: dict) -> Iterable:
-        if page.get("success"):
-            return chain(listing,
-                         filter(cls.__item_filter,
-                                page.get("listing", [{}])))
-        return listing
-
-    @classmethod
-    def __download_reducer(cls, downloads: Iterable, dl_obj: dict) -> Iterable:
-        if dl_obj.get("success"):
-            return chain(downloads, (dl_obj,))
-        return downloads
-
-    @classmethod
-    def __upload_reducer(cls, uploads: Iterable, ul_obj: dict) -> Iterable:
-        if ul_obj.get("success") and ul_obj.get("action") == "upload_object":
-            return chain(uploads, (ul_obj,))
-        return uploads
-
-    @classmethod
-    def __deletion_reducer(cls,
-                           deletions: Iterable,
-                           del_obj: dict) -> Iterable:
-        if all((del_obj.get("success") is False,
-                del_obj.get("action") == "delete_object",
-                not del_obj.get("object", "").endswith("/"),)):
-            return chain(deletions, (del_obj,))
-        return deletions
-
-    @classmethod
-    def __to_reduced(cls,
-                     result: Iterable,
-                     reducer: Callable,
-                     mapper: Callable|None=__item_mapper) -> map:
-        return map(mapper,
-                   reduce(reducer, result, iter(())))
-
-    @staticmethod
-    def __service() -> SwiftService:
-        return SwiftService(options=SWIFT.service_opts)
-
-    @staticmethod
-    def __operation(method: Callable,
-                    options: dict|None=None,
-                    **kwargs) -> Iterable[dict]:
-        container = SWIFT.cache_container
-        options = SWIFT.operation_opts | (options or {})
-
-        return method(container=container, options=options, **kwargs)
-
-    @staticmethod
-    def __new_upload(src_path: pathlib.Path,
-                     name: str,
-                     commit_sha: str|None=None) -> SwiftUploadObject:
-        prefix = SWIFT.operation_opts["prefix"]
-        name = (f"{prefix}/{commit_sha}/{name}"
-                if commit_sha is not None
-                else f"{prefix}/{name}")
-
-        return SwiftUploadObject(str(src_path),
-                                 object_name=name)
+        for temporary in CACHE_DIR.rglob(f"*{_TEMP_SUFFIX}"):
+            try:
+                temporary.unlink(missing_ok=True)
+                cls.__prune_empty_parents(temporary)
+                logger.info("Removed interrupted cache write '%s'.", temporary)
+            except OSError as e:
+                logger.warning("Failed to remove '%s': %s", temporary, str(e))
 
     @classmethod
     def clear_from_file(cls, path):
@@ -151,93 +73,63 @@ class SwiftCache(TranslationCache):
 
         assert isinstance(objects, list), "Not a list of cached paths"
 
+        failed = []
+        for obj in objects:
+            cached = pathlib.Path(obj).absolute()
+            if cached == CACHE_DIR or not cached.is_relative_to(CACHE_DIR):
+                logger.warning("Not clearing '%s', it is not a file in "
+                               "'%s'.", cached, CACHE_DIR)
+                failed.append(obj)
+                continue
+            try:
+                cached.unlink(missing_ok=True)
+                cls.__prune_empty_parents(cached)
+            except OSError as e:
+                logger.warning("Failed to clear '%s': %s", cached, str(e))
+                failed.append(obj)
+
+        cls.__clear_temporary_files()
+
         if len(objects) > 0:
-            with cls.__service() as swift:
-                try:
-                    failed = cls.__to_reduced(
-                        cls.__operation(swift.delete,
-                                        objects=objects),
-                        cls.__deletion_reducer
-                    )
-                except SwiftError as e:
-                    logger.warning("Failed to clear cache: '%s'", str(e))
-                else:
-                    logger.info("Cached cleared for '%s'.", LANG_CODE)
-                    return failed
-        return iter(())
+            logger.info("Cache cleared in '%s'.", CACHE_DIR)
+
+        return iter(failed)
 
     def __init__(self, repo_path: pathlib.Path):
         self.__repo = Repo(repo_path)
         self.__head_sha = self.__repo.head.commit.hexsha
         self.__head_tree = self.__repo.head.commit.tree[DOCS_DIR]
-        self.__local_path = pathlib.Path(tempfile.mkdtemp())
-        self.__cached_paths = tuple(self.__download_cache(self.__local_path))
+        self.__cached_paths = tuple(self.__scan_cache())
         self.__added_paths = []
 
         n_cached = len(self.__cached_paths)
         logger.info("%s cached translations.",
                     f"Found {n_cached}" if n_cached > 0 else "No")
 
-    def __del__(self):
-        temp_path = pathlib.Path(tempfile.gettempdir())
-        if self.__local_path.is_relative_to(temp_path):
-            shutil.rmtree(self.__local_path)
+    def __scan_cache(self) -> Iterable[CachePath]:
+        if not CACHE_DIR.is_dir():
+            return
 
-    def __download_mapper(self, download: dict) -> CachePath:
-        remote_path = download.get("object")
-        commit_path = self.__remove_prefix(remote_path)
-        commit_sha = "".join(takewhile(lambda c: c != "/", commit_path))
-
-        return CachePath(
-            remote=remote_path,
-            local=pathlib.Path(download.get("path")),
-            docs_src=commit_path.removeprefix(f"{commit_sha}/"),
-            commit=self.__repo.commit(commit_sha)
-        )
-
-    def __download_cache(self,
-                         output_path: pathlib.Path) -> Iterable[CachePath]:
-        with self.__service() as swift:
+        for commit_dir in sorted(CACHE_DIR.iterdir()):
+            if not (commit_dir.is_dir() and is_sha1_hash(commit_dir.name)):
+                continue
             try:
-                objects = self.__to_reduced(
-                    self.__operation(swift.list),
-                    self.__page_reducer
-                )
-                downloads = self.__to_reduced(
-                    self.__operation(swift.download,
-                                    options={"out_directory": output_path,
-                                             "remove_prefix": True},
-                                    objects=list(objects)),
-                    self.__download_reducer,
-                    mapper=self.__download_mapper
-                )
-                return downloads
-            except SwiftError as e:
-                logger.warning(
-                    "Failed to download cached translations: %s",
-                    str(e)
-                )
-                return iter(())
+                commit = self.__repo.commit(commit_dir.name)
+            except (BadName, ValueError):
+                logger.warning("Ignoring cached translations for unknown "
+                               "commit '%s'.", commit_dir.name)
+                continue
 
-    def __put_file(self, docs_src: str, src_path: pathlib.Path) -> Iterable:
-        with self.__service() as swift:
-            try:
-                file_upload = self.__new_upload(src_path,
-                                                docs_src,
-                                                commit_sha=self.__head_sha)
-                uploads = self.__to_reduced(
-                    self.__operation(swift.upload,
-                                     objects=[file_upload]),
-                    self.__upload_reducer,
-                    mapper=self.__upload_mapper
+            # Interrupted writes end in _TEMP_SUFFIX and never match.
+            for cached in sorted(commit_dir.rglob("*.md")):
+                if not cached.is_file():
+                    continue
+                yield CachePath(
+                    remote=str(cached),
+                    local=cached,
+                    docs_src=cached.relative_to(commit_dir).as_posix(),
+                    commit=commit
                 )
-
-                self.__added_paths.append(file_upload.object_name)
-                return uploads
-
-            except SwiftError as e:
-                logger.warning("Failed to cache '%s': %s", docs_src, str(e))
-                return iter(())
 
     def __get_latest(self, docs_src: str) -> CachePath | None:
         paths = filter(lambda p: p.docs_src == docs_src, self.__cached_paths)
@@ -255,7 +147,7 @@ class SwiftCache(TranslationCache):
 
     def dump(self, path):
         output_path = pathlib.Path(path)
-        cached = tuple(map(lambda path: path.remote, self.__cached_paths))
+        cached = tuple(cache_path.remote for cache_path in self.__cached_paths)
         added = tuple(self.__added_paths)
 
         with output_path.open(mode="wt", encoding="utf-8") as output_json:
@@ -271,9 +163,22 @@ class SwiftCache(TranslationCache):
                       else FileIs.FRESH))
 
     def store(self, docs_src, from_path):
-        for upload in self.__put_file(docs_src, from_path):
-            path = self.__remove_prefix(upload)
-            logger.info("Created cache entry for '%s'.", path)
+        cached = CACHE_DIR / self.__head_sha / docs_src
+        temporary = cached.with_name(f".{cached.name}{_TEMP_SUFFIX}")
+
+        try:
+            mkparents(cached)
+            shutil.copyfile(from_path, temporary)
+            os.replace(temporary, cached)
+        except OSError as e:
+            logger.warning("Failed to cache '%s': %s", docs_src, str(e))
+            temporary.unlink(missing_ok=True)
+            return
+
+        if str(cached) not in self.__added_paths:
+            self.__added_paths.append(str(cached))
+        logger.info("Created cache entry for '%s/%s'.",
+                    self.__head_sha, docs_src)
 
     def retrieve(self, docs_src, to_path):
         latest = self.__get_latest(docs_src)
