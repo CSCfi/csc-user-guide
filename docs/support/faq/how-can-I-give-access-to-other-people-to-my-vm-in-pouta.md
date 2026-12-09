@@ -57,7 +57,7 @@ The example above created two files: `id_rsa` the **private** key, and `id_rsa.p
 ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCoQ9S7V+CufAgwoehnf2TqsJ9LTsu8pUA3FgpS2mdVwcMcTs++8P5sQcXHLtDmNLpWN4k7NQgxaY1oXy5e25x/4VhXaJXWEt3luSw+Phv/PB2+aGLvqCUirsLTAD2r7ieMhd/pcVf/HlhNUQgnO1mupdbDyqZoGD/uCcJiYav8i/V7nJWJouHA8yq31XS2yqXp9m3VC7UZZHzUsVJA9Us5YqF0hKYeaGruIHR2bwoDF9ZFMss5t6/pzxMljU/ccYwvvRDdI7WX4o4+zLuZ6RWvsU6LGbbb0pQdB72tlV41fSefwFsk4JRdKbyV3Xjf25pV4IXOTcqhy+4JTB/jXxrF
 ```
 
-!!! info "The key above is [Linus Torvarld](https://github.com/torvalds.keys)'s public ssh key in github"
+!!! info "The key above is [Linus Torvalds' public SSH key in GitHub](https://github.com/torvalds.keys)."
 
 ### Adding keys to `authorized_keys`
 
