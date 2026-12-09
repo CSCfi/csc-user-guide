@@ -6,6 +6,16 @@
 {{- printf "%s-secret" (include "translation.translatorName" .) | trunc 63 | trimSuffix "-" }}
 {{- end -}}
 
+{{/*
+Translator run mode: translate, dry-run or restore-only.
+*/}}
+{{- define "translation.mode" -}}
+{{- if hasKey .Values.components.translator "restoreOnly" -}}
+{{- fail "components.translator.restoreOnly was replaced by components.translator.mode (translate, dry-run or restore-only)" -}}
+{{- end -}}
+{{- .Values.components.translator.mode | default "translate" -}}
+{{- end -}}
+
 {{- define "translation.forceConfigName" -}}
 {{- printf "%s-force-config" (include "translation.translatorName" .) | trunc 63 | trimSuffix "-" -}}
 {{- end -}}
@@ -110,8 +120,8 @@ requiredDuringSchedulingIgnoredDuringExecution:
       value: {{ $args.languageCode | squote }}
     - name: LANG_NAME
       value: {{ $args.languageName | squote }}
-    - name: RESTORE_ONLY
-      value: {{ $args.restoreOnly | toString | squote }}
+    - name: TRANSLATOR_MODE
+      value: {{ $args.mode | squote }}
     - name: RESTIC_REPOSITORY
       value: {{ $args.resticRepository | squote }}
     - name: RESTIC_HOST
@@ -133,7 +143,7 @@ requiredDuringSchedulingIgnoredDuringExecution:
         secretKeyRef:
           name: {{ $ossecretname }}
           key: os.applicationCredential.secret
-{{- if $.Values.components.translator.restoreOnly | default false | not }}
+{{- if eq $args.mode "translate" }}
     - name: OPENAI_API_KEY
       valueFrom:
         secretKeyRef:
@@ -199,7 +209,7 @@ spec:
   initContainers:
 {{ dict "languageCode" $args.language.code
         "languageName" $args.language.name
-        "restoreOnly" $args.restoreOnly
+        "mode" $args.mode
         "configBranchOverride" ($.Values.components.translator.configBranchOverride | default nil)
         "resticRepository" ($translatorrestic.repository | required "translator.restic.repository not provided!")
         "resticHost" ($translatorrestic.host | required "translator.restic.host not provided!")

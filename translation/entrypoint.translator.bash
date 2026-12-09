@@ -12,6 +12,17 @@ then
   exit 0
 fi
 
+# translate (default), dry-run or restore-only, see translator/mode.py
+case ${TRANSLATOR_MODE:-translate} in
+  translate|dry-run|restore-only)
+    echo "Translator mode: ${TRANSLATOR_MODE:-translate}"
+    ;;
+  *)
+    echo "Unknown TRANSLATOR_MODE '${TRANSLATOR_MODE}', exiting..." >&2
+    exit 1
+    ;;
+esac
+
 export CLONE_PATH=${APP_ROOT}/${REPO_NAME:?}
 declare -r SNAPSHOT_TAGS_FILEPATH=${APP_ROOT}/snapshot_tags.txt \
            CACHED_OBJS_FILEPATH=${APP_ROOT}/cached_objects.json \
@@ -29,12 +40,6 @@ declare -ra SPARSE_PATTERNS=(
   "/${DOCS_DIR:?}/**/*.md"
   "${CONFIG_FILES[@]/#//}"
 )
-
-dryrun_disabled() {
-  [[ -z ${RESTORE_ONLY:-} \
-    || ${RESTORE_ONLY,,} =~ ^false$ \
-    || ($RESTORE_ONLY =~ ^[0-9]+$ && $RESTORE_ONLY -eq 0) ]]
-}
 
 restore_latest() {
   python snapshot.py restore "$SNAPSHOT_PATH" "$TRANSLATION_WORKDIR"
@@ -80,19 +85,13 @@ post_translation() {
   && \
   copy_translation \
   && \
-  if dryrun_disabled
-  then
-    python clear_cache.py "$CACHED_OBJS_FILEPATH"
-  fi
+  python clear_cache.py "$CACHED_OBJS_FILEPATH"
 }
 
 main() {
   pre_translation \
   && \
-  if dryrun_disabled
-  then
-    translate
-  fi \
+  translate \
   && \
   post_translation
 }
