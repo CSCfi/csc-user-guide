@@ -63,7 +63,7 @@ ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCoQ9S7V+CufAgwoehnf2TqsJ9LTsu8pUA3FgpS2mdV
 
 Once the new person has sent you the public key, you need to copy it to the server and add it to the `authorized_keys` "database" file:
 
-1. Upload the public key file to the server, from a Linux or Mac machine you can use `SCP` (Secure copy protocol):
+1. Upload the public key file to the server, from a Linux or Mac machine you can use SCP:
 
        ```sh
        scp id_rsa.pub <default_user>@<floating_ip>:
