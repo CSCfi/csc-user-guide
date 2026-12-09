@@ -14,6 +14,9 @@
 - [3. Close Data Gateway](#3-close-data-gateway)
 - [4. Log out](#4-log-out)
 
+
+## Overview
+
 Once a virtual desktop is created, each CSC project member can access it through their web browsers. The virtual desktop is isolated from the internet, so data access must be done through the Data Gateway application. This application allows you to import data from SD Connect or SD Apply. You can import data via Data Gateway application or programmatically.
 
 
@@ -25,10 +28,6 @@ Once a virtual desktop is created, each CSC project member can access it through
     Desktops have 80 GB of storage by default. **If you save more than 80 GB of data to your desktop, it becomes unresponsive and you may lose your data**. To avoid this, please create and attach a [**volume**](sd-desktop-create.md#1-create-volume) to your desktop and save your data there.
 
 </div>
-
-
-
-## Step by step
 
 
 ### 1. Import data to your virtual desktop via the Data Gateway application

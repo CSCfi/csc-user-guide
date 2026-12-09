@@ -5,8 +5,11 @@
 
 ## On this page: 
 
-[1. Export files to a bucket via Data Gateway application](#1-export-files-to-a-bucket-via-data-gateway-application)
-[2. Advanced option: export files to a specific folder inside a bucket via Data Gateway application](#2-advanced-option-export-files-to-a-specific-folder-inside-a-bucket-via-data-gateway-application)
+- [1. Export files to a bucket via Data Gateway application](#1-export-files-to-a-bucket-via-data-gateway-application)
+- [2. Advanced option: export files to a specific folder inside a bucket via Data Gateway application](#2-advanced-option-export-files-to-a-specific-folder-inside-a-bucket-via-data-gateway-application)
+
+
+## Overview
 
 The virtual desktop is isolated from the internet. To export your analysis results, use the Data Gateway application or its command-line version.
 
