@@ -6,6 +6,8 @@ import logging
 import functools
 from datetime import datetime
 
+from . import restic
+from .mode import Mode, get_mode
 from .utils import check_environment, is_sha1_hash, FORCE_TAG_PREFIX
 
 
@@ -106,3 +108,34 @@ def read_snapshot_tags(input_path: str) -> list[str]:
         return []
 
     return [line.strip() for line in lines.splitlines() if line.strip()]
+
+
+def restore_snapshot(snapshot_path: str, target: str):
+    """Restores the latest snapshot of 'snapshot_path' into 'target'.
+    """
+    restic.restore_latest(snapshot_path, target)
+
+
+def backup_snapshot(snapshot_path: str, tags_file: str):
+    """Backs up 'snapshot_path' with the tags in 'tags_file'. Does nothing if
+    there are no tags, i.e. nothing was translated, or outside TRANSLATE
+    mode.
+    """
+    tags = read_snapshot_tags(tags_file)
+
+    if not tags:
+        logger.info("No snapshot tags in '%s', skipping backup.", tags_file)
+        return
+
+    if not pathlib.Path(snapshot_path).is_dir():
+        logger.warning("'%s' is not a directory, skipping backup.",
+                       snapshot_path)
+        return
+
+    mode = get_mode()
+    if mode is not Mode.TRANSLATE:
+        logger.info("%s: not backing up '%s', tags would be: %s",
+                    mode, snapshot_path, ", ".join(tags))
+        return
+
+    restic.backup(snapshot_path, tags)
