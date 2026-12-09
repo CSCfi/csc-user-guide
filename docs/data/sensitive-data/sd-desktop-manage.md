@@ -2,13 +2,13 @@
 
 # Managing virtual desktops and volumes
 
-With the SD Desktop service, you can easily manage your virtual desktops and volumes. 
+## On this page: 
 
-* [Attaching or detaching a volume](#attaching-or-detaching-a-volume)
-* [Pausing or resuming a virtual desktop](#pausing-or-unpausing-a-virtual-desktop)
-* [Restarting a virtual desktop](#restarting-a-virtual-desktop)
-* [Deleting a virtual desktop](#deleting-a-virtual-desktop)
-* [Deleting a volume](#deleting-a-volume)
+* [1. Attaching or detaching a volume](#1-attaching-or-detaching-a-volume)
+* [2. Pausing or unpausing a virtual desktop](#2-pausing-or-unpausing-a-virtual-desktop)
+* [3. Restarting a virtual desktop](#3-restarting-a-virtual-desktop)
+* [4. Deleting a virtual desktop](#4-deleting-a-virtual-desktop)
+* [5. Deleting a volume](#5-deleting-a-volume)
 
 <div class="grid cards" markdown>
 
@@ -21,7 +21,7 @@ With the SD Desktop service, you can easily manage your virtual desktops and vol
 
 ___
 
-## Attaching or detaching a volume 
+## 1. Attaching or detaching a volume 
 
 ![Detach and attach volume](https://a3s.fi/docs-files/sensitive-data/SD_Desktop/Move_volume.png){ style="float: right; margin: 0 3em 3em 3em; width: 35%;" }
 
@@ -150,7 +150,7 @@ ___
 
 ___
 
-## Pausing or unpausing a virtual desktop
+## 2. Pausing or unpausing a virtual desktop
 
 **Desktops consume Cloud Billing Units** from your CSC project while they are running. To avoid unnecessary usage, ensure you [pause](./sd-desktop-manage.md#pausing-or-unpausing-a-virtual-desktop) or [delete](./sd-desktop-manage.md#deleting-a-virtual-desktop) desktops when not in use. Desktops that remain inactive trigger email notifications after 14 days of inactivity.
 
@@ -201,7 +201,7 @@ You can unpause a virtual desktop if the CSC project is active and Cloud Billing
 
 ___
 
-## Restarting a virtual desktop
+## 3. Restarting a virtual desktop
 
 If your virtual desktop or software becomes unresponsive, you can restart it. All files and software saved on the virtual desktop will remain accessible.
 
@@ -231,7 +231,7 @@ If your virtual desktop or software becomes unresponsive, you can restart it. Al
 ___
 
 
-## Deleting a virtual desktop
+## 4. Deleting a virtual desktop
 
 At the end of your analysis, you can delete entire virtual desktop, and all files saved to it by you or other project members. 
 
@@ -256,7 +256,7 @@ At the end of your analysis, you can delete entire virtual desktop, and all file
 
 ___
 
-## Deleting a volume
+## 5. Deleting a volume
 
 At the end of your analysis, you can delete a volume, and all files saved to it by you or other project members. 
 
