@@ -122,10 +122,9 @@ data in a secure environment.
 
 <div class="grid cards" markdown>
 
-- :material-alert:{ .lg .middle } **Need assistance?**
+- :material-alert:{ .lg .middle } **Note**
   { .warning-card } 
-    ___
-
+ 
     All virtual Big Memory or GPU desktops created **without prior approval** will be deleted to ensure optimal use of limited resources. Please contact servicedesk@csc.fi (subject "Sensitive Data") for more information and planning. 
 
 </div>
@@ -157,7 +156,7 @@ As GPU resources are among the most heavily utilized resources in CSC's cloud en
 
 <div class="grid cards" markdown>
 
-- :material-alert:{ .lg .middle } **Note**
+- :material-alert:{ .lg .middle } **Ephemeral local disk in GPU virtual desktops**
   { .warning-card } 
 
     Please note that only storage volumes created separately through the SD Desktop user interface can be moved between supported virtual desktops. The 3 TB local ephemeral disk included with GPU desktops is instance-specific and cannot be transferred between desktop types. When a GPU virtual desktop is deleted, the ephemeral disk and all data stored on it are permanently deleted.
@@ -208,8 +207,14 @@ After returning to the main page, you’ll see a list of your desktops in **Desk
 
 ## 3. Attach the volume to the virtual desktop
 
-!!! Note
+<div class="grid cards" markdown>
+
+- :material-alert:{ .lg .middle } **Note**
+  { .warning-card } 
+ 
     **This option is only available for virtual desktops created after 25 September 2026.**
+
+</div>
 
 Once you have created a virtual desktop and a volume, you can connect them. Each volume can be attached to only one desktop at a time but you can attach multiple volumes to the same virtual desktop when needed. 
 
