@@ -8,7 +8,7 @@ Writing a good support request will enable us to resolve your issue faster. Belo
 
 ## Specify your environment
 
-On which system are running? Have you or your colleague compiled the code? Which modules were loaded? If you use non-default modules or e.g. Conda environments and you do not tell us about it, time will be wasted when we try to debug your issue in a different environment.
+Which system are you running on? Have you or your colleague compiled the code? Which modules were loaded? If you use non-default modules or e.g. Conda environments and you do not tell us about it, time will be wasted when we try to debug your issue in a different environment.
 
 ## Include actual commands and error messages
 
