@@ -14,6 +14,21 @@
 #     "path/relative/to/docs.md": [fi]
 #     "another/page.md": []
 
+- 2026-12-10-project-manager-added-to-dictionary:
+    "support/wn/data-new.md": [fi]
+    "support/faq/sdservices-faq.md": [fi]
+    "data/sensitive-data/sd-desktop-secondary-export.md": [fi]
+    "data/sensitive-data/sequencing_center_tutorial.md": [fi]
+    "data/sensitive-data/secondarydata-access.md": [fi]
+    "data/sensitive-data/sd-connect-sharing-for-import.md": [fi]
+    "support/faq/how-to-change-organization.md": [fi]
+    "data/sensitive-data/sd-use-case-new-user-project-member.md": [fi]
+    "data/sensitive-data/sd-terminology.md": [fi]
+    "data/sensitive-data/sd-connect-share-read-to-sd-desktop.md": [fi]
+    "accounts/how-to-apply-for-billing-units.md": [fi]
+    "accounts/how-to-add-service-access-for-project.md": [fi]
+    "accounts/how-to-add-members-to-project.md": [fi]
+
 - 2026-12-10-refresh-possibly-stale:
     "cloud/rahti/tutorials/advanced/kustomize.md": [fi]
     "cloud/rahti/tutorials/basic/http-redirector.md": [fi]
