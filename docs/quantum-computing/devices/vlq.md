@@ -126,11 +126,14 @@ For VLQ you need to get your own access token using MyAccessID. This can be done
 
 ## Running on VLQ
 
-See [IT4I VLQ docs](https://it4innovations.github.io/quantum-as-a-service/usage) for running quantum jobs.
+See [IT4I VLQ docs for running quantum jobs] for running quantum jobs.
 
 ## Further reading
-* [IT4I VLQ docs for running quantum jobs](https://it4innovations.github.io/quantum-as-a-service/usage)
+* [IT4I VLQ docs for running quantum jobs]
 * [IT4I VLQ docs](https://docs.it4i.cz/en/docs/clusters/vlq/access)
 * [LUMI Documentation](https://docs.lumi-supercomputer.eu/){ target=_blank }
 * [Qiskit adapter for IQM devices](https://docs.meetiqm.com/iqm-client/user_guide_qiskit){ target=_blank }
 * [Cirq adapter for IQM devices](https://docs.meetiqm.com/iqm-client/user_guide_cirq){ target=_blank }
+
+
+[IT4I VLQ docs for running quantum jobs]: https://it4innovations.github.io/quantum-as-a-service/latest/usage/

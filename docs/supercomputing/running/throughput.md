@@ -1,6 +1,6 @@
 # High-throughput computing and workflows
 
-High-throughput computing (HTC) refers to running a large number of computational tasks, frequently enabled by automatization, scripts and workflow managers.
+High-throughput computing (HTC) refers to running a large number of computational tasks, typically managed automatically with scripts or workflow managers instead of being submitted one by one.
 This page introduces the key concepts you should consider when designing high-throughput workflows and helps you narrow down the right set of tools for your use case.
 By carefully selecting the most appropriate technology stack, your jobs will idle less in the queue, IO-operations will be more efficient and the performance of the whole HPC system will remain stable and fast for all users.
 

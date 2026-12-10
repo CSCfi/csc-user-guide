@@ -22,7 +22,7 @@ conversion), `bbmerge.sh` (read merging) and many others.
 
 ## License
 
-Free to use and open source under the [BSD 3-Clause (LBNL) license](https://bitbucket.org/berkeleylab/jgi-bbtools/src/master/license.txt).
+Free to use and open source under the [BSD 3-Clause (LBNL) license](https://github.com/bbushnell/BBTools/blob/master/license.txt).
 
 ## Available
 

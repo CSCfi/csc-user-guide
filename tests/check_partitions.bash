@@ -1,4 +1,4 @@
-#!/usr/bin/env sh
+#!/usr/bin/env bash
 
 part_flags=$(grep -E -n -r --include \*.md "^\s*#SBATCH\s*--partition=" docs)
 res=$(echo "$part_flags" | grep -Ev "#SBATCH\s*--partition=(All|small|large|medium|gc|test|longrun|fmi|hugemem|hugemem_longrun|gputest|gpu|interactive|vizinteractive|q_fiqci|standard-g|small-g|dev-g|standard|small|debug|largemem|pilot|gpupilot|lumid)")

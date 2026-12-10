@@ -323,7 +323,7 @@ Submitted batch job <jobid>
 It is possible to launch a job directly with command `srun` by
 giving the options given as `#SBATCH` lines directly as command line
 options, but writing a batch job script is generally preferable for
-clarity and ease of re-use if you *e.g.* want submit a similar job with
+clarity and ease of reuse if you *e.g.* want submit a similar job with
 different data or modified parameters.
 
 ### Array jobs

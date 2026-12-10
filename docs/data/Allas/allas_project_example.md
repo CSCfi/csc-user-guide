@@ -99,7 +99,7 @@ Next, Pekka creates a basic description of the data using the [Fairdata Qvain To
 
 ## Act 5. The end ##
 
-After four years of intensive research that has expanded to several institutes in Finland and abroad, the HiaNo project has produced a few theses and many high quality publications (all acknowledging the use of CSC resources).  
+After four years of intensive research that has expanded to several institutes in Finland and abroad, the HiaNo project has produced a few theses and many high quality publications (all acknowledging the use of CSC resources).<!-- codespell:ignore theses -->
 
 The data is no longer actively used presently. A part of the data that was imported to Allas has been published in international research databases. Some datasets have been moved to [IDA](https://ida.fairdata.fi), so that a DOI identifier and metadata can be linked to the data to make it reusable by other researchers. These datasets can also be explored via [Fairdata Etsin](https://www.fairdata.fi/en/etsin/). Some data can now be deleted and some remaining parts be moved to the buckets of the new _HiaNo2_ project.
 

@@ -43,7 +43,7 @@ Everyone who processes or has direct or indirect access to the data is considere
 
 **Terms of use**: 
 
-The terms of use and agreements the data controller has defined for data access and re-use (e.g., Data Access Agreement) are all listed under Terms of use. After you have read and understood the terms click *Accept terms of use*.
+The terms of use and agreements the data controller has defined for data access and reuse (e.g., Data Access Agreement) are all listed under Terms of use. After you have read and understood the terms click *Accept terms of use*.
 
 Before sending the application, ensure:
 

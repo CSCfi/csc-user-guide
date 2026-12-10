@@ -162,7 +162,7 @@ is to use _virt-sysprep_.
 
 When partitioning a Linux image, you should make sure the root
 partition is the first and only partition. During the virtual machine
-bootup process, OpenStack inserts SSH keys on the first partition
+boot-up process, OpenStack inserts SSH keys on the first partition
 under the /root/.ssh directory, which means this partition must be the
 root partition and not e.g. /boot. Logging in is not be possible
 without the root password unless the keys are correctly inserted.

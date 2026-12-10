@@ -34,7 +34,7 @@ CSC offers several services which might be relevant for machine learning users:
   control of the software environment, but restricted computing performance
   compared to supercomputers, 
 
-- [Rahti](../../../cloud/rahti/index.md) offers a more automatized container-based
+- [Rahti](../../../cloud/rahti/index.md) offers a more automatized container-based<!-- codespell:ignore automatized -->
   cloud environment, useful in particular for deploying web services.
 
 **Our recommendation is to use CSC's supercomputers**, unless you need
