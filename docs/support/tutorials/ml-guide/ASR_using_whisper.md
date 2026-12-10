@@ -22,7 +22,7 @@ This guide helps you select the most appropriate model for your use case. It exp
 
 The guide also discusses the trade-offs between transcription accuracy, readability and preservation of spoken-language characteristics.
 
-Open the guide:
+Open the guide: [**Whisper model size selection**](whisper_model_size_selection.md)
 
 ## Instructions for using Whisper in different environments
 
@@ -39,7 +39,7 @@ This guide helps you choose the most suitable environment for your needs and pro
 
 The guide is intended for users with varying levels of technical expertise, from beginners looking for a simple transcription solution to advanced users working with large datasets or sensitive research data.
 
-Open the guide: 
+Open the guide: (TO BE ADDED)
 
 ## Not sure where to start?
 
