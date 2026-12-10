@@ -41,8 +41,6 @@ def _paths() -> SimpleNamespace:
 
     return SimpleNamespace(
         clone=app_root / os.environ["REPO_NAME"],
-        snapshot_tags=app_root / "snapshot_tags.txt",
-        cached_objs=app_root / "cached_objects.json",
         workdir=app_root / "translation",
         snapshot=snapshot_prefix / lang_code,
         mount=MOUNT_PREFIX / lang_code,
@@ -81,19 +79,19 @@ def _pre_translation(paths: SimpleNamespace):
 def _translate(paths: SimpleNamespace):
     from .refresh import refresh
 
-    refresh(str(paths.workdir),
-            str(paths.snapshot_tags),
-            str(paths.cached_objs))
+    return refresh(paths.workdir, paths.clone, str(paths.snapshot))
 
 
-def _post_translation(paths: SimpleNamespace):
+def _post_translation(paths: SimpleNamespace, result):
     from .snapshots import backup_snapshot
-    from .persistence import clear_cache
 
     copy_contents(paths.workdir, paths.snapshot)
-    backup_snapshot(str(paths.snapshot), str(paths.snapshot_tags))
+    if result is not None:
+        backup_snapshot(str(paths.snapshot), result.tags)
     copy_contents(paths.workdir, paths.mount)
-    clear_cache(str(paths.cached_objs))
+    if result is not None:
+        for entry in result.cache.clear():
+            logger.warning("Could not delete cached page '%s'.", entry)
 
 
 def main():
@@ -109,13 +107,9 @@ def main():
     logger.info("Translator mode: %s", get_mode())
 
     paths = _paths()
-    # Read at import time by the modules imported in the steps below.
-    os.environ["CLONE_PATH"] = str(paths.clone)
-    os.environ["SNAPSHOT_PATH"] = str(paths.snapshot)
-
     _pre_translation(paths)
-    _translate(paths)
-    _post_translation(paths)
+    result = _translate(paths)
+    _post_translation(paths, result)
 
 
 if __name__ == "__main__":

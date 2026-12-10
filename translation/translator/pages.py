@@ -269,11 +269,6 @@ class Translations:
             for page in pages:
                 self.__add_page(page, replace=isinstance(src, Diff))
 
-    def complete(self, dump_path: str):
-        """Signals for completion of the translation.
-        """
-        self.__cache.dump(dump_path)
-
 
 class PageContentWrapper:
     """Wraps and unwraps a batch of DiffPath objects and their contents.
