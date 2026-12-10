@@ -14,7 +14,7 @@
 #     "path/relative/to/docs.md": [fi]
 #     "another/page.md": []
 
-- 2026-12-10-refresh-files-left-behind:
+- 2026-12-10-refresh-files-left-behind-retry:
     "NAV.md": [fi]
     "accounts/NAV.md": [fi]
     "supercomputing/firecrest/NAV.md": [fi]

@@ -93,12 +93,12 @@ def _read_force_yaml(repo, commit_sha: str) -> dict[str, dict]:
     dict of {label: {path: [lang_code, ...]}}. A missing or malformed file is
     treated as empty.
     """
-    blob_path = f"{_get_config_filepath(DEFAULTS.force_filename).parent.name}" \
-                f"/{DEFAULTS.force_filename}"
+    blob_path = f"{DEFAULTS.repo_config_dir}/{DEFAULTS.force_filename}"
     try:
         blob = repo.commit(commit_sha).tree / blob_path
         force = yaml.safe_load(blob.data_stream.read()) or []
     except KeyError:
+        logger.info("No '%s' at %s.", blob_path, commit_sha)
         return {}
     except yaml.YAMLError as e:
         logger.warning("Failed to parse '%s' at %s: '%s'",
