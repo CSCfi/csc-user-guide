@@ -96,7 +96,7 @@
 * [Managing machine learning workflows on CSC's supercomputers](ml-guide/workflows.md)
 * [Working with large language models on supercomputers](ml-guide/llm.md)
 * [Extend CSC-based ML containers using sandbox](ml-guide/container-extend.md)
-* [Whisper model size selection](ml-guide/whisper_model_size_selection.md)
+* [Automatic speech recognition using Whisper](ml-guide/ASR_using_whisper.md)
 
 ## Pouta - cloud
 
