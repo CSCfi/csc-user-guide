@@ -108,7 +108,7 @@ If you reserve only one task (the default), MHM2 runs on a single core and warns
 four GPUs and 288 tasks (`--ntasks-per-node=288 --gres=gpu:gh200:4`); MHM2 shares
 the node's GPUs among its processes. Because it communicates over InfiniBand it
 can also coassemble across several nodes — increase `--nodes` accordingly, and also
-switch to the `gpularge` partition which accommadates requests for multiple nodes.
+switch to the `gpularge` partition which accommodates requests for multiple nodes.
 
 !!! tip "Match the number of processes to the data size"
     MHM2's parallel start-up, communication and GPU-sharing overheads dominate on
@@ -118,9 +118,9 @@ switch to the `gpularge` partition which accommadates requests for multiple node
     partition). Use the full 72 cores per GPU, or a whole node, only for large
     metagenomes.
 
-See [creating a batch job script for Roihu](../computing/running/creating-job-scripts-roihu.md)
+See [creating a batch job script for Roihu](../supercomputing/running/creating-job-scripts-roihu.md)
 for more about batch jobs, and the
-[GPU partitions](../computing/running/batch-job-partitions.md) for the available
+[GPU partitions](../supercomputing/running/batch-job-partitions.md) for the available
 GPU resources.
 
 ## Support

@@ -86,7 +86,7 @@ done
 
 Replace `<project>` with your CSC project (for example `project_2001234`).
 
-See [creating a batch job script for Roihu](../computing/running/creating-job-scripts-roihu.md) for more information about running batch jobs.
+See [creating a batch job script for Roihu](../supercomputing/running/creating-job-scripts-roihu.md) for more information about running batch jobs.
 
 ## Support
 
@@ -94,5 +94,5 @@ See [creating a batch job script for Roihu](../computing/running/creating-job-sc
 
 ## More information
 
-* [TreeMix repository](https://bitbucket.org/nygcresearch/treemix)
+* [TreeMix repository](https://github.com/joepickrell/treemix)
 * [Pickrell, J.K. & Pritchard, J.K. (2012). Inference of population splits and mixtures from genome-wide allele frequency data. PLOS Genetics 8, e1002967](https://doi.org/10.1371/journal.pgen.1002967)

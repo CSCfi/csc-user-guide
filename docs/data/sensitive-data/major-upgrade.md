@@ -47,11 +47,11 @@ Please review the following information:
 
 - **SD Desktop**: To gain access to the import and export functionality, [follow these instructions](secondary-use-major-upgrade.md).
 
-- **SD Connect**: In order to restore access to the register dataset, [follow these instructions](sd-use-case-secondary-use-project.md#7-retrieve-your-projects-share-id-from-sd-connect) to retrieve the Share ID of your project from SD Connect and deliver it to [CSC Service Desk](../../support/contact.md) (subject: Sensitive Data).
+- **SD Connect**: In order to restore access to the register dataset, [follow these instructions](sd-use-case-secondary-use-project.md#6-retrieve-your-projects-share-id-from-sd-connect) to retrieve the Share ID of your project from SD Connect and deliver it to [CSC Service Desk](../../support/contact.md) (subject: Sensitive Data).
 
 - Get familiar with the [new features](secondarydata-access.md) for secondary use projects, and [export instructions](sd-desktop-secondary-export.md) for all project members.
 
-You can also join the **[CSC Research Support Coffee](https://csc.fi/en/training-calendar/csc-research-support-coffee-every-wednesday-at-1400-finnish-time-2-2/) on Wednesday, November 4th**, to learn more and dicuss the updates on CSC SD services for Secondary Use, or register for the online support sessions mentioned [above](#1-support).
+You can also join the **[CSC Research Support Coffee](https://csc.fi/en/training-calendar/csc-research-support-coffee-every-wednesday-at-1400-finnish-time-2-2/) on Wednesday, November 4th**, to learn more and discuss the updates on CSC SD services for Secondary Use, or register for the online support sessions mentioned [above](#1-support).
 
 
 
@@ -67,7 +67,7 @@ You can also join the **[CSC Research Support Coffee](https://csc.fi/en/training
 | **SD Desktop: SD Apply access from Data Gateway not working** | Restored November 4 | - |
 | **SD Desktop: backup server is currently unavailable** | Data export is available only through the Data Gateway (web interface or CLI). | Exported files can be downloaded via SD Connect by any project member. |
 | **SD Desktop: Byobu terminal stops** | Resorted on virtual desktop created after November 4.  | As a  workaround, type loginctl enable-linger |
-| **SD Desktop: executable not running** | Resorted on virtual desktop crated after November 4. | A simple workaround is available, and a permanent fix is being developed. |
+| **SD Desktop: executable not running** | Resorted on virtual desktop created after November 4. | A simple workaround is available, and a permanent fix is being developed. |
 
 
 ### 5. Materials and release pages

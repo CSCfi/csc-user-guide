@@ -161,7 +161,7 @@ echo "'data-gateway-cli' to run Data Gateway in the terminal'"
 echo "'csc-update' to install the latest Data Gateway again if a new version is available"
 ```
 
-![Copy and paste into the inout field](https://a3s.fi/docs-files/sensitive-data/SD_Desktop/Gateway-fix-7.png)
+![Copy and paste into the input field](https://a3s.fi/docs-files/sensitive-data/SD_Desktop/Gateway-fix-7.png)
 
 ### Step 6 
 

@@ -72,7 +72,7 @@ Note that this installation process needs to be done only once for a virtual mac
 
 ## 3. Creating an Apptainer container
 
-There are many ways to create new Apptainer containers. You can crate a container by creating a _sandbox_ in to which you log in and add content by typing installation commands. Alternatively you can automatize the installation process so that you collect all the commands and settings to an Apptainer _definition file_ that instructs the installation process. A detailed view to the container building can be found from the [Apptainer user guide](https://apptainer.org/docs/user/main/build_a_container.html).
+There are many ways to create new Apptainer containers. You can create a container by creating a _sandbox_ in to which you log in and add content by typing installation commands. Alternatively you can automate the installation process so that you collect all the commands and settings to an Apptainer _definition file_ that instructs the installation process. A detailed view to the container building can be found from the [Apptainer user guide](https://apptainer.org/docs/user/main/build_a_container.html).
 
 Here we use a mixture of these two approaches. We first use a simple definition file to create a new container sandbox that contains a set of tools for software installation. Then we open a shell session to the container sandbox and do the actual software installations manually.
 
@@ -223,7 +223,7 @@ source ${HOME}/allas-cli-utils/allas_conf -u kkayttaj --sdc
 
 The command above asks for the password of the CSC user account and then lists the SD Connect projects that the user account has available.
 In this case we select the number that defines project _project_2000123_. After that the command ask for project specific API Key that can be created in the SD Connect web interface: [https://sd-connect.csc.fi](https://sd-connect.csc.fi).
-After the configuation the SD Connect connection to the selected project will remain active for the next 24 hours.
+After the configuration the SD Connect connection to the selected project will remain active for the next 24 hours.
 
 Now we can access SD Connect with [a-tools](../Allas/using_allas/a_commands.md). 
 Next we upload the container image we just created to SD Connect with command:

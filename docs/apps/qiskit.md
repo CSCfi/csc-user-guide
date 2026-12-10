@@ -16,12 +16,12 @@ catalog:
 Qiskit is an open-source software for working with quantum computers at the level of circuits, pulses, and algorithms. 
 This page contains information in regard to running Quantum simulations using qiskit inside of a singularity container.
 For information pertaining to running jobs on the physical quantum computers using qiskit please refer to this documentation: 
-[Running quantum jobs](../computing/quantum-computing/running-quantum-jobs/overview.md).
+[Running quantum jobs](../quantum-computing/running-quantum-jobs/index.md).
 
 !!! info "News"
      **19.05.2026** Installed `qiskit/2.3.0` in a singularity container on LUMI with all major Qiskit packages and
      added support for multi-node Native Cray MPI GPU-acceleration allowing for performant multi-node simulations 
-     for up to 44* qubits. Qiskit-aer has also been upgraded to 0.17.2. Single precision is now supported in qiskit-aer. 
+     for up to 44* qubits. Qiskit-aer has also been upgraded to 0.17.2. Single precision is now supported in qiskit-aer.
 
 ## Available
 
@@ -31,7 +31,7 @@ Currently supported Qiskit versions:
 | :------ | :--------------- | :---: | -------------------------------- |
 | 2.3.0   | `container only` |   X   | Native Cray MPI with GPU support |
 
-Includes all the major Qiskit packages (Terra, Nature, Aer, etc.) and GPU acceleration. The `qiskit/1.1.1` and `qiskit/2.3.0` packages include the following qiskit plugins:
+Includes all the major Qiskit packages (Terra, Nature, Aer, etc.) and GPU acceleration. The `qiskit/1.1.1` and `qiskit/2.3.0` packages include the following qiskit plugins:<!-- codespell:ignore aer -->
     
 === "LUMI qiskit-aer"
     ```bash
@@ -222,7 +222,7 @@ Qiskit-related package should be included in the module provided by CSC, please
 All modules are based on containers using Apptainer (previously known as Singularity).
 Wrapper scripts have been provided so that common commands such as `python`,
 `python3`, `pip` and `pip3` should work as normal. For more information, see
-[CSC's general instructions on how to run Apptainer containers](../computing/containers/overview.md#running-containers).
+[CSC's general instructions on how to run Apptainer containers](../supercomputing/containers/index.md#running-containers).
 
 ## License
 
@@ -615,4 +615,4 @@ It is possible to speed up the execution time for a simulation by increasing the
 - [Qiskit-Aer AerSimulator API reference (blocking_qubits memory rule)](https://qiskit.github.io/qiskit-aer/stubs/qiskit_aer.AerSimulator.html)
 - [Cache Blocking Technique to Large Scale Quantum Computing Simulation on Supercomputers](https://arxiv.org/abs/2102.02957)
 - [Qiskit documentation](https://qiskit.org/documentation/getting_started.html)
-- [Qiskit-aer documentation](https://qiskit.org/ecosystem/aer/tutorials/index.html)
+- [Qiskit-aer documentation](https://qiskit.org/ecosystem/aer/tutorials/index.html)<!-- codespell:ignore aer -->

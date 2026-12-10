@@ -27,7 +27,7 @@ Descriptive metadata of a dataset can be divided into two subcategories:
 
 **1) core metadata** *or study level metadata* (for discovery and identification - for search and citation), which includes:
 
- * a persistent identifier to be used when citing the dataset or reporting re-use
+ * a persistent identifier to be used when citing the dataset or reporting reuse
  * general information about the dataset (title, the field of science, keywords, content coverage, variables)
  * information about agents (creators, contributors, publisher, distributor)
  * information about access (download link or access information and rights statements)
@@ -77,7 +77,7 @@ Also, think about your file naming conventions, directory structure and **versio
 
 ## Semantic interoperability and machine-readability
 
-**Controlled vocabularies, thesauri, and ontologies** are all so called semantic artefacts, which are machine-readable models of knowledge. When a data standard and schema express the data structure (the relations of different elements in the data), semantic artefacts make the meaning of the content unambiguous and 'understandable' to a machine (machine actionable). For example, when you collect data about plants it may be obvious to other human readers, that the data is about living organisms and not about power plants and other factories, but a computer can't distinguish the difference by interpreting the meaning from the context as humans can. For this purpose, data should be accompanied by or refer to a publicly available vocabulary that tells a machine how to interpret the data in the context, and what values in the variables mean (for example are the numbers in the "Degrees" column Fahrenheit or Celsius degrees). It is also important to let the machine know whether an empty field, NULL, or zero means zero value, or if the data is simply missing. It can be crucial to the analyses and results if data is (mis)interpreted in different ways when reusing or merging datasets. 
+**Controlled vocabularies, thesauri, and ontologies** are all so called semantic artefacts, which are machine-readable models of knowledge. When a data standard and schema express the data structure (the relations of different elements in the data), semantic artefacts make the meaning of the content unambiguous and 'understandable' to a machine (machine actionable). For example, when you collect data about plants it may be obvious to other human readers, that the data is about living organisms and not about power plants and other factories, but a computer can't distinguish the difference by interpreting the meaning from the context as humans can. For this purpose, data should be accompanied by or refer to a publicly available vocabulary that tells a machine how to interpret the data in the context, and what values in the variables mean (for example are the numbers in the "Degrees" column Fahrenheit or Celsius degrees). It is also important to let the machine know whether an empty field, NULL, or zero means zero value, or if the data is simply missing. It can be crucial to the analyses and results if data is (mis)interpreted in different ways when reusing or merging datasets.<!-- codespell:ignore mis -->
 
 !!! note "Links to controlled vocabularies, thesauri, and ontologies"
     - [Finnish Thesaurus and Ontology Service (Finto.fi)](https://finto.fi/en/)

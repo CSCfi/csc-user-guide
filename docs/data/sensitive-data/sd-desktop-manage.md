@@ -74,7 +74,7 @@ ___
 
 ??? default "Method 1: Use CSC Tools to set access permissions"
 
-    If you haven't **SD Tools installer** already installed on your virtual desktop, follow these [instructions](sd-desktop-software.md#step-1-send-a-request).
+    If you haven't **SD Tools installer** already installed on your virtual desktop, follow these [instructions](sd-desktop-software.md#step-1-send-a-request-to-csc-service-desk).
 
     1. Keep the **Data Gateway** connection open or launch Data Gateway:
         - Select **SD Connect**.
@@ -115,7 +115,7 @@ ___
             
         ![Set folder permissions](https://a3s.fi/docs-files/sensitive-data/SD_Desktop/SD-DesktopNew_Permissions3.png)
 
-    * Next select **Change Permissions for Enclosed Files** button to adjust file permisssions inside the folder.
+    * Next select **Change Permissions for Enclosed Files** button to adjust file permissions inside the folder.
     * Set permissions to **Create and Delete files**:
 
         * Owner -> Files -> Select “Read and write”. Folders -> Select “Create and delete files”.

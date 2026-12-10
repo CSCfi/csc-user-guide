@@ -9,7 +9,7 @@ The easiest general option to set up Allas connection configuration is to use `a
 * Can be installed to Linux and Mac, but not Windows.
 * Suits well, if only one CSC project at a time in use for Allas.
 
-Alternatively, one can use [Roihu web interface](../../../computing/webinterface/file-browser.md#accessing-allas-and-lumi-o):
+Alternatively, one can use [Roihu web interface](../../../supercomputing/webinterface/file-browser.md#accessing-allas-and-lumi-o):
 
 * Sets up connection configuration for web interface file section and `rclone`, but not other Allas clients.
 * Swift or S3 connection
@@ -104,7 +104,7 @@ You can configure Lumi-O connection with command:
 allas-conf --lumi
 ```
 The configuration process asks you to retrieve your Lumi project number and keys from [Lumi-O Credentioals Management Service Page](https://auth.lumidata.eu/). Note that configuring Lumi-O connection this way overwrites the configuration files that `aws s3` and `s3cmd` commands use.
-In the case of `rclone` previosly defined Allas connections remain still active.
+In the case of `rclone` previously defined Allas connections remain still active.
 
 ### Connection to SD Connect service
 
@@ -115,7 +115,7 @@ allas-conf --sdc
 ```
 
 The authentication process asks you to give the password of your CSC account. Note that the Haka password or password related to you ssh key 
-are not valid in this authentication step. Once you have selected the SD Connect project you wish to use, the configuration process asks you to copy an API-token from [SD Connect web interface](https://sd-connect.csc.fi). Not that in SD Connerct, you must create the API-token using the same project that you seleted in the beginning of this configuration process.
+are not valid in this authentication step. Once you have selected the SD Connect project you wish to use, the configuration process asks you to copy an API-token from [SD Connect web interface](https://sd-connect.csc.fi). Not that in SD Connerct, you must create the API-token using the same project that you selected in the beginning of this configuration process.
 
 
 

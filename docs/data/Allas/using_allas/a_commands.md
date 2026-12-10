@@ -50,7 +50,7 @@ Configure Allas connection with [`allas-conf`](allas-conf.md).
 allas-conf
 ```
 
-In Roihu `allas-conf` and `a`-commands use by default S3 protocol. If you wish to use Swift protocol, that was the default Allas protcol in older CSC supercomputers, you will need to add option `--swift` to both `allas-conf` command
+In Roihu `allas-conf` and `a`-commands use by default S3 protocol. If you wish to use Swift protocol, that was the default Allas protocol in older CSC supercomputers, you will need to add option `--swift` to both `allas-conf` command
 and `a`-commands. For example:
 
 ```bash
@@ -431,7 +431,7 @@ it will print out the current settings of the bucket.
 
 A users can modify the default settings of `a`-commands by making a configuration file named as **.a_tools_conf** to their **home directory**.  In this file you can set default values for many of the functions that are defined with `a-put` command options.
 
-For example, if you want to switch `a`-commands to use by defaut Swift protocol, you could create .a_tools_conf file
+For example, if you want to switch `a`-commands to use by default Swift protocol, you could create .a_tools_conf file
 that contains setting:
 
 ```text
@@ -441,7 +441,7 @@ Now command:
 ```bash
 a-put my_data.b
 ```
-will uplaod the data to Allas using Swift protocol. However, you can still use S3 protocol with option _--s3_.
+will upload the data to Allas using Swift protocol. However, you can still use S3 protocol with option _--s3_.
 
 ```bash
 a-put --s3 my_data.b
