@@ -1,5 +1,11 @@
 # Automatic speech recognition using whisper
 
+Shortcut to instructions on choosing a Whisper model size and for choosing an operating environment:
+
+- [**Whisper model size selection**](whisper_model_size_selection.md)
+- (LINK TO BE ADDED)
+
+
 ## Whisper and automatic speech recognition 
 
 Automatic speech recognition (ASR) is a technology that converts spoken language into text. ASR can be used to create transcripts of interviews, meetings, lectures, podcasts and other recordings, making spoken content easier to analyse, search, share and reuse.
@@ -39,7 +45,7 @@ This guide helps you choose the most suitable environment for your needs and pro
 
 The guide is intended for users with varying levels of technical expertise, from beginners looking for a simple transcription solution to advanced users working with large datasets or sensitive research data.
 
-Open the guide: (TO BE ADDED)
+Open the guide: (LINK TO BE ADDED)
 
 ## Not sure where to start?
 
