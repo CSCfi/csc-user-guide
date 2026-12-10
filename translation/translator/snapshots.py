@@ -83,48 +83,18 @@ def applied_force_tags(snapshots: list[dict]) -> set[str]:
             if tag.startswith(FORCE_TAG_PREFIX)}
 
 
-def write_snapshot_tags(tags: list[str], output_path: str):
-    """Writes the tags for the next snapshot into a file at output_path, one
-    tag per line.
-    """
-    output_file = pathlib.Path(output_path)
-
-    try:
-        output_file.write_text("".join(f"{tag}\n" for tag in tags),
-                               encoding="utf-8")
-        logger.info("Snapshot tags written into '%s'", output_path)
-    except:
-        logger.error("Can't write snapshot tags.")
-        raise
-
-
-def read_snapshot_tags(input_path: str) -> list[str]:
-    """Returns the tags written by write_snapshot_tags, or an empty list if
-    the file does not exist.
-    """
-    try:
-        lines = pathlib.Path(input_path).read_text(encoding="utf-8")
-    except FileNotFoundError:
-        return []
-
-    return [line.strip() for line in lines.splitlines() if line.strip()]
-
-
 def restore_snapshot(snapshot_path: str, target: str):
     """Restores the latest snapshot of 'snapshot_path' into 'target'.
     """
     restic.restore_latest(snapshot_path, target)
 
 
-def backup_snapshot(snapshot_path: str, tags_file: str):
-    """Backs up 'snapshot_path' with the tags in 'tags_file'. Does nothing if
-    there are no tags, i.e. nothing was translated, or outside TRANSLATE
-    mode.
+def backup_snapshot(snapshot_path: str, tags: list[str]):
+    """Backs up 'snapshot_path' with 'tags'. Does nothing if there are no
+    tags, i.e. nothing was translated, or outside TRANSLATE mode.
     """
-    tags = read_snapshot_tags(tags_file)
-
     if not tags:
-        logger.info("No snapshot tags in '%s', skipping backup.", tags_file)
+        logger.info("Nothing was translated, skipping backup.")
         return
 
     if not pathlib.Path(snapshot_path).is_dir():

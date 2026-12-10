@@ -46,11 +46,6 @@ class ReadOnlyCache(TranslationCache):
     def store(self, docs_src: str, from_path: pathlib.Path) -> None:
         logger.info("Dry run: not caching '%s'.", docs_src)
 
-    def dump(self, path) -> None:
-        self.__cache.dump(path)
-
-    @classmethod
-    def clear_from_file(cls, path):
-        logger.info("Dry run: not clearing cached objects listed in '%s'.",
-                    path)
-        return iter(())
+    def clear(self) -> list[str]:
+        logger.info("Dry run: not clearing the translation cache.")
+        return []

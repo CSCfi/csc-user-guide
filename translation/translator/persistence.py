@@ -7,7 +7,6 @@ failed part-way be retried without translating the same pages again, and is
 cleared once a translation run has been backed up.
 """
 import os
-import json
 import shutil
 import logging
 import pathlib
@@ -17,7 +16,6 @@ from git import Repo, BadName
 
 from .utils import check_environment, mkparents, is_sha1_hash
 from .classes import TranslationCache, CachePath, FileWas, FileIs
-from .mode import Mode, get_mode
 
 
 logger = logging.getLogger(__name__)
@@ -64,37 +62,6 @@ class FileCache(TranslationCache):
                 logger.info("Removed interrupted cache write '%s'.", temporary)
             except OSError as e:
                 logger.warning("Failed to remove '%s': %s", temporary, str(e))
-
-    @classmethod
-    def clear_from_file(cls, path):
-        input_path = pathlib.Path(path)
-
-        with input_path.open(mode="rt", encoding="utf-8") as input_json:
-            objects = json.load(input_json)
-
-        assert isinstance(objects, list), "Not a list of cached paths"
-
-        failed = []
-        for obj in objects:
-            cached = pathlib.Path(obj).absolute()
-            if cached == CACHE_DIR or not cached.is_relative_to(CACHE_DIR):
-                logger.warning("Not clearing '%s', it is not a file in "
-                               "'%s'.", cached, CACHE_DIR)
-                failed.append(obj)
-                continue
-            try:
-                cached.unlink(missing_ok=True)
-                cls.__prune_empty_parents(cached)
-            except OSError as e:
-                logger.warning("Failed to clear '%s': %s", cached, str(e))
-                failed.append(obj)
-
-        cls.__clear_temporary_files()
-
-        if len(objects) > 0:
-            logger.info("Cache cleared in '%s'.", CACHE_DIR)
-
-        return iter(failed)
 
     def __init__(self, repo_path: pathlib.Path):
         self.__repo = Repo(repo_path)
@@ -146,13 +113,31 @@ class FileCache(TranslationCache):
 
         return False
 
-    def dump(self, path):
-        output_path = pathlib.Path(path)
-        cached = tuple(cache_path.remote for cache_path in self.__cached_paths)
-        added = tuple(self.__added_paths)
+    def clear(self):
+        entries = [*(cache_path.local for cache_path in self.__cached_paths),
+                   *self.__added_paths]
+        failed = []
 
-        with output_path.open(mode="wt", encoding="utf-8") as output_json:
-            json.dump(cached+added, output_json)
+        for entry in entries:
+            cached = entry.absolute()
+            if cached == CACHE_DIR or not cached.is_relative_to(CACHE_DIR):
+                logger.warning("Not clearing '%s', it is not a file in "
+                               "'%s'.", cached, CACHE_DIR)
+                failed.append(str(entry))
+                continue
+            try:
+                cached.unlink(missing_ok=True)
+                self.__prune_empty_parents(cached)
+            except OSError as e:
+                logger.warning("Failed to clear '%s': %s", cached, str(e))
+                failed.append(str(entry))
+
+        self.__clear_temporary_files()
+
+        if entries:
+            logger.info("Cache cleared in '%s'.", CACHE_DIR)
+
+        return failed
 
     def query(self, docs_src):
         latest = self.__get_latest(docs_src)
@@ -176,8 +161,8 @@ class FileCache(TranslationCache):
             temporary.unlink(missing_ok=True)
             return
 
-        if str(cached) not in self.__added_paths:
-            self.__added_paths.append(str(cached))
+        if cached not in self.__added_paths:
+            self.__added_paths.append(cached)
         logger.info("Created cache entry for '%s/%s'.",
                     self.__head_sha, docs_src)
 
@@ -191,22 +176,3 @@ class FileCache(TranslationCache):
             logger.info("Retrieved '%s' from cache.", docs_src)
         except AttributeError:
             logger.warning("No cache entry for '%s' found.", docs_src)
-
-
-def clear_cache(cached_objs_path: str):
-    """Deletes the cached translations listed in 'cached_objs_path' after a
-    successful run. Does nothing outside TRANSLATE mode.
-    """
-    mode = get_mode()
-    if mode is not Mode.TRANSLATE:
-        logger.info("%s: not clearing the translation cache.", mode)
-        return
-
-    failed = []
-    try:
-        failed = list(FileCache.clear_from_file(cached_objs_path))
-    except AssertionError as e:
-        logger.warning("Failed to clear cache: '%s'", str(e))
-
-    for f in failed:
-        logger.warning("Could not delete cached page '%s'.", f)

@@ -3,7 +3,7 @@
 import enum
 import pathlib
 from abc import ABC, abstractmethod
-from typing import overload, NamedTuple, Callable, Iterable
+from typing import overload, NamedTuple, Callable
 
 from git import Commit, Diff
 
@@ -60,17 +60,11 @@ class TranslationCache(ABC):
         """
 
     @abstractmethod
-    def dump(self, path: str) -> None:
-        """Writes a list of cached file paths in JSON format
-        into file at 'path'.
-        """
+    def clear(self) -> list[str]:
+        """Delete the entries found in the cache and the ones stored in this
+        run, after the run has been backed up.
 
-    @classmethod
-    @abstractmethod
-    def clear_from_file(cls, path: str) -> Iterable:
-        """Delete stored paths read from 'path'.
-
-        Returns an iterable of failed deletions.
+        Returns the entries that could not be deleted.
         """
 
 
