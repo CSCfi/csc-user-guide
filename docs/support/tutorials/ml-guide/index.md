@@ -19,7 +19,7 @@ In addition to this page, this guide contains the following subsections:
 - [**Managing machine learning workflows on CSC's supercomputers**](workflows.md)
 - [**Working with large language models on supercomputers**](llm.md)
 - [**Extend CSC-based ML containers using sandbox**](container-extend.md)
-- [**Whisper model size selection**](whisper_model_size_selection.md)
+- [**Automatic speech recognition using Whisper**](ASR_using_whisper.md)
 
 ## What CSC service to use?
 
