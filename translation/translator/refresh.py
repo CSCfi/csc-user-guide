@@ -1,12 +1,13 @@
 """Refresh stale translation.
 
-Reads LANG_CODE, LANG_NAME, CLONE_PATH, DOCS_DIR and SNAPSHOT_PATH from the
-environment when imported.
+Reads LANG_CODE, LANG_NAME and DOCS_DIR, and optionally FORCE_OVERRIDE_PATH
+and TRANSLATOR_MODE, from the environment when imported.
 """
 import os
 import logging
 import pathlib
 from itertools import chain
+from typing import NamedTuple
 
 from git import Repo
 
@@ -14,11 +15,10 @@ from .utils import (get_forced_filepaths,
                     get_override_forces,
                     check_environment,
                     md_filter)
-from .snapshots import (find_commit_sha,
-                        applied_force_tags,
-                        write_snapshot_tags)
+from .snapshots import find_commit_sha, applied_force_tags
 from . import restic
 from .persistence import FileCache
+from .classes import TranslationCache
 from .pages import Translations
 from .mode import Mode, get_mode
 
@@ -28,23 +28,30 @@ logger = logging.getLogger(__name__)
 try:
     check_environment("LANG_CODE",
                       "LANG_NAME",
-                      "CLONE_PATH",
-                      "DOCS_DIR",
-                      "SNAPSHOT_PATH")
+                      "DOCS_DIR")
 
     DOCS_DIR = os.getenv("DOCS_DIR")
     LANG_CODE = os.getenv("LANG_CODE")
     LANG_NAME = os.getenv("LANG_NAME")
-    SNAPSHOT_PATH = os.getenv("SNAPSHOT_PATH")
     FORCE_OVERRIDE_PATH = os.getenv("FORCE_OVERRIDE_PATH")
-    repo_path = pathlib.Path(os.getenv("CLONE_PATH"))
     MODE = get_mode()
 except:
     logger.error("Failed to initialize translator.")
     raise
 
 
-def _translator_and_cache():
+class RefreshResult(NamedTuple):
+    """What the rest of the run needs from a refresh.
+
+    tags: the tags for the next snapshot, empty if nothing was translated.
+    cache: the translation cache used in the run, to be cleared after the
+        snapshot has been backed up.
+    """
+    tags: list[str]
+    cache: TranslationCache
+
+
+def _translator_and_cache(repo_path: pathlib.Path):
     """Returns the translation function and the cache for the mode. The
     OpenAI client is only imported, and its API key only required, when
     actually translating.
@@ -60,24 +67,24 @@ def _translator_and_cache():
     return translate_markdown, FileCache(repo_path)
 
 
-def refresh(dest_dir: str,
-            snapshot_tags_path: str,
-            cache_dump_path: str):
-    """Translates the pages changed or forced since the latest snapshot into
-    'dest_dir', writes the tags for the next snapshot into
-    'snapshot_tags_path' if anything was done, and the cached paths into
-    'cache_dump_path'.
+def refresh(dest_dir: pathlib.Path,
+            clone_path: pathlib.Path,
+            snapshot_path: str) -> RefreshResult | None:
+    """Translates the pages of the docs clone at 'clone_path' changed or
+    forced since the latest snapshot of 'snapshot_path' into 'dest_dir'.
+    Returns None in RESTORE_ONLY mode, where nothing is translated.
     """
     if MODE is Mode.RESTORE_ONLY:
         logger.info("Restore only: skipping translation.")
-        return
+        return None
 
-    translate_markdown, cache = _translator_and_cache()
+    repo_path = pathlib.Path(clone_path)
+    translate_markdown, cache = _translator_and_cache(repo_path)
     repo = Repo(repo_path)
 
     head_commit_sha = repo.head.commit.hexsha
     head_tree = repo.head.commit.tree[DOCS_DIR]
-    snapshots = restic.snapshots(SNAPSHOT_PATH)
+    snapshots = restic.snapshots(snapshot_path)
     latest_commit_sha = find_commit_sha(snapshots)
     latest_tree = repo.commit(latest_commit_sha).tree[DOCS_DIR]
 
@@ -113,8 +120,7 @@ def refresh(dest_dir: str,
         result = translate_markdown(page.original)
         page.write_translation(result)
 
-    if not translations.is_empty:
-        write_snapshot_tags([head_commit_sha, *override_tags],
-                            snapshot_tags_path)
+    tags = ([] if translations.is_empty
+            else [head_commit_sha, *override_tags])
 
-    translations.complete(cache_dump_path)
+    return RefreshResult(tags=tags, cache=cache)
