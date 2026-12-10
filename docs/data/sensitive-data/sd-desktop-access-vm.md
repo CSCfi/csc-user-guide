@@ -2,7 +2,7 @@
 
 # Accessing virtual desktop
 
-On this page: 
+## On this page: 
 
 * [1. Access virtual desktop](#1-access-virtual-desktop)
 * [2. Log out from virtual desktop](#2-log-out-from-virtual-desktop)
