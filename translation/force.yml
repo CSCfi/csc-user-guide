@@ -14,6 +14,14 @@
 #     "path/relative/to/docs.md": [fi]
 #     "another/page.md": []
 
+- 2026-12-10-refresh-possibly-stale:
+    "cloud/rahti/tutorials/advanced/kustomize.md": [fi]
+    "cloud/rahti/tutorials/basic/http-redirector.md": [fi]
+    "cloud/rahti/tutorials/basic/webhooks.md": [fi]
+    "support/tutorials/ml-guide/hyperparameter_search.md": [fi]
+    "support/tutorials/ml-guide/llm.md": [fi]
+    "support/tutorials/ml-guide/multi.md": [fi]
+
 - 2026-12-10-refresh-files-left-behind-retry:
     "NAV.md": [fi]
     "accounts/NAV.md": [fi]
