@@ -126,7 +126,6 @@ If there's a URL that has been linked to from the outside a lot and it changes (
     ```
 
     - Edit `new-page` (and the anchor, if there, otherwise just remove) to match
-    - To pass the tests, add the page to `tests/python_link_tests/whitelist`, too
 
 ## Terminology
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-source tests/common_functions.sh
+source tests/common_functions.bash
 
 regex="^\s*#SBATCH\s*--mail-type"
 pass_message="The --mail-type flag is commented out in all batch job scripts"

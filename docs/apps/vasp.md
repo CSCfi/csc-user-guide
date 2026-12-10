@@ -34,7 +34,7 @@ or you can get a personal license key and use CSC's pre-built executables.
 
 This is simple and documented in [GitHub](https://github.com/jlento/vasp-env). This
 is also the way if you want to develop VASP, build modified versions of VASP, or
-have acquired the license from Materials Desing Inc.
+have acquired the license from Materials Design Inc.
 
 If you run into any issues building VASP, please send feedback to
 [CSC's ServiceDesk](../support/contact.md).

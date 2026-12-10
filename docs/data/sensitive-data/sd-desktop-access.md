@@ -120,7 +120,7 @@ After copying files to volume, adjust permissions for folders and files to enabl
             
         ![Set folder permissions](https://a3s.fi/docs-files/sensitive-data/SD_Desktop/SD-DesktopNew_Permissions3.png)
 
-    * Next select **Change Permissions for Enclosed Files** button to adjust file permisssions inside the folder.
+    * Next select **Change Permissions for Enclosed Files** button to adjust file permissions inside the folder.
     * Set permissions to **Create and Delete files**:
 
         * Owner -> Files -> Select “Read and write”. Folders -> Select “Create and delete files”.

@@ -85,7 +85,7 @@ data analytics and machine learning, for example:
     - `argon2-cffi-bindings` <span class="v">25.1.0</span>
     - `arrow` <span class="v">1.4.0</span>
     - `astor` <span class="v">0.8.1</span>
-    - `astroid` <span class="v">4.0.4</span>
+    - `astroid` <span class="v">4.0.4</span><!-- codespell:ignore astroid -->
     - `asttokens` <span class="v">3.0.1</span>
     - `async-lru` <span class="v">2.3.0</span>
     - `async-timeout` <span class="v">5.0.1</span>

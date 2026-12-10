@@ -823,7 +823,7 @@ Instructions for creating a pull request can be found
 
 ### Checking the status of the tests
 
-Every time a push is made, _Travis CI_ will automatically run the tests defined in the _tests_ folder.
+Every time a push is made, _Travis CI_ will automatically run the tests defined in _.travis.yml_ in two jobs: _Site build check_, which builds the site in strict mode, and _Content source checks_, which runs the spell check and the scripts in the _tests_ folder. See the [FAQ](FAQ.md#my-pr-did-not-pass-the-tests-what-to-do) for what to do if they fail.
 
 Look for your
   - [branch on Travis CI](https://app.travis-ci.com/github/CSCfi/csc-user-guide/branches) or create a pull request on GitHub and look for your

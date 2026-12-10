@@ -17,6 +17,7 @@
 * [Using Python on CSC supercomputers](python-usage-guide.md)
 * [Setting up SSH keys at CSC](https://csc-training.github.io/csc-env-eff/hands-on/connecting/ssh-keys.html)
 * [Using the CSC computing environment with LLM coding agents](../../supercomputing/ai-tools/csc-skills.md)
+* [Moving data between your own CSC projects](moving-data-between-projects.md)
 
 ## Roihu
 

@@ -27,7 +27,7 @@ The virtual desktop will open in your browser. If it's your first time using it,
 2. Confirm by clicking large **Power icon** in the new window. 
 2. Click **Log Out** in the new window.
 3. Confirm by clicking **Log Out**.
-4. You will see a black sreen with two buttons. Click **Home** to return to SD Desktop home page. 
+4. You will see a black screen with two buttons. Click **Home** to return to SD Desktop home page.
 
 This will close all applications and disconnect the work session. You can access the same desktop anytime after logging in to SD Desktop.
 

@@ -1,0 +1,11 @@
+docs/
+includes/
+overrides/
+translation/dictionary.yml
+CONTRIBUTING.md
+FAQ.md
+GETTING_STARTED.md
+LICENSE.txt
+properdocs.yml
+README.md
+STYLEGUIDE.md
