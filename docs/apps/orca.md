@@ -37,9 +37,10 @@ free version is available only for academic use at academic institutions.
 
 Download the Linux x86-64 shared version of ORCA 7.0.0,
 `orca_7_0_0_linux_x86-64_shared_openmpi418_avx2.tar.xz`, and upload it to `$TMPDIR`
-(`/tmp/<username>`) on a Roihu-CPU login node. Unpacking from there keeps the archive out of
-your `/projappl` quota, which is only 15 GiB by default. `$TMPDIR` is local to each login
-node, so unpack on the same node you uploaded to.
+(`/tmp/<username>`) on a Roihu-CPU login node. The installation needs about 4 GiB, and
+the default `/projappl` quota is 15 GiB, so a second ORCA version or other software may
+need more. Unpacking from `$TMPDIR` keeps the 0.5 GiB archive out of your quota.
+`$TMPDIR` is local to each login node, so unpack on the same node you uploaded to.
 
 Check that `/projappl` has room with `csc-workspaces`, then unpack and delete the archive:
 
