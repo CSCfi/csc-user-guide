@@ -17,7 +17,7 @@ This error message refers to Slurm options `--account=<project>` and
 * Project does not exist.
 * Project exists, but you are not a member of it. See how to
   [add a member to project](../../accounts/how-to-add-members-to-project.md)
-* You are a project member, but the project has not been enabled on Puhti. See
+* You are a project member, but the project has not been enabled on Roihu. See
   how to
   [add service access for project](../../accounts/how-to-add-service-access-for-project.md).
 * Partition does not exist.
@@ -40,8 +40,8 @@ The most common causes are:
   job.
 * The job was executed directly `./script_name.sh` or `bash script_name.sh`,
   while it should be submitted with `sbatch script_name.sh`.
-* Your project has ran out of billing units. See
-  [How to apply for more billing units](../../accounts/how-to-apply-for-billing-units.md).
+* Your project has ran out of Billing Units. See
+  [How to apply for more Billing Units](../../accounts/how-to-apply-for-billing-units.md).
 
 ## Requested node configuration is not available
 
@@ -59,5 +59,5 @@ The most common causes are:
   number or requested CPUs (1 per task by default) and the result must be within the limits
   of the chosen partition.
 
-See [batch job partitions](../../computing/running/batch-job-partitions.md) for more details
+See [batch job partitions](../../supercomputing/running/batch-job-partitions.md) for more details
 on the resources available in each queue.

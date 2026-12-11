@@ -1,9 +1,18 @@
 ---
 tags:
   - Free
+catalog:
+  name: NWChem
+  description: A computational chemistry software package designed to perform well on parallel HPC systems
+  license_type: Free
+  disciplines:
+    - Chemistry
+  unchecked: true
 ---
 
 # NWChem
+
+--8<-- "puhti-mahti-cleanup-notice.md"
 
 NWChem provides many different methods to compute the properties of molecular and
 periodic systems using standard quantum mechanical descriptions of the electronic
@@ -107,7 +116,7 @@ T. H. Dunning Jr., M. Dupuis, K. G. Dyall, G. I. Fann, S. A. Fischer, A. Fonari,
 L. Gagliardi, J. Garza, N. Gawande, S. Ghosh, K. Glaesemann, A. W. Götz, J. Hammond, V. Helms,
 E. D. Hermes, K. Hirao, S. Hirata, M. Jacquelin, L. Jensen, B. G. Johnson, H. Jónsson,
 R. A. Kendall, M. Klemm, R. Kobayashi, V. Konkov, S. Krishnamoorthy, M. Krishnan, Z. Lin,
-R. D. Lins, R. J. Littlefield, A. J. Logsdail, K. Lopata, W. Ma, A. V. Marenich,
+R. D. Lins, R. J. Littlefield, A. J. Logsdail, K. Lopata, W. Ma, A. V. Marenich,<!-- codespell:ignore lins -->
 J. Martin del Campo, D. Mejia-Rodriguez, J. E. Moore, J. M. Mullin, T. Nakajima, D. R. Nascimento,
 J. A. Nichols, P. J. Nichols, J. Nieplocha, A. Otero-de-la-Roza, B. Palmer, A. Panyala,
 T. Pirojsirikul, B. Peng, R. Peverati, J. Pittner, L. Pollack, R. M. Richard, P. Sadayappan,

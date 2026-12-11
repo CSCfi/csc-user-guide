@@ -3,18 +3,19 @@
 The [contributing guide](CONTRIBUTING.md) outlines the basic steps of starting contributing to Docs CSC through pull requests. This page highlights in more detail common questions and pitfalls you may encounter during the process.
 
 - [Frequently asked questions](#frequently-asked-questions)
-  - [How to include my new page in the navigation panel?](#how-to-include-my-new-page-in-the-navigation-panel)
-    - [SectionPage](#sectionpage)
+  - [How to include my new page in the navigation sidebar?](#how-to-include-my-new-page-in-the-navigation-sidebar)
   - [How to add an image?](#how-to-add-an-image)
   - [How to embed an external video?](#how-to-embed-an-external-video)
   - [How to add links?](#how-to-add-links)
   - [My PR did not pass the tests, what to do?](#my-pr-did-not-pass-the-tests-what-to-do)
+    - [The spell check failed](#the-spell-check-failed)
   - [How can I preview my edits?](#how-can-i-preview-my-edits)
     - [Using the preview feature for active branches hosted on Rahti](#using-the-preview-feature-for-active-branches-hosted-on-rahti)
-    - [Locally using the MkDocs tool](#locally-using-the-mkdocs-tool)
+    - [Locally using the ProperDocs tool](#locally-using-the-properdocs-tool)
+      - [Venv](#venv)
+      - [Conda](#conda)
+      - [Preview server](#preview-server)
       - [Tests](#tests)
-      - [Scripts](#scripts)
-      - [Breadcrumbs debugging](#breadcrumbs-debugging)
   - [How and who should I ask to review my PR?](#how-and-who-should-i-ask-to-review-my-pr)
   - [I was asked to review a PR, what should I do?](#i-was-asked-to-review-a-pr-what-should-i-do)
   - [When reviewing a PR, how to leave comments/suggest changes so that they appear as a diff in the conversation tab?](#when-reviewing-a-pr-how-to-leave-commentssuggest-changes-so-that-they-appear-as-a-diff-in-the-conversation-tab)
@@ -22,58 +23,62 @@ The [contributing guide](CONTRIBUTING.md) outlines the basic steps of starting c
   - [Which Markdown features/extensions are available?](#which-markdown-featuresextensions-are-available)
   - [How do I add definitions to the glossary / display definitions as tooltips?](#how-do-i-add-definitions-to-the-glossary--display-definitions-as-tooltips)
   - [How do I use the announcement bar?](#how-do-i-use-the-announcement-bar)
-  - [How do I add a license tag to an application page?](#how-do-I-add-a-license-tag-to-an-application-page)
-  - [How do I tag an application as available under a web interface?](#how-do-i-tag-an-application-as-available-under-a-web-interface)
-  - [How do I make footnotes?](#how-do-i-make-footnotes)
+  - [How do I include a new software page on the "Applications" index pages](#how-do-i-add-a-new-applications-page)
+    - [How do I add a license tag to an application page?](#how-do-I-add-a-license-tag-to-an-application-page)
+    - [How do I tag an application as available under a web interface?](#how-do-i-tag-an-application-as-available-under-a-web-interface)
+    - [How do I add scientific disciplines to an application page?](#how-do-i-add-scientific-disciplines-to-an-application-page)
+    - [What if there is no application page, but the application still needs to be listed on the index pages?](#what-if-there-is-no-application-page-but-the-application-still-needs-to-be-listed-on-the-index-pages)
+  - [How do I add footnotes?](#how-do-i-add-footnotes)
   - [How do I improve search results?](#how-do-i-improve-search-results)
   - [How do I redirect incoming links](#how-do-i-redirect-incoming-links)
 
+## How to include my new page in the navigation sidebar?
 
-## How to include my new page in the navigation panel?
+> [!TIP]
+> The following is achieved by using two ProperDocs plugins. For more information/documentation, see
+> - [mkdocs-literate-nav](https://oprypin.github.io/mkdocs-literate-nav/) and
+> - [mkdocs-section-index](https://oprypin.github.io/mkdocs-section-index/)
 
-If you add a new page that you want to appear in the left-hand-side navigation panel, you need to edit the `mkdocs.yml` file in the root of the repository. Items appearing in the navigation panel are listed in this file as key/value pairs under the `nav:` key, for example:
+If you add a new page that you want to appear in the left-hand-side navigation panel, you need to edit the appropriate _NAV.md_ file for the section you want your page to appear in. For example, the root _NAV.md_ file, [_docs/NAV.md_](docs/NAV.md), defines the top-level sections as a list of Markdown links:
 
-```yaml
-nav:
-  - Home: index.md
-  - Accounts:
-    - accounts/index.md
-    - Creating a new user account: accounts/how-to-create-new-user-account.md
-    - Changing your password: accounts/how-to-change-password.md
-     ...
+```markdown
+- [Accounts](accounts/)
+- [Supercomputing](supercomputing/)
+- [Cloud services](cloud/)
+- [Data](data/)
+- [Sensitive data](data/sensitive-data/)
+- [Applications](apps/index.md)
+    - [By discipline](apps/by_discipline.md)
+    - [By availability](apps/by_availability.md)
+    - [By license](apps/by_license.md)
+- [FAQ](support/faq/index.md)
+- [Tutorials](support/tutorials/index.md)
+- [Training material](support/training-material/index.md)
+- [Contact](support/contact.md)
+- [What's new](support/whats-new.md)
 ```
 
-To include your page in the navigation, add a new key/value pair corresponding to a title followed by the path to your file, for example `- My title: path/to/my-page.md`. Make sure that you include these under the correct section, i.e. mind the indentation. Also, don't refer to the same page twice in `mkdocs.yml` as this will break things (an exception to this are the [SectionPages](#sectionpage)).
+> [!IMPORTANT]
+> Four spaces are used for indentation.
 
-If you intend to make substantial changes to the navigation menu, please communicate this for example in the RC-channel #docs.csc.fi and/or #research.csc.fi as big changes may break some links used elsewhere.
+The links to Markdown files appear as simple navigation items pointing to the page defined in that file. List items with nested lists under them define navigation sections, i.e. dropdown menus. Links where the target ends in a `/` are sections defined in another _NAV.md_ file found in the target directory.
 
-### SectionPage
+In the root _NAV.md_ above, all of the sections are links, meaning the dropdown itself appears as a link leading to the index page for that section. When the target is a section defined in another _NAV.md_ file, the index page for the section must be a file named _index.md_ in the target directory. If the section is defined as a nested list, the file can be named freely.
 
-The first item under 'Accounts' above is a so-called SectionPage. It is a hybrid of Section and
-Page introduced by a plugin we use called
-[mkdocs-section-index](https://github.com/oprypin/mkdocs-section-index)
-that makes the sections in the navigation sidebar clickable. Every section should have a
-SectionPage that acts as the index for the section. The breadcrumbs navigation on the top of every
-page relies on the existence of a SectionPage. Without it, a level of navigation will be missing
-its breadcrumb. (See [Breadcrumbs debugging](#breadcrumbs-debugging).) SectionPage for a section
-is defined in [mkdocs.yml](mkdocs.yml):
-
-```yaml
-    - Section:                         # Section
-      - path/to/file.md                # SectionPage
-      - Page: path/to/another-file.md  # Page
+```markdown
+- [Section with index page](path/to/the/page.md)
+    - [Page under the section](path/to/another/page.md)
 ```
 
-If an existing page is selected as the SectionPage for a section like so,
+A navigation section without an index page can be defined as just a text item:
 
-```yaml
-    - Section:
-      - path/to/file.md
-      - Page: path/to/file.md
+```markdown
+- Section without index page
+    - [A page](path/to/some/page.md)
 ```
 
-the page in question will be opened and highlighted when clicking on the section name in the
-sidebar.
+> [!WARNING]
+> If you intend to make substantial changes to the navigation menu, please communicate this for example in the RC-channel #docs.csc.fi and/or #research.csc.fi as big changes may break some links used elsewhere.
 
 ## How to add an image?
 
@@ -107,7 +112,7 @@ Links are added using the markdown syntax `[This is my link text](link url or pa
 * Link pointing to a file in another directory: `[Contact Service Desk](../support/contact.md)`, where the double dot `../` syntax means going up one level in the directory tree relative to the current directory. Then the path is followed to `support` and the contact page `contact.md`.
 * An absolute link to a file relative to the `docs` directory: `[Contact Service Desk](/support/contact.md)` (These do not work when, e.g., browsing the source files through the GitHub web interface).
 * **For internal links you need to include the file extension `.md` in the target**
-* **Don't make internal links using a URL, `https://docs.csc.fi/...` or `https://csc-guide-preview.2.rahtiapp.fi/...`**. Use URLs only in links pointing to an external target.
+* **Don't make internal links using a URL, `https://docs.csc.fi/...` or `https://csc-guide-preview.rahtiapp.fi/...`**. Use URLs only in links pointing to an external target.
 * **Always add a descriptive link text to make the content accessible.** Plain URLs without link text are not acceptable! Screen readers will read it as h-t-t-p-s-colon-slash-slash...
   * `[Read more here](gromacs.md#usage)` is not accessible. `[Read more about Gromacs usage](gromacs.md#usage)` is better.
   * If, for some rare reason, writing a descriptive link text is not possible, you can use html and aria-label: `<a href="https://code.visualstudio.com" aria-label="This is readable by screen readers">Visual Studio Code</a>`. This label is read by the screen readers but is not visible to others.
@@ -128,19 +133,60 @@ Tests are run to check, for example, that your pull request complies with the CS
 1. To the right of the failed test, click `Details`, which opens the `Checks` tab.
 1. Under the `Build Failed` section, click the link at `The build failed` to open the Travis CI page with logged details on the build.
     - Alternatively, look for your PR in the [list of csc-user-guide pull requests at Travis CI](https://app.travis-ci.com/github/CSCfi/csc-user-guide/pull_requests).
+1. The build consists of two jobs. Open the job that failed:
+    - **Site build check** builds the site with ProperDocs in strict mode. Strict mode fails on any warning, such as a broken link or a page missing from the navigation, and the testing hook runs further checks during the build.
+    - **Content source checks** runs the spell checker [codespell](https://github.com/codespell-project/codespell) and the `check_*.bash` scripts in the `tests` folder, which check, for example, Slurm batch script examples against the style guide.
 1. Scan through the Job log for any text marked in red. These are errors that the test found, and the reason for them is written before the red text.
-1. An example error is shown below. Here, the `link_check.py` test script was run to see whether any links were broken. The test found two broken section links and it tells you in which files and on which lines the errors are.
+1. An example error from the Site build check job is shown below. Look for lines starting with `WARNING - `:
 
     ```console
-    $ python3 tests/python_link_tests/link_check.py
-    The section link namd.md#batch-script-example-for-mahti in file docs/apps/namd.md on line 33 is broken
-    The section link cp2k.md#example-batch-script-for-mahti-using-mixed-mpi-openmp-parallelization in file docs/apps/cp2k.md on line 81 is broken
-    No broken file links found
-    No hidden files found
-    The command "python3 tests/python_link_tests/link_check.py" exited with 1.
+    INFO    -  whats_new-hook: What's new entries read from 'support/wn/data-new.md'.
+    INFO    -  whats_new-hook: What's new entries read from 'support/wn/apps-new.md'.
+    INFO    -  whats_new-hook: What's new entries read from 'support/wn/training-new.md'.
+    INFO    -  whats_new-hook: What's new entries read from 'support/wn/comp-new.md'.
+    INFO    -  whats_new-hook: What's new entries read from 'support/wn/cloud-new.md'.
+    INFO    -  glossary-hook: Glossary entries read from 'includes/snippets/glossaries/hpc.md'.
+    INFO    -  glossary-hook: Glossary entries read from 'includes/snippets/glossaries/cloud.md'.
+    INFO    -  testing-hook: test build
+    INFO    -  Cleaning site directory
+    INFO    -  Building documentation to directory: /home/joonaso/Worktrees/csc-user-guide.nav-md/site
+    WARNING -  The following pages exist in the docs directory, but are not included in the "nav" configuration:
+                - support/faq/why-is-my-pr-failing-the-tests.md
+    INFO    -  whats_new-hook: Appending What's new entries to 'index.md'.
+    INFO    -  glossary-hook: Writing glossary to 'support/glossary.md'.
+    INFO    -  whats_new-hook: Appending What's new entries to 'support/whats-new.md'.
+    WARNING -  Doc file 'support/faq/why-is-my-pr-failing-the-tests.md' contains a link '/dev/null', but the target is not found among documentation files.
+    INFO    -  testing-hook: DocsTests.no_fixmes_are_present_in_documentation_sources: [Passed: 0, Failed: 1]
+    WARNING -  testing-hook: FIXME found on support/faq/why-is-my-pr-failing-the-tests.md line(s) 42!
+    INFO    -  testing-hook: None of the documentation source files should include the word 'FIXME'.
+    INFO    -  testing-hook: DocsTests.app_page_contains_license_heading: [Passed: 220, Failed: 0]
+    INFO    -  testing-hook: DocsTests.doc_page_has_no_internal_links_to_production_domain: [Passed: 758, Failed: 1]
+    WARNING -  testing-hook: The hyperlink 'this' on page support/faq/why-is-my-pr-failing-the-tests.md points to 'docs.csc.fi'!
+    INFO    -  testing-hook: No internal links should point to the site domain.
+
+    Aborted with 4 warnings in strict mode!
+    The command "properdocs build --strict" exited with 1.
     ```
 
 1. Fix the errors, commit and push the revised files to the same branch and the tests should now pass.
+
+### The spell check failed
+
+codespell reports each suspected misspelling as `path/to/file.md:LINE: word ==> suggestion`. Usually it's a real typo that you should just fix. If the word is correct, for example a software name, a command or an abbreviation, you can make codespell ignore it. Prefer the narrowest option that works, so that real typos elsewhere still get caught:
+
+- To ignore a word on a single line, add an inline `codespell:ignore` comment to that line. Name the word(s) to ignore, separated by commas. A bare `codespell:ignore` ignores every word on the line. In Markdown, use an HTML comment so that it isn't shown on the rendered page:
+
+    ```markdown
+    Run the analysis with Mapp and Teh. <!-- codespell:ignore mapp,teh -->
+    ```
+
+    Don't use this inside code blocks, where the comment would show up on the page. Use one of the options below instead.
+- To ignore whole lines, add them to [`tests/codespell/exclude-file.txt`](tests/codespell/exclude-file.txt). The lines must match exactly, including any leading whitespace, so a line stops being ignored if it is edited.
+- To ignore a word only in a specific context, such as a file name or a command, add a regular expression to `ignore-regex` in [`.codespellrc`](.codespellrc).
+- To ignore a word everywhere, add it to [`tests/codespell/ignore-words.txt`](tests/codespell/ignore-words.txt), one word per line. Note that this ignores the word in all files checked, so a real typo with the same spelling won't be caught either. The words are case sensitive.
+- To skip whole files, add a glob to `skip` in [`.codespellrc`](.codespellrc).
+
+See [codespell's README](https://github.com/codespell-project/codespell#readme) for more details on these options.
 
 ## How can I preview my edits?
 
@@ -148,14 +194,12 @@ You can preview how the Docs CSC page would look like with your changes included
 
 ### Using the preview feature for active branches hosted on Rahti
 
-* A full preview for ongoing work is available for all branches: https://csc-guide-preview.2.rahtiapp.fi/origin/
+* A full preview for ongoing work is available for all branches: https://csc-guide-preview.rahtiapp.fi/origin/
     - Select your branch from the list to get a preview of your version of Docs CSC
 
-### Locally using the MkDocs tool
+### Locally using the ProperDocs tool
 
-This user guide uses [MkDocs](https://www.mkdocs.org/) to generate documentation pages. MkDocs comes with it's own preview server for a quick local preview of your edits. You can install the requirements for running Docs CSC locally (all of the following commands are to be run while in the root directory of the cloned repository) with Pip or Conda (recommended).
-
-Alternatively, see [CONTRIBUTING.md](CONTRIBUTING.md#building-the-website-using-the-included-dockerfile) for instructions for Docker/Podman.
+This user guide uses [ProperDocs](https://properdocs.org/) to generate documentation pages. ProperDocs comes with it's own preview server for a quick local preview of your edits. You can install the requirements for running Docs CSC locally (all of the following commands are to be run while in the root directory of the cloned repository) with Pip or Conda (recommended).
 
 #### Venv
 
@@ -188,7 +232,7 @@ pip install -r requirements.txt
 
 #### Conda
 
-Detailed instructions for installing Conda on Windows are found [here](GETTING_STARTED.md#setting-up-a-development-environment-on-windows), but the gist of it, regardless of the operating system used, is to install [Miniconda](https://docs.conda.io/projects/miniconda/en/latest/), use it to create a virtual environment to install the requirements in. So, with Miniconda installed, an environment to run MkDocs in can be created by running the command
+Detailed instructions for installing Conda on Windows are found [here](GETTING_STARTED.md#setting-up-a-development-environment-on-windows), but the gist of it, regardless of the operating system used, is to install [Miniconda](https://docs.conda.io/projects/miniconda/en/latest/), use it to create a virtual environment to install the requirements in. So, with Miniconda installed, an environment to run ProperDocs in can be created by running the command
 
 ```bash
 conda env create -f development/conda-docs-base-latest.yaml
@@ -213,15 +257,14 @@ conda activate docs-env
 You can start a preview web server with the command
 
 ```bash
-mkdocs serve
+properdocs serve
 ```
 
-This will start a web server on your computer listening on port 8000. Go to the url [http://127.0.0.1:8000/](http://127.0.0.1:8000/) or [http://localhost:8000/](http://localhost:8000/) with your browser to get a preview of the documentation. Note, that
-* some parts of the website will not be properly formatted in a local build, for example the What's new section, as there are some scripts that are automatically run only when the commits are pushed.
-* to speed up the reloading of a page you've changed, you can start the MkDocs server with the `--dirtyreload` flag. (Mind the warning about "a 'dirty' build being performed" that will "likely lead to inaccurate navigation and other links [...]".):
+This will start a web server on your computer listening on port 8000. Go to the url [http://127.0.0.1:8000/](http://127.0.0.1:8000/) or [http://localhost:8000/](http://localhost:8000/) with your browser to get a preview of the documentation.
+* to speed up the reloading of a page you've changed, you can start the ProperDocs server with the `--dirty` flag. (Mind the warning about "a 'dirty' build being performed" that will "likely lead to inaccurate navigation and other links [...]".):
 
 ```bash
-mkdocs serve --dirtyreload
+properdocs serve --dirty
 ```
 
 #### Tests
@@ -229,57 +272,30 @@ mkdocs serve --dirtyreload
 You can also run the tests locally with
 
 ```bash
-bash tests/run_tests.sh
+PROPERDOCS_ENV=test bash tests/run_test_scripts.bash
 ```
 
-The tests depend on the Conda environment, so remember to activate it before running them, or use `conda run -n docs-env bash tests/run_tests.sh`.
+The tests depend on the Conda environment, so remember to activate it before running them, or use `conda run -n docs-env PROPERDOCS_ENV=test bash tests/run_test_scripts.bash`.
 
-#### Scripts
-
-If you're adding entries to the _What's new_ or _Applications_ sections and want to check that they, and the glossary page (only the page at _/glossary_ is affected by these scripts), are generated correctly, you can run the scripts with
+The spell check needs codespell, which isn't included in the Conda environment. If codespell isn't found, the spell check is skipped with a warning. To include it, install codespell in the environment with `pip install codespell`. You can also run only the spell check, the same way the test automation runs it:
 
 ```bash
-for s in scripts/generate_*.sh; do bash $s; done
+codespell @tests/codespell/args
 ```
 
-Keep in mind, though, that the tests are meant to be run _before_ the scripts, so make sure to restore any files the scripts edit/create before re-running the tests. (Or just ignore the new errors/warnings that resulted from running the scripts.)
-
-Also, remember **not to commit the files generated by the scripts**!
-
-#### Breadcrumbs debugging
-
-A debugging view for the breadcrumbs navigation can be activated with an environment variable `DEBUG` set to `true`:
-
-```bash
-DEBUG=true mkdocs serve
-```
-
-A debugging view will then be rendered right under the breadcrumbs on every page.
-
-For pages included in the `nav` structure, a breadcrumb is only rendered for ancestor sections where
-`is_page=true`. These are the so-called [SectionPages](#sectionpage). The debugging view lists all of
-the page's ancestor sections:
-
-![debugging pages with ancestors](docs/img/breadcrumbs-debugging/breadcrumbs-debugging-is_page.png)
-
-Pages that are not in the `nav`, such as pages under _FAQ_ and _Tutorials_, have their breadcrumbs
-defined literally in [breadcrumbs.html](csc-overrides/partials/breadcrumbs.html). On these pages,
-the debugging view lists the literal breadcrumbs:
-
-![debugging the literal breadcrumbs](docs/img/breadcrumbs-debugging/breadcrumbs-debugging-literal.png)
 
 ## How and who should I ask to review my PR?
 
 1. Ask someone (one or two persons) who knows the *content* of the work you have committed to review your pull request. This is done in your pull request view using the right-hand-side panel, under `Reviewers`. The panel will suggest a few names for you based on, for example, who has edited the same pages recently. To view more reviewer options, click the cogwheel in the upper right corner of the `Reviewers` panel. If you're still unsure who to pick, you can always drop a message in the Rocket Chat channel #docs.csc.fi. Always request someone to review your PR, otherwise there's a high chance that it will just linger around.
-2. To help the reviewer to get started with going through your PR, you should leave a comment in the PR with a link to the preview page `https://csc-guide-preview.2.rahtiapp.fi/origin/your-branch/path/to/page/` with your additions/changes (edit `/your-branch/path/to/page/` as needed). Any other comments are of course also helpful for the reviewer to understand what you have done.
+2. To help the reviewer to get started with going through your PR, you should leave a comment in the PR with a link to the preview page `https://csc-guide-preview.rahtiapp.fi/origin/your-branch/path/to/page/` with your additions/changes (edit `/your-branch/path/to/page/` as needed). Any other comments are of course also helpful for the reviewer to understand what you have done.
 3. Once the reviewer has gone through your PR, they will request changes or approve the PR. Once approved, someone with merge permissions will merge your PR to the master branch. If the changes you have made are urgent, you can always ping the Rocket Chat channel #docs.csc.fi to expedite the merging of your PR.
 
 ## I was asked to review a PR, what should I do?
 
-1. Read any comments left by the requestor. If you understand the content of the PR and have time, you're up for the task. Otherwise, communicate to the requestor that you're unable to review the PR so that they can request someone else.
-2. Ensure that all tests have passed. If the tests are failing, notify the requestor. [See also above](FAQ.md#my-pr-did-not-pass-the-tests-what-to-do).
+1. Read any comments left by the requester. If you understand the content of the PR and have time, you're up for the task. Otherwise, communicate to the requester that you're unable to review the PR so that they can request someone else.
+2. Ensure that all tests have passed. If the tests are failing, notify the requester. [See also above](FAQ.md#my-pr-did-not-pass-the-tests-what-to-do).
 3. Check which files have been modified under tab `Files changed`. The panel shows the _diff_, i.e. which lines have been deleted and which have been added. Focus on these changes, but also look that the content looks good and is correct overall. Are there typos, is the text clear and concise, is the content accessible (see [Style Guide](STYLEGUIDE.md#accessibility))?
-4. Go to the [Rahti preview page](https://csc-guide-preview.2.rahtiapp.fi/origin/) of the branch and check that the formatting of the page looks good. If the requestor has not left the preview link as a comment, select the branch from list. The name of the branch can be seen in the PR under the title (e.g. `username wants to merge N commits into master from name-of-branch`). It's important that you view the page in the preview because the preview feature of GitHub does not show all formatting correctly, e.g. indentation of bullet-point lists. Check that links work. Note that absolute internal links will not work in the preview, but work on docs.csc.fi.
+4. Go to the [Rahti preview page](https://csc-guide-preview.rahtiapp.fi/origin/) of the branch and check that the formatting of the page looks good. If the requester has not left the preview link as a comment, select the branch from list. The name of the branch can be seen in the PR under the title (e.g. `username wants to merge N commits into master from name-of-branch`). It's important that you view the page in the preview because the preview feature of GitHub does not show all formatting correctly, e.g. indentation of bullet-point lists. Check that links work. Note that absolute internal links will not work in the preview, but work on docs.csc.fi.
 5. If there are small errors, for example typos, you can correct these directly in the PR: In the `Files changed` tab go the file you want to correct, select `Edit file` (behind the three dots in the top right corner). *Commit the corrections to the same branch so that they get added to the PR!*
 6. If there are substantial revisions that should be made, click the green `Review changes` button in the top right corner and select `Request changes`. You can also leave general feedback without explicit approval. It's a good idea to suggest changes so that they appear as a diff in the conversation tab, [see here](FAQ.md#when-reviewing-a-pr-how-to-leave-commentssuggest-changes-so-that-they-appear-as-a-diff-in-the-conversation-tab).
 7. Once all corrections have been made, approve the changes (also behind the `Review changes` button). Someone with merge privileges will merge the PR into master.
@@ -289,7 +305,7 @@ the debugging view lists the literal breadcrumbs:
 It's good practice to leave comments/suggest changes to a PR so that they appear as a `diff` in the conversation tab. To do this,
 
 1. In the `Files changed` tab, go to the line you want to edit and click the blue `+` sign. 
-2. In the pop-up, write you're comment, or if you wan't to suggest changes, click the stacked `+-` icon in the top bar.
+2. In the pop-up, write you're comment, or if you want to suggest changes, click the stacked `+-` icon in the top bar.
 3. Write between the tics (including the word "suggestion") what you want to appear in the page.
 4. If you want to remove a line, delete the content (leave the tics and the word suggestion)
 5. If you want to edit multiple lines, click and drag the `+` sign to select all lines.
@@ -313,99 +329,227 @@ A good way to highlight a new update is to add an entry to the What's new -secti
 
 ## Which Markdown features/extensions are available?
 
-Have a look at [the reference card](https://docs.csc.fi/ref).
+Have a look at [the reference card](https://csc-guide-preview.rahtiapp.fi/origin/master/ref/).
 
 ## How do I add definitions to the glossary / display definitions as tooltips?
 
 There are `.md` files that contain acronym-definition pairs in
-[csc-overrides/assets/snippets/glossaries/](csc-overrides/assets/glossaries/). The pairs are in the format
+[includes/snippets/glossaries/](includes/snippets/glossaries/). The pairs are in the format
 `*[Acronym]: Definition`. The `Acronym` part is case-sensitive, so if you'd add the definition
 `*[PCIe]: Peripheral Component Interconnect express`, instances of `PCIE` in the text would not get
 the tooltip (in this case the definition is correct, so text would have to be corrected). If the
 acronym you wish to define already exists, please use the following format to add an additional
 definition: `*[DFT]: 1. Discrete Fourier Transform, 2. Density Functional Theory`. New
 acronym-definition pairs may be added to an existing file, or a new file may be created within the
-same directory. The new file must then be introduced in [mkdocs.yml](mkdocs.yml). An example is
-found in [the reference card](https://docs.csc.fi/ref#glossary).
+same directory. The new file must then be introduced in [properdocs.yml](properdocs.yml). An example is
+found in [the reference card](https://csc-guide-preview.rahtiapp.fi/origin/master/ref/#glossary).
 
 The glossary is also viewable as a page at [docs.csc.fi/glossary](https://docs.csc.fi/glossary/).
 
 ## How do I use the announcement bar?
 
-The content inside the yellow announcement bar below the header is controlled by editing the file
-[csc-overrides/partials/announcement.html](csc-overrides/partials/announcement.html). The bar's
-visibility, in turn, is controlled by changing the value `true|false` of `extra: announcement_visible` in
-[mkdocs.yml](mkdocs.yml). At the moment, the only content confirmed to work are HTML `<p>` and `<a>`.
+The announcement bar below the header is controlled by editing the `extra.announcement` mapping in [mkdocs.yml](mkdocs.yml):
 
-Select an icon by uncommenting (change both `#`s to `%`s) one of the lines:
+- `announcement`
+  - `icon` pick an icon [here](https://jaywhj.github.io/mkdocs-materialx/reference/icons-emojis.html#search)
+    - `name` replace the first `-` with `/`; prefer 'material' icons
+    - `mirror` mirror the right-hand side icon (`true` or `false`)
+  - `color_scheme` pick a color [here](https://design-system.csc.fi/design-tokens/color) (`null` for the yellow note color)
+  - `content` the content of the announcement, in HTML
+  - `visible` show/hide the announcement (`true` or `false`)
 
-Commented:
-```text
-{# import ".icons/material/information.svg" as icon #}
+The _href_ attribute for internal hyperlinks **must** start with `{{ base_url }}`. Note that this is not a Markdown link.
+
+```yaml
+extra:
+  # ...
+  announcement:
+    icon:
+      name: material/beaker-outline
+      mirror: true
+    color_scheme: error
+    content: |-
+      <p>Announcement content in HTML. <a href="{{ base_url }}/path/to/page/">Click here for more information</a>.</p>
+    visible: true
+  # ...
 ```
 
-Uncommented:
-```text
-{% import ".icons/material/information.svg" as icon %}
+## How do I add a new "Applications" page?
+
+To include a new software page on the "Applications" index pages
+(`apps/index.md`, `apps/by_discipline`, `apps/by_availability.md`, `apps/by_license.md`),
+you must add a YAML front matter at the beginning of the file (before the page title)
+with appropriate metadata. The frontmatter should look like this:
+
+```yaml
+---
+tags:
+  - <license type>
+catalog:
+  name: <software name>
+  description: <short description>
+  license_type: <license type>
+  disciplines:
+    - <discipline a>
+    - <discipline b>
+    - ...
+  available_on:
+    - web_interfaces:
+        - <system 1>
+        - <system 2>
+        - ...
+    - <system 1>
+    - <system 2>
+    - <system 3>
+    - ...
+---
 ```
 
-Make sure to "un-uncomment" every other line, since only a single line may be in an uncommented state at a time.
+For example, the front matter of MATLAB is:
 
-Documentation for _Material for MkDocs_ has a [search feature](https://squidfunk.github.io/mkdocs-material/reference/icons-emojis/?h=icon#search) including **previews** for the icon database. The path of the icon file can be determined by examining the shortcode. For example, the path `.icons/material/information.svg` above corresponds to the shortcode `:material-information:` shown in the search.
+```yaml
+---
+tags:
+  - Academic
+catalog:
+  name: MATLAB
+  description: High-level technical computing language
+  license_type: Academic
+  disciplines:
+    - Mathematics and Statistics
+  available_on:
+    - web_interfaces:
+        - LUMI
+        - Puhti
+    - LUMI
+    - Puhti
+---
+```
 
-## How do I add a license tag to an application page?
+A missing name causes even preview builds to stop immediately with an error:
 
-The license tag is added inside a YAML front matter. The first lines in the Markdown file should be
-the front matter. Please note the enclosing dashes. A template for the front matter is
+```text
+ERROR   -  Error reading page 'apps/doom.md':
+ERROR   -  Every application in the Software Catalog must have a name
+```
+
+Other missing values in the front matter will generate a warning:
+
+```text
+WARNING -  catalog-hook: Doc file 'apps/doom.md' is for an application, but the YAML front matter does not ...
+```
+
+> [!WARNING]
+> Warnings are **not** allowed in the test automation, so while the site can be built with warnings for a preview (local or Rahti), all of the fields must be defined for a branch to be merged into the master branch.
+
+To include an app page without warnings for missing fields, the app may be marked as "unchecked".
+by defining a boolean-valued key `unchecked: true` inside `catalog:`.:
+
+```yaml
+---
+catalog:
+  name: A name is still required
+  # ...
+  unchecked: true
+---
+```
+
+> [!IMPORTANT]
+> **Do not** attempt to _include apps_ on `apps/index.md`, `apps/by_discipline`, `apps/by_availability.md`, `apps/by_license.md` pages by hand, as the indices are populated automatically by a script using the front matter data when the website is built.
+
+See also:
+
+* [How do I add a license tag to an application page?](#how-do-i-add-a-license-tag-to-an-application-page)
+* [How do I tag an application as available under a web interface?](#how-do-i-tag-an-application-as-available-under-a-web-interface)
+* [The 'catalog-hook' configuration file](hooks/catalog/config.yml)
+
+### How do I add a license tag to an application page?
+
+The license tag is added inside the YAML front matter. Temporarily, the license type should be placed as a
+single list item under `tags:` _and_ as a string in `license_type:`:
 
 ```yaml
 ---
 tags:
   - <license>
+catalog:
+  # ...
+  license_type: <license>
+  # ...
 ---
 ```
 
 where `<license>` is one of the predefined license categories: `Academic`, `Free`, `Non-commercial` or
 `Other`; case sensitive, without the angle brackets.
 
-The application will then be included on the Applications by license page automatically.
+The application will then be included under the appropriate license category on the
+[Applications by license page](https://docs.csc.fi/apps/by_license) automatically.
 
-## How do I tag an application as available under a web interface?
+### How do I tag an application as available under a web interface?
 
-As with [adding a license tag](#how-do-I-add-a-license-tag-to-an-application-page), an application
-can be tagged as available in a particular web interface. The application will then be listed under
-that web interface on the _Applications by availability_ page. The tags for web interfaces that an
-application is available on are added under the `system` key in the front matter.
+In the YAML front matter. The following would, for example, tag the application as available on
+Puhti, Mahti _and_ Puhti web interface.
 
 ```yaml
 ---
-system:
-  - www-<system1>
-  - www-<system2>
+catalog:
+  # ...
+  available_on:
+    - Puhti
+    - Mahti
+    - web_interfaces:
+        - Puhti
+  # ...
 ---
 ```
 
-where `<system1>` or `<system2>` is one of the systems where a web interface is available, for
-example (prefixed with `www-`) `mahti` or `puhti`.
+### How do I add scientific disciplines to an application page?
 
-As a temporary workaround, to prevent an application getting listed under a system for merely
-mentioning the system, edit the [skip_system.txt](scripts/skip_system.txt) file.
+Similarly to license and availability above. The disciplines are to be listed under `disciplines:`:
 
-```text
-Workaround:
-
-...
-
-SKIP_<system1> application.md
-SKIP_<system2> application.md
+```yaml
+---
+catalog:
+  # ...
+  disciplines:
+    - Biosciences
+    - Chemistry
+  # - ...
+  # ...
+---
 ```
 
-where `<system1>` and `<system2>` are as above.
+The application will then be listed under each of those disciplines on the
+[Applications by discipline page](https://docs.csc.fi/apps/by_discipline) automatically.
+
+See [the 'catalog-hook' configuration file](hooks/catalog/config.yml) for a list of predefined
+disciplines.
+
+### What if there is no application page, but the application still needs to be listed on the index pages?
+
+There is an appendix for including such applications. It resides in [the 'catalog-hook' configuration file](hooks/catalog/config.yml). The list `appendix:` contains entries such as
+
+```yaml
+appendix:
+  - name: "Chipster"
+    description: "Easy-to-use analysis platform for RNA-seq, single cell RNA-seq and other NGS data"
+    disciplines:
+      - "Biosciences"
+    doc: "https://chipster.csc.fi/"
+  - name: "MaxQuant"
+    description: "A proteomics software for processing of Mass-spectromtery data"
+    disciplines:
+      - "Biosciences"
+    doc: "support/tutorials/MaxQuant-tutorial.md"
+# - ...
+```
+
+where `doc:` can point either to an external page or a `.md` source file on Docs. For the other fields, see the instructions for application pages above. The fields `name:`, `description:`, `disciplines:` and `doc:` are all required and no other fields are allowed.
 
 ## How do I add footnotes?
 
 Usage of the footnotes feature is described
-[here](https://squidfunk.github.io/mkdocs-material/reference/footnotes/#usage).
+[here](https://jaywhj.github.io/mkdocs-materialx/setup/extensions/python-markdown.html?h=footn#footnotes).
 
 ## How do I improve search results?
 
@@ -420,7 +564,7 @@ search:
 ...
 ```
 Start with low values.  
-More information [here](https://squidfunk.github.io/mkdocs-material/setup/setting-up-site-search/#usage)
+More information [here](https://jaywhj.github.io/mkdocs-materialx/setup/setting-up-site-search/#usage)
 
 ## How do I redirect incoming links
 

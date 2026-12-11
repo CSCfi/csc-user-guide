@@ -1,5 +1,25 @@
 # Training & tutorials
 
+## Computing section in Docs CSC reorganized, 19.11.2026
+
+The _Computing_ section of Docs CSC has been renamed
+[_Supercomputing_](../../supercomputing/index.md), and
+[_Quantum computing_](../../quantum-computing/index.md) is now its own
+top-level section. Old links redirect automatically to the new locations.
+
+## Finnish translation for Docs CSC, 27.4.2026
+
+CSC’s end user guides and tutorials portal Docs CSC got an automatic Finnish translation, powered by a large language model. With this requested feature, the goal is to ensure that Finnish-speaking users can access the same information as English-speaking users, with translations kept continuously up to date. The translation became a part of the existing Docs CSC service component on 27.04.2026. 
+
+Because of the LLM translation, there might be some quality issues in the Finnish version. To account for this, we have an AI disclaimer in place. If you notice issues or want to give feedback, please [contact us](../contact.md). The translation tool will continue to be developed after the initial publication to ensure an even better experience for the Finnish-speaking users.
+
+[Read more about the translation](../translation.md)
+
+## New guide on how to organize courses using CSC services published, 2.3.2026
+
+A new guide on how to organize courses using CSC services has been published.
+[Read the guide here](../tutorials/services-for-courses.md)!
+
 ## Renewed research.csc.fi website launched, 26.02.2025
 
 In addition to a fresh new look, the _Services for research_ website has been restructured based on feedback from our users and following best User Interface and User Experience (UI/UX) design practices. The content has also been streamlined in a way which we hope will make finding information about CSC’s services easier. One of the new features&mdash;a pre-header for navigating between different CSC websites&mdash;has also been introduced to Docs CSC. [Read the blog at research.csc.fi to learn more.](https://research.csc.fi/2025/01/23/renewed-research-csc-fi-website-aims-to-clarify-cscs-service-offering-and-improve-end-user-communication/){ target=_blank }
@@ -11,7 +31,7 @@ In order to streamline technical development for the Docs CSC platform, some vis
 ## New guide for working with large language models on CSC's supercomputers, 6.9.2024
 
 We have created a new [guide for working with large language models
-(LLMs) on CSC's supercomputers](../tutorials/ml-llm.md). The guide
+(LLMs) on CSC's supercomputers](../tutorials/ml-guide/llm.md). The guide
 discusses LLMs and GPU memory, fine-tuning and inference. The linked
 GitHub repository has examples for fine-tuning popular models on Puhti
 and Mahti. LUMI examples and more in-depth topics will be added later.
@@ -99,7 +119,7 @@ or onsite courses.
 
 ## Documentation on High-throughput computing and workflows updated, 6.6.2022
 
-Our documentation on [high-throughput computing and workflows](../../computing/running/throughput.md)
+Our documentation on [high-throughput computing and workflows](../../supercomputing/running/throughput.md)
 has been updated and extended. The page contains important instructions and
 guidelines on how to run workflows and tasks with heavy IO patterns in CSC's
 computing environment. By carefully selecting the most appropriate technology
@@ -113,13 +133,13 @@ you narrow down the most appropriate tools for your use case.
 Even experienced machine learning users might have a hard time taking the leap
 into the supercomputer environment as things work a bit differently than in the
 personal computing environment. We have now created [a guide to help people get
-started with doing machine learning at CSC](../tutorials/ml-starting.md). The
+started with doing machine learning at CSC](../tutorials/ml-guide/starting.md). The
 guide shows, step by step, how to get your codes and data to Puhti and running
 on GPUs.
 
 ## How does LUMI-C differ from Mahti? 6.4.2022
 
-[A brief overview of key differences between LUMI-C and CSC supercomputers](../../computing/lumi-vs-mahti.md), notably Mahti, has been published. See this page to quickly understand which aspects you should be mindful of when starting as a new LUMI user as well as where to get more information!
+A brief overview of key differences between LUMI-C and CSC supercomputers, notably Mahti, has been published. See this page to quickly understand which aspects you should be mindful of when starting as a new LUMI user as well as where to get more information!
 
 ## Tutorial on managing data on scratch disks, 5.4.2022
 
@@ -127,18 +147,18 @@ A [best practice guide on managing data on Puhti and Mahti `scratch` disks](../t
 
 ## FireWorks workflow tool, 15.2.2022
 
-A [guide on using FireWorks](../../computing/running/fireworks.md) in CSC's computing environment has been released. The guide explains how to use an external MongoDB on Rahti as a backend database for FireWorks and how to launch workflows running parallel jobs through the batch queue system.
+A [guide on using FireWorks](../../apps/fireworks.md) in CSC's computing environment has been released. The guide explains how to use an external MongoDB on Rahti as a backend database for FireWorks and how to launch workflows running parallel jobs through the batch queue system.
 
 ## Accessing databases on Rahti from CSC supercomputers, 8.2.2022
 
-A [tutorial on how to connect to databases on Rahti from CSC supercomputers](../../cloud/rahti/tutorials/connect-database-hpc.md) has been published. The tutorial describes the process of setting up MongoDB on Rahti and how to establish an HTTP-compatible connection between the database and Puhti/Mahti using the WebSocat tool.
+A [tutorial on how to connect to databases on Rahti from CSC supercomputers](../../cloud/rahti/tutorials/advanced/connect-database-hpc.md) has been published. The tutorial describes the process of setting up MongoDB on Rahti and how to establish an HTTP-compatible connection between the database and Puhti/Mahti using the WebSocat tool.
 
 ## New machine learning guide released, 20.12.2021
 
-Our [Machine learning guide](../tutorials/ml-guide.md) has been updated and
+Our [Machine learning guide](../tutorials/ml-guide/index.md) has been updated and
 expanded. It now includes subsections on:
 
-* [GPU-accelerated machine learning](../tutorials/gpu-ml.md)
-* [Data storage for machine learning](../tutorials/ml-data.md)
-* [Multi-GPU and multi-node machine learning](../tutorials/ml-multi.md)
-* [Hyperparameter search](../tutorials/hyperparameter_search.md)
+* [GPU-accelerated machine learning](../tutorials/ml-guide/gpu.md)
+* [Data storage for machine learning](../tutorials/ml-guide/data.md)
+* [Multi-GPU and multi-node machine learning](../tutorials/ml-guide/multi.md)
+* [Hyperparameter search](../tutorials/ml-guide/hyperparameter_search.md)

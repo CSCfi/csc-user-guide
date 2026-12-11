@@ -1,5 +1,176 @@
 # Computing environment
 
+## Roihu web interface updated to release 7, 26.11.2026
+
+* [Disaggregated storage](../../supercomputing/disk.md#disaggregated-storage) is now available for the interactive apps.
+* A [File deletion explorer tool](../../supercomputing/webinterface/index.md#file-deletion-explorer) has been added for inspecting the Lustre scratch cleaning purge lists.
+* Visit 3.5 with VLSV file format support has been added to Accelerated Visualization.
+* Spyder using python-data and python-geo has been added to the Desktop.
+* Compute node shells are now always associated with the correct Slurm job.
+* SSH to compute nodes for interactive app sessions now sets `$TMPDIR` correctly.
+* All r-env module versions are now available in R-Jupyter.
+* MLflow now waits until it is ready before allowing connections.
+* The Job monitoring app has been added to the front page.
+
+## Roihu job efficiency banner at login, 17.11.2026
+
+When you log in to Roihu with SSH, a banner now summarizes the efficiency of
+your jobs over the last week, the last month and all time. See
+[Performance analysis](../../supercomputing/performance.md#efficiency-banner-at-login)
+for what the figures mean.
+
+## Roihu web interface updated to release 6, 12.11.2026
+
+* The Job monitoring app should now work better for large jobs.
+* The interactive app forms will now warn when a partition is unavailable.
+* ParaView 6.0 has been added to Accelerated Visualization.
+* Avogadro 2 no longer crashes when inserting molecules.
+* Open OnDemand updated to 4.2.6.
+
+## Roihu web interface updated to release 5, 29.10.2026
+
+* A Job monitoring app has been added for detailed job efficiency data.
+* Disk quotas for dataset projects now show up correctly.
+
+## Puhti and Mahti have been shut down, 15.10.2026
+
+Puhti and Mahti have been fully decommissioned as of 15 October 2026.
+Their login nodes and storage services are no longer available.
+
+Roihu has replaced both systems, offering improved performance and new capabilities.
+
+To get started with Roihu, see the [getting started tutorial](../tutorials/roihu.md).
+
+## Roihu Slurm updated and disaggregated storage available on all partitions, 8.10.2026
+
+Slurm on Roihu has been updated from version 25.05 to 26.05.
+
+[Disaggregated storage](../../supercomputing/disk.md#disaggregated-storage) (fast NVMe over
+fabric) can now be requested on all Roihu partitions, including shared-node jobs. The
+`--exclusive` flag is no longer needed on the GPU partitions.
+
+The mount path has changed from `/run/sbb/` to `/sbf/`, for example:
+
+```bash
+#SBATCH --bb="#BB_LUA SBF storagesize=100G path=/sbf/data"
+```
+
+Update the path in your existing batch scripts.
+
+## Roihu web interface updated to release 3, 22.9.2026
+
+* python-pytorch is now available for CPU partitions, and python-tensorflow is available for all partitions in the web interface.
+* Avogadro 2 and VMD have been added to the Desktop.
+* VSCode updated to 1.136.1.
+* Jupyter for Courses modules available for all users may now be installed by CSC.
+* Roihu-GPU has been added as an option in the file browser Open in Terminal dropdown.
+* Quotas for `/dataset` paths will now be visible.
+* Default MLflow and TensorBoard memory has been increased to 8GiB.
+* seff in the My interactive session page now works again.
+* Open OnDemand updated to 4.2.4.
+
+## Mahti compute services decommissioned, 31.8.2026
+
+Compute services in Mahti have been decommissioned as of 31 August 2026 at 12:00 EEST.
+No new jobs will be accepted or executed on its compute nodes.
+
+Puhti and Mahti login nodes and storage services are planned to remain available until 15 October 2026.
+
+## Roihu web interface updated to release 2, 18.8.2026
+
+* The gpuinteractive partition is now available.
+* The `/dataset` path is now accessible in the web interface's file browser and Desktop app.
+* Roihu usage metrics graphs have been added.
+* Plugins in CloudCompare in Accelerated Visualization now work.
+* Open OnDemand updated to 4.2.3.
+
+## Puhti compute services decommissioned, 31.7.2026
+
+Compute services in Puhti have been decommissioned as of 31 July 2026 at 12:00 EEST.
+No new jobs will be accepted or executed on its compute nodes.
+
+Mahti's compute services are being decommissioned 31 August 2026.
+
+Puhti and Mahti login nodes and storage services are planned to remain available until 15 October 2026.
+
+## Roihu FAQ and data migration instructions updated, 11.6.2026
+
+The [Roihu FAQ](../faq/roihu.md) and [data migration instructions](../tutorials/roihu-data-preparation.md) have
+been updated with the latest information for the transition from Puhti
+and Mahti to Roihu. Roihu is scheduled to become generally available during end of June 2026.
+
+Puhti and Mahti will be fully decommissioned by mid October, after Roihu becomes available, so users
+should start preparing their data for migration. We recommend reviewing what data
+needs to be moved, deleting unnecessary files and ensuring that important data is
+moved, or saved, before Mahti and Puhti are decommissioned.
+
+Puhti and Mahti storage services will be fully inaccessible after October 15th 2026.
+
+See the updated instructions:
+
+* [Roihu FAQ](../faq/roihu.md)
+* [Roihu data preparation instructions](../tutorials/roihu-data-preparation.md)
+
+## Puhti and Mahti web interface updated to release 33 and 17, 11.6.2026
+
+* The MATLAB version can now be selected.
+* Jupyter for Courses now has an option to reset the course material.
+* VSCode now has an option to re-open the last opened workspace.
+* Open OnDemand updated to 4.1.5.
+
+## Puhti and Mahti web interface updated to release 32 and 16, 25.2.2026
+
+* [Jupyter with an R kernel](../../supercomputing/webinterface/r-jupyter.md) is now available on Mahti.
+* VSCode updated to 1.111.0.
+* Newer MLflow versions are now supported in the MLflow app.
+* The maximum number of cores for the Compute node shell on Mahti has been increased to 12.
+* Open OnDemand updated to 4.0.10.
+
+## Puhti and Mahti web interface updated to release 31 and 15, 3.12.2025
+
+* The File Deletion Explorer tool now exports correctly when multiple projects are used (Puhti).
+* Default MATLAB memory has been increased to 8GB (Mahti).
+* Open OnDemand updated to 4.0.8 (Mahti).
+
+## Puhti web interface updated to release 30, 5.11.2025
+
+* A new File Deletion Explorer tool has been added for testing.
+* Default MATLAB memory has been increased to 8GB.
+* The Allas Swift integration now generates correct storage URLs.
+* Open OnDemand updated to 4.0.8.
+
+## Instructions on moving data between CSC supercomputers improved, 30.10.2025
+
+We have improved our instructions on moving data directly between CSC
+supercomputers using utilities such as [scp](../../data/moving/scp.md) and
+[rsync](../../data/moving/rsync.md). Notably, now that SSH keys are required for
+authentication on CSC supercomputers, we've added instructions on how to enable
+SSH agent forwarding
+[on Linux/macOS](../../supercomputing/connecting/ssh-unix.md#ssh-agent-forwarding) and
+[on Windows](../../supercomputing/connecting/ssh-windows.md#ssh-agent-forwarding). This
+is a requirement for being able to directly connect between CSC supercomputers in
+order to, for example, transfer data efficiently.
+
+## Puhti and Mahti web interfaces updated to release 29 and 14, 2.10.2025
+
+* CPU, GPU, storage and cloud billing units are now visible in the web interfaces.
+* The login method will no longer default to Haka login and can instead be freely selected.
+* MATLAB has been added to Mahti, but requires a license.
+* MATLAB version selection has been added to Puhti.
+* MATLAB on Puhti now allows using non-CSC licenses from your MathWorks account.
+* VSCode updated to 1.104.1.
+* TurboVNC updated to 3.2 in the Desktop app.
+* Rclone updated to 1.71.1
+* Open OnDemand updated to 4.0.7.
+
+## Puhti and Mahti web interfaces updated to release 28 and 13, 19.8.2025
+
+* Rclone updated to 1.70.3
+* TensorBoard now waits until it has fully launched before allowing the user to connect.
+* Desktop app now uses module reset instead of module restore.
+* Some security and performance improvements have been made.
+* Open OnDemand updated to 4.0.6.
+
 ## Puhti and Mahti web interfaces updated to release 26 and 12, 6.5.2025
 
 * Jobs in the web interfaces have been limited to a maximum of 16 hours to improve queueing times.
@@ -12,7 +183,7 @@
 
 On Puhti there is a process to clean (delete) old files in scratch that are not
 in active use. To ensure the system remains usable, we are changing the
-[cleaning policy](../../computing/usage-policy.md#disk-cleaning).
+[cleaning policy](../../supercomputing/usage-policy.md#disk-cleaning).
 
 **The new policy is**:
 
@@ -28,11 +199,11 @@ projects are subject to.
 
 ## Puhti and Mahti web interfaces updated to release 25 and 11, 7.4.2025
 
-* Mahti: [RStudio](../../computing/webinterface/rstudio.md) has been added.
+* Mahti: [RStudio](../../supercomputing/webinterface/rstudio.md) has been added.
 * RStudio now queries available r-env version dynamically.
 * VSCode updated to 1.98.2.
 * Python module selection has been added to VSCode.
-* Interactive app launch settings can now be saved and restored later. See [Saved interactive app settings](../../computing/webinterface/apps.md#saved-interactive-app-settings) for how to use them.
+* Interactive app launch settings can now be saved and restored later. See [Saved interactive app settings](../../supercomputing/webinterface/apps.md#saved-interactive-app-settings) for how to use them.
 * Interactive app form labels and descriptions have been improved.
 * The default amount of local disk for interactive apps has been reduced.
 * The performance of the web interfaces has been improved.
@@ -42,13 +213,13 @@ projects are subject to.
 
 **Change:** Starting April 22 2025, multi-factor authentication (MFA) will be
 required to
-[login to the web interfaces of Puhti and Mahti](../../computing/webinterface/connecting.md).
+[login to the web interfaces of Puhti and Mahti](../../supercomputing/webinterface/connecting.md).
 
 **Action:**  Test whether MFA is already enabled for Haka logins by your home
 organization. [Please use the test page in MyCSC](https://my.csc.fi/test-mfa)
 (select **Haka MFA**). It is highly preferred to use the Haka MFA of your home organization, if possible.
 If Haka MFA is not enabled or if your home organization does not offer Haka,
-[please activate **CSC MFA** following these instructions](../../accounts/mfa.md#how-to-activate-mfa).
+[please activate **CSC MFA** following these instructions](../../accounts/mfa.md#how-to-activate-csc-mfa).
 
 **Motivation:** With this change we are improving the security of our
 computing, data, and cloud services.
@@ -68,7 +239,7 @@ browser as before.
 
 **Action:** To access Puhti and Mahti login nodes with SSH, you must create SSH
 keys and add your public key to MyCSC.
-[See here for detailed instructions on setting up and using SSH keys](../../computing/connecting/ssh-keys.md).
+[See here for detailed instructions on setting up and using SSH keys](../../supercomputing/connecting/ssh-keys.md).
 
 **Motivation:** The purpose of implementing this change is to improve the
 security of our computing, data, and cloud services. Password-based logins
@@ -81,7 +252,7 @@ questions or need support with taking SSH keys into use.
 ## New Small Partition with High-Performance NVMe Storage on Mahti, 13.2.2025
 
 Mahti has expanded its capabilities with a
-[new small partition](../../computing/running/batch-job-partitions.md#mahti-cpu-partitions-with-core-based-allocation)
+new small partition
 featuring 56 compute nodes (7168 cores), each equipped with 3500 GiB
 of local NVMe storage. This partition introduces flexible CPU
 core-based allocation, allowing users to reserve individual cores
@@ -169,8 +340,7 @@ Four (4) A100 GPUs on Mahti have been split into a total of 28 smaller GPUs with
 compute and memory capacity of a full A100 GPU. These a100_1g.5gb GPUs have one seventh of 
 the compute power of one A100 GPU and in total 5 GB of memory. These are useful for interactive work, 
 courses and for code development, and are also available via the
-[web interface](../../computing/webinterface/index.md#partitions-and-resources).
-[See more details here](../../computing/running/creating-job-scripts-mahti.md#gpu-batch-jobs).
+[web interface](../../supercomputing/webinterface/index.md#partitions-and-resources).
 
 ## Mahti web interface updated to release 4, 27.2.2024
 
@@ -220,8 +390,8 @@ Read more in the [LUMI documentation](https://docs.lumi-supercomputer.eu/runjobs
 
 ## Mahti web interface updated to release 2, 13.10.2023
 
-* [MLflow Tracking](../../computing/webinterface/mlflow.md) is now available as an interactive app.
-- An [Allas configuration tool](../../computing/webinterface/file-browser.md#accessing-allas-and-lumi-o) has been added for configuring a connection to Allas.
+* [MLflow Tracking](../../supercomputing/webinterface/mlflow.md) is now available as an interactive app.
+- An [Allas configuration tool](../../supercomputing/webinterface/file-browser.md#accessing-allas-and-lumi-o) has been added for configuring a connection to Allas.
 - [IDA](../../data/ida/using_ida.md) is now supported in the file browser.
 - The Desktop app configuration and icons are now saved between sessions.
 - VSCode updated to 1.82.2.
@@ -231,7 +401,7 @@ Read more in the [LUMI documentation](https://docs.lumi-supercomputer.eu/runjobs
 
 ## Puhti web interface updated to release 17, 8.9.2023
 
-* [MLflow Tracking](../../computing/webinterface/mlflow.md) is now available as an interactive app.
+* [MLflow Tracking](../../supercomputing/webinterface/mlflow.md) is now available as an interactive app.
 * Jupyter now has the [qiskit](../../apps/qiskit.md) module available.
 * Changes in the Desktop app:
     * The desktop configuration is now saved between sessions.
@@ -247,7 +417,7 @@ Read more in the [LUMI documentation](https://docs.lumi-supercomputer.eu/runjobs
 
 ## Mahti web interface available, 13.6.2023
 
-The [web interface](../../computing/webinterface/index.md), previously available for
+The [web interface](../../supercomputing/webinterface/index.md), previously available for
 Puhti only, is now available also for Mahti at [www.mahti.csc.fi](https://www.mahti.csc.fi).
 Apps available in the [Mahti web interface](https://www.mahti.csc.fi):
 
@@ -255,27 +425,27 @@ Apps available in the [Mahti web interface](https://www.mahti.csc.fi):
 * Compute and Login node shell
 * Desktop with Maestro and VMD
 * Disk quotas and Project view
-* File browser with [support for Allas](../../computing/webinterface/file-browser.md#accessing-allas-and-lumi-o)
+* File browser with [support for Allas](../../supercomputing/webinterface/file-browser.md#accessing-allas-and-lumi-o)
 * Jupyter, Julia-Jupyter and Jupyter for courses
 * TensorBoard
 * Visual Studio Code
 
-## New policy on Puhti and Mahti for projects that have run out of billing units, 22.5.2023
+## New policy on Puhti and Mahti for projects that have run out of Billing Units, 22.5.2023
 
 In addition to limiting access to compute resources upon running out of billing
 units, now also access to storage will be limited on Puhti and Mahti. Please read
-[running out of billing units](../../computing/usage-policy.md#running-out-of-billing-units)
+[running out of Billing Units](../../supercomputing/usage-policy.md#running-out-of-billing-units)
 for more details. To give all projects time to react, the policy will be enforced
 starting June 21, 2023. Please login to MyCSC to check if you have projects that
-have a negative amount of billing units. When logging in to Puhti using ssh or
+have a negative amount of Billing Units. When logging in to Puhti using ssh or
 the web interface you will also receive warnings and information on how much time
 remains before access is removed.
 
 ## Puhti web interface updated to release 15, 2.5.2023
 
-* A new [Julia-Jupyter app](../../computing/webinterface/julia-on-jupyter.md) is now available.
+* A new [Julia-Jupyter app](../../supercomputing/webinterface/julia-on-jupyter.md) is now available.
 * Visual Studio Code app has received updates.
-    * Support for [Julia language features](../../computing/webinterface/vscode.md#julia-language) was added.
+    * Support for [Julia language features](../../supercomputing/webinterface/vscode.md#julia-language) was added.
     * VSCode version 1.76.1 is now available.
     * Version may be selected when launching the app.
 * Puhti usage metrics now include history (expand by clicking the chevron).
@@ -288,12 +458,12 @@ remains before access is removed.
 * All terminals in the desktop now open outside the container -> should work exactly as a normal login shell
   * Host terminal has been renamed Terminal on the desktop
 * Graphical Emacs now available in the desktop
-* Jupyter app now accepts full path to Python interpeter, enabling direct usage of Tykky installations.
+* Jupyter app now accepts full path to Python interpreter, enabling direct usage of Tykky installations.
 * Time left for job is now correctly calculated and displayed at the bottom of the terminal when reconnecting to a compute node shell. 
 
 ## Puhti disk cleaning policy changed, 17.1.2023
 
-* [Usage policy](../../computing/usage-policy.md) changed, now files not accessed in **6** months are deleted in the cleaning process.
+* [Usage policy](../../supercomputing/usage-policy.md) changed, now files not accessed in **6** months are deleted in the cleaning process.
 
 ## Puhti web interface updated to release 13, 20.12.2022
 
@@ -321,7 +491,7 @@ to connect to a specific login node, e.g. `ssh kkayttaj@puhti-login14.csc.fi`.
 The operating system of Puhti has been updated from Red Hat Enterprise Linux (RHEL) 7 to RHEL 8.
 
 * Pre-installed software and libraries as well as the documentation have been updated
-* Default compiler stack is now `gcc/11.3.0`, `openmpi/4.1.4` and `intel-oneapi-mkl/2022.1.0`. [See more details.](../../computing/compiling-puhti.md)
+* Default compiler stack is now `gcc/11.3.0`, `openmpi/4.1.4` and `intel-oneapi-mkl/2022.1.0`.
 * Note that `hpcx-mpi` has been removed and replaced by `openmpi`
 * Users should recompile their own codes for the new OS
 * Some older versions of applications are not available anymore
@@ -350,8 +520,8 @@ connecting. After this you should be able to connect to `puhti.csc.fi` normally.
 
 ## Puhti web interface beta updated to release 10 24.8.2022
 
-* A new [MATLAB app](../../computing/webinterface/matlab.md) has been added.
-* Blender has been added to the [Accelerated Visualization app](../../computing/webinterface/accelerated-visualization.md).
+* A new [MATLAB app](../../supercomputing/webinterface/matlab.md) has been added.
+* Blender has been added to the [Accelerated Visualization app](../../supercomputing/webinterface/accelerated-visualization.md).
 * Improved form validation messages.
 * Improved Jupyter app launch form.
 * pytorch module now launches correctly in Jupyter app.
@@ -365,7 +535,7 @@ Fast local NVMe disks can be used to speed up single node workloads that do a lo
 read and write operations on data sets that fit on the disks. Especially small reads
 and writes, and operations on a large amount of files are much faster on the local disks
 than on the parallel file system. Now also the 6 nodes with 1.5 TiB of memory have been
-upgraded with 5960 GiB local disks. See [Puhti technical details](../../computing/systems-puhti.md)
+upgraded with 5960 GiB local disks. See Puhti technical details
 for a detailed list of all nodes.
 
 ## Puhti web interface beta updated to release 9 5.7.2022
@@ -386,7 +556,7 @@ your data](../tutorials/clean-up-data.md).
 
 ## Puhti web interface beta updated to release 8 25.5.2022
 
-* A new [Accelerated Visualization app](../../computing/webinterface/accelerated-visualization.md) has been added for running applications with GPU acceleration.
+* A new [Accelerated Visualization app](../../supercomputing/webinterface/accelerated-visualization.md) has been added for running applications with GPU acceleration.
 * Improved the main dashboard page layout.
 * Improved login page layout.
 * Added more visible warnings about home directory quota.
@@ -395,7 +565,7 @@ your data](../tutorials/clean-up-data.md).
 
 ## Puhti has been updated with additional local disks, 13.5.2022
 
-Fast local NVMe disks can be used to speed up single node workloads that do a lot of read and write operations on data sets that fit on the disks. Especially small reads and writes, and operations on a large amount of files is much faster on the local disks than on the parallel file system. Now 48 nodes with 192 GiB of memory, and 12 nodes with 768 GiB of memory have been equipped with local disks that have a size of 1490 GiB. Later in 2022 all the big memory nodes with 1,5TiB of memory will be upgraded with 6 TiB disks. These are in addition to the original 40 CPU nodes and 80 GPU nodes with 3600 GiB NVMes.  See [Puhti technical details](../../computing/systems-puhti.md) for a detailed list of all nodes.
+Fast local NVMe disks can be used to speed up single node workloads that do a lot of read and write operations on data sets that fit on the disks. Especially small reads and writes, and operations on a large amount of files is much faster on the local disks than on the parallel file system. Now 48 nodes with 192 GiB of memory, and 12 nodes with 768 GiB of memory have been equipped with local disks that have a size of 1490 GiB. Later in 2022 all the big memory nodes with 1,5TiB of memory will be upgraded with 6 TiB disks. These are in addition to the original 40 CPU nodes and 80 GPU nodes with 3600 GiB NVMes.  See Puhti technical details for a detailed list of all nodes.
 
 ## Mahti operating system updated to RHEL8, 4.5.2022
 
@@ -412,7 +582,7 @@ Also the ssh keys of login nodes have changed and check sums of new keys are:
 | SHA256 checksum                             | Key                                |
 |---------------------------------------------|------------------------------------|
 | WC9Lb5tmKDzUJqsQjaZLvp9T7LTs3aMUYSIy2OCdtgg | ssh_host_ecdsa_key.pub (ECDSA)     |
-| tE+1jA4Et1enbbat1V3dMRWlLtJgA8t7ZrkyIkU4ooo | ssh_host_ed25519_key.pub (ED25519) |
+| tE+1jA4Et1enbbat1V3dMRWlLtJgA8t7ZrkyIkU4ooo | ssh_host_ed25519_key.pub (ED25519) | <!-- codespell:ignore -->
 | 0CxM3ECpD2LhAnMfHnm3YaXresvHrhW4cevvcPb+HNw | ssh_host_rsa_key.pub (RSA)         |
 
 When logging into mahti.csc.fi for the first time after the RHEL8 upgrade, you will
@@ -429,7 +599,7 @@ connecting. After this you should be able to connect to mahti.csc.fi normally.
 
 ## Puhti web interface beta updated to release 7 23.3.2022
 
-* [Jupyter for courses](../../computing/webinterface/jupyter-for-courses.md) app now supports creating course environments for projects.
+* [Jupyter for courses](../../supercomputing/webinterface/jupyter-for-courses.md) app now supports creating course environments for projects.
 * Added Puhti usage graphs to dashboard.
 * Added cookie policy and accessibility statement pages.
 * Some UI fixes and small bug fixes.
@@ -450,7 +620,7 @@ connecting. After this you should be able to connect to mahti.csc.fi normally.
 
 ## Puhti web interface beta updated to release 4 30.11.2021 
 
-* Can now use custom python environments for Jupyter notebooks, see [Jupyter documentation](../../computing/webinterface/jupyter.md).
+* Can now use custom python environments for Jupyter notebooks, see [Jupyter documentation](../../supercomputing/webinterface/jupyter.md).
 * Added new **Compute node shell** app that gives a persistent shell on a compute node for commands that should not be run on login nodes.
 * App cards show more information  about resource usage after job has finished (seff output)
 * Can reset interactive forms to default settings
@@ -469,7 +639,7 @@ connecting. After this you should be able to connect to mahti.csc.fi normally.
 
 ## Puhti web interface beta (release 2) is available 18.10.2021
 
-An easy-to-use web interface for Puhti is now open for beta test use at <https://www.puhti.csc.fi>. The new user interface offers an easy way for new users to use Puhti, and for experienced users it makes access to some features quicker and easier. See [web interface](../../computing/webinterface/index.md) for details
+An easy-to-use web interface for Puhti is now open for beta test use at <https://www.puhti.csc.fi>. The new user interface offers an easy way for new users to use Puhti, and for experienced users it makes access to some features quicker and easier. See [web interface](../../supercomputing/webinterface/index.md) for details
 
 ## MPICH modules no longer work 4.5.2021 
 

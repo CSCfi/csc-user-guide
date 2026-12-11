@@ -1,5 +1,7 @@
 # Dataset sources
 
+--8<-- "puhti-mahti-cleanup-notice.md"
+
 ## Overview
 
 Data are observations or measurements (unprocessed or processed) represented as
@@ -52,7 +54,7 @@ always contact the owner of the dataset in question.
 
 ## Discover research data
 
-When utilizing and re-using data collected or produced by others, the origin,
+When utilizing and reusing data collected or produced by others, the origin,
 content, location, license, restrictions of use, and other necessary
 information are needed. Search services include descriptive information
 (metadata) on research datasets. The better the description of the dataset is,
@@ -69,28 +71,27 @@ CSC also hosts or provides access to several datasets on different platforms.
 
 - [Chipster_genomes](../../apps/chipster_genomes.md) Tool to download aligner
   indexes used by the [Chipster software](https://chipster.csc.fi/index.shtml)
-  to Puhti
+  to Roihu
 - [AlphaFold databases are available on Puhti](../../apps/alphafold.md)
 
 ### Chemistry
 
 - [CSD - Cambridge Crystallographic Database](../../apps/csd.md) – organic and
   metallo-organic crystal structures and tools
-- [Molport 6M molecule database](../../support/tutorials/gpu-shape.md)
-  preprocessed for fast GPU screening with Schrödinger Shape
 
 ### Geosciences
 
-- [Open Finnish spatial datasets are available in Puhti or in Allas](spatial-data-in-csc-computing-env.md).
+- [Open Finnish spatial datasets are available in Roihu or in Allas](spatial-data-in-csc-computing-env.md).
 
 ### Language research and other digital humanities and social sciences
 
+- [The National Library of Finland open material dataset](https://digi.kansalliskirjasto.fi/collections?id=861&set_language=en) is [available on Roihu](https://urn.fi/urn:nbn:fi:lb-202311261)
 - The latest versions of
   [CLARIN PUB or ACA licensed corpora](https://www.kielipankki.fi/corpora/) are
   available unpacked on Puhti in `/appl/data/kielipankki/`
 
 ## Processing and analyzing data
 
-Read more in [CSC's Data analysis guide](../../support/tutorials/da-guide.md)
+Read more about [CSC's resources for AI and data analytics](https://research.csc.fi/sciences/ai-and-data-analytics/)
 
 [CSC's services for processing and analyzing data](https://research.csc.fi/en/service-catalog#compute)

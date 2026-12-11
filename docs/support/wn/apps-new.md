@@ -1,5 +1,168 @@
 # Applications
 
+## Avogadro2 available in the Roihu web interface, 17.11.2026
+
+[Avogadro2](../../apps/avogadro2.md) 2.0.0 is now available in the Desktop app of the Roihu web interface. Use it to build structures, to generate Gaussian and ORCA input files and to analyze results. See the [tutorial](../tutorials/avogadro2-gaussian-orca.md) for an example with Gaussian and ORCA.
+
+## r-env (R 4.6.1) now available in Roihu-GPU, 11.11.2026
+
+The R module [r-env](../../apps/r-env.md) is now available in Roihu-GPU with R version 4.6.1. Please note that due to incompatibility with the Roihu-GPU architecture, RStudio is not 
+available on the GPU side, and the R package selection is not identical to Roihu-CPU. Especially note that currently the R packages `torch` and `sf` and any packages requiring them are not yet available on Roihu-GPU due to installation issues, but we are working on including them.
+
+## Amber26 and AmberTools26, 28.10.2026
+
+[Amber](../../apps/amber.md) version 26 is now available on Roihu-CPU and
+Roihu-GPU. Additionally, AmberTools26 utilities are now provided as a
+containerized Conda environment by the `python-ambertools/26.0` module. The
+AmberTools module is loaded automatically when you load an Amber module. On
+LUMI, the same containerized AmberTools26 installation is available as the
+`ambertools/26.0` module. It is loaded automatically together with the
+`amber/24-cpu` and `amber/24-gpu` modules.
+
+## CPU versions of PyTorch and TensorFlow available on Roihu, 3.9.2026
+
+CPU editions of all installed [PyTorch](../../apps/pytorch.md) and
+[TensorFlow](../../apps/tensorflow.md) versions have been made
+available on Roihu. This is to better support interactive usage and
+hybrid workflows.
+
+## PyTorch 2.13.0 available on Roihu-GPU, 31.8.2026
+
+PyTorch 2.13.0 is now available on Roihu-GPU in the [python-pytorch
+module](../../apps/pytorch.md). It has been set to the default
+version.
+
+## R 4.6.1 in r-env, 18.8.2026
+
+R version 4.6.1 is now available in [r-env](../../apps/r-env.md) in Roihu and is set as the default version.
+
+## CSC chemistry software stack on LUMI updated, 23.3.2026
+
+The chemistry software stack maintained by CSC on LUMI
+(`/appl/local/csc/soft/chem`) has been recompiled following the recent major
+LUMI upgrade. Modules and instructions for the following software have been
+updated:
+
+* [Amber](../../apps/amber.md)
+* [CP2K](../../apps/cp2k.md)
+* [GROMACS](../../apps/gromacs.md)
+* [LAMMPS](../../apps/lammps.md)
+* [NAMD](../../apps/namd.md)
+* [PLUMED](../../apps/plumed.md)
+* [Quantum ESPRESSO](../../apps/qe.md)
+
+At the same time, certain older module versions have been deprecated. In
+general, we recommend using the most recent software versions as they tend to
+have better performance and less bugs than older releases.
+
+Please contact [CSC Service Desk](../contact.md) if you notice any issues with
+the modules.
+
+## Schrödinger Maestro 2026.1, 12.3.2026
+
+[Schrödinger Maestro](../../apps/maestro.md) version 2026.1 has been installed
+and set as the default module on Puhti and Mahti. See
+[release notes](https://www.schrodinger.com/life-science/download/release-notes/)
+for a list of new features and improvements.
+
+## Geoconda 3.14.3, 5.3.2026
+
+New version of geoconda has been added to Puhti and Mahti. In this version unusually many new Python-libraries have been added, 
+but also several (unmaintained) libraries have been removed. See [geoconda](..//../apps/geoconda.md) page for all details.
+
+## R 4.5.2 in r-env, 17.2.2026
+
+R version 4.5.2 is now available in [r-env](../../apps/r-env.md) in Puhti and Mahti and is set as the default version.
+
+## PyTorch 2.9.1 available on Puhti and Mahti, 9.1.2026
+
+PyTorch 2.9.1 is now available on Puhti and Mahti, and set as the
+default version. It includes the most recent versions of popular
+packages such as Hugging Face transformers, vLLM and FAISS. Apex was
+removed, since the library has been deprecated for a long time
+already. New libraries include litgpt, ultralytics, sahi and
+torchgeo. See our [PyTorch module documentation for more
+information](../../apps/pytorch.md#available).
+
+## CSC ArcGIS consortium for Finnish universities ends on 31.12.2025
+
+For over 20 years CSC organized an ArcGIS consortium for Finnish universities,
+providing licenses to ArcGIS software, ESRI Virtual Campus, and Finnish street
+and road datasets. The consortium and access to the licensed products ends on
+31.12.2025. From 2026 onwards, universities should buy their ESRI/ArcGIS licenses
+directly from ESRI Finland.
+
+## GROMACS 2025.4, 9.12.2025
+
+[GROMACS](../../apps/gromacs.md) 2025.4 is now available on Puhti, Mahti and LUMI.
+See [release notes](https://manual.gromacs.org/2025.4/release-notes/2025/2025.4.html)
+for a list of all new features and improvements.
+
+## AMS 2025 available on Puhti and Mahti, 27.11.2025
+
+[AMS](../../apps/ams.md) has been updated to version 2025.105 on both Mahti and Puhti
+and set as the default module. The [AMS2025 release notes](https://www.scm.com/downloads/release-notes-amsterdam-modeling-suite-2025/)
+summarize major changes and improvements.
+
+## Schrödinger Maestro 2025.4, 13.11.2025
+
+[Schrödinger Maestro](../../apps/maestro.md) version 2025.4 has been installed
+and set as the default module on Puhti and Mahti. See
+[release notes](https://www.schrodinger.com/life-science/download/release-notes/)
+for a list of new features and improvements.
+
+## HADDOCK3 available on LUMI, 12.9.2025
+
+The latest version of [HADDOCK3](../../apps/haddock3.md) suitable for
+large scale ligand/protein/antibody docking and integrative modelling
+is available on LUMI, including example batch jobs.
+
+## Python Data 3.12-25.09 now the default version, 12.9.2025
+
+A new version of [Python Data](../../apps/python-data.md)
+`python-data/3.12-25.09` has been installed, with the newest versions
+of popular data analytics packages. It has also been set as the default
+version.
+
+## GROMACS 2025.2, 13.8.2025
+
+[GROMACS](../../apps/gromacs.md) 2025.2 is now available on Puhti, Mahti and LUMI.
+See [release notes](https://manual.gromacs.org/2025.2/release-notes/2025/2025.2.html)
+for a list of all new features and improvements.
+
+## Schrödinger Maestro 2025.3, 7.8.2025
+
+[Schrödinger Maestro](../../apps/maestro.md) version 2025.3 has been installed
+and set as the default module on Puhti and Mahti. See
+[release notes](https://www.schrodinger.com/life-science/download/release-notes/)
+for a list of new features and improvements.
+
+## CP2K 2025.1 available on Puhti, Mahti and LUMI, 6.8.2025
+
+[CP2K](../../apps/cp2k.md) 2025.1 has been installed and set as the default
+module on Puhti, Mahti and LUMI. See
+[release notes](https://github.com/cp2k/cp2k/releases/tag/v2025.1)
+for a list of new features, fixes and breaking changes.
+
+## R 4.5.1 in r-env, 22.7.2025
+
+R version 4.5.1 is now available in [r-env](../../apps/r-env.md) in Puhti and Mahti and is set as the default version.
+
+## PyTorch 2.7.1 available on Puhti, Mahti and LUMI, 8.7.2025
+
+PyTorch 2.7.1 is now available on Puhti, Mahti and LUMI, and set as
+the default version. It includes the most recent versions of popular
+packages such as Hugging Face transformers, vLLM and FAISS. SGLang is
+now available for Mahti only. See our [PyTorch module documentation
+for more information](../../apps/pytorch.md#available).
+
+## Schrödinger Maestro 2025.2, 15.5.2025
+
+[Schrödinger Maestro](../../apps/maestro.md) version 2025.2 has been installed
+and set as the default module on Puhti and Mahti. See
+[release notes](https://www.schrodinger.com/life-science/download/release-notes/)
+for a list of new features and improvements.
+
 ## GROMACS 2025.1, 7.5.2025
 
 [GROMACS](../../apps/gromacs.md) 2025.1 is now available on Puhti, Mahti and LUMI.
@@ -22,7 +185,7 @@ more information](../../apps/pytorch.md#available).
 
 ## R in Mahti, 7.4.2025
 
-R is now available also on Mahti, including RStudio in the [Mahti web interface](../../computing/webinterface/index.md). The [r-env](../../apps/r-env.md) module on Mahti works similarly as r-env on Puhti and currently has R version 4.4.2. The [new small partition on Mahti](../../computing/running/batch-job-partitions.md#mahti-cpu-partitions-with-core-based-allocation) is suitable for many types of R and RStudio work, excluding the most memory intensive tasks. Users familiar with Puhti should note that on Mahti there is no separate memory reservation, and the only way to get more memory is to reserve more cores. 
+R is now available also on Mahti, including RStudio in the [Mahti web interface](../../supercomputing/webinterface/index.md). The [r-env](../../apps/r-env.md) module on Mahti works similarly as r-env on Puhti and currently has R version 4.4.2. The new small partition on Mahti is suitable for many types of R and RStudio work, excluding the most memory intensive tasks. Users familiar with Puhti should note that on Mahti there is no separate memory reservation, and the only way to get more memory is to reserve more cores. 
 
 ## Tykky 0.4.2, 27.2.2025
 
@@ -49,7 +212,7 @@ On LUMI, the 0.4.38 module fixes memory allocation instabilities that were prese
 
 ## Snakemake and Nextflow tutorials significantly improved
 
-Tutorials with major updates available for workflow tools: [Snakemake](../tutorials/snakemake-puhti.md) and [Nextflow](../tutorials/nextflow-tutorial.md). The tutorial describe different options for the installing and running the tools. Note also the new [master thesis by Antoni Gołoś comparing automated workflow approaches on supercomputers](https://urn.fi/URN:NBN:fi:aalto-202406164397).
+Tutorials with major updates available for workflow tools: [Snakemake](../../apps/snakemake.md) and [Nextflow](../../apps/nextflow.md). The tutorial describe different options for the installing and running the tools. Note also the new [master thesis by Antoni Gołoś comparing automated workflow approaches on supercomputers](https://urn.fi/URN:NBN:fi:aalto-202406164397).
 
 ## Schrödinger Maestro 2025.1, 6.2.2025
 
@@ -313,8 +476,8 @@ previously supported packages (e.g., DeepSpeed and Transformers).
 ## Snakemake, 23.2.2024
 
 An [application page for the Snakemake workflow tool](../../apps/snakemake.md)
-has been added to Docs CSC. Check it out, as well as the accompanying tutorial
-on [how to use Snakemake efficiently on Puhti](../tutorials/snakemake-puhti.md).
+has been added to Docs CSC. Check it out for details on
+[how to use Snakemake efficiently on Puhti](../../apps/snakemake.md).
 
 ## GROMACS 2024.0, 16.2.2024
 
@@ -459,11 +622,11 @@ for a list of new features and improvements.
 
 The NoMachine remote desktop service will be discontinued on 25th May 2023, at the end of the
 current licensing period. The service is superseded by web interfaces on CSC's supercomputers. The
-first of them, [Puhti web interface](../../computing/webinterface/index.md), has been liked by the
+first of them, [Puhti web interface](../../supercomputing/webinterface/index.md), has been liked by the
 researchers, the number of users is still rapidly increasing and now represents 36% of all users.
 Similar web interfaces will be opened for both Mahti and LUMI, in the near future. For replacements
 in specific use cases, please see
-[the application page for NoMachine](../../apps/nomachine.md#replacements).
+[the apps deprecation page](../../support/faq/deprecated-apps.md#nomachine).
 
 ## Gromacs and CP2K now available on LUMI, 19.4.2023
 
@@ -499,7 +662,7 @@ and Mahti. [See release notes here](https://www.turbomole.org/turbomole/release-
 ## CSC software collection on LUMI, 31.1.2023
 
 Applications pre-installed by CSC on the LUMI supercomputer can now be viewed in the
-[application list grouped by availability](../../apps/by_system.md). For a comprehensive
+[application list grouped by availability](../../apps/by_availability.md). For a comprehensive
 list of available EasyBuild recipes for personal or project-specific installations, see
 the [LUMI Software Library](https://lumi-supercomputer.github.io/LUMI-EasyBuild-docs/).
 
@@ -515,8 +678,8 @@ and Mahti. [See release notes here](https://manual.gromacs.org/2022.4/release-no
 
 ## License for Materials and Discovery Studio no longer available, 3.1.2023
 
-The national [Materials Studio](../../apps/materialsstudio.md) and
-[Discovery Studio](../../apps/discovery-studio.md) licenses provided by CSC ended at the end of 2022.
+The national [Materials Studio](../../support/faq/deprecated-apps.md#materials-studio) and
+[Discovery Studio](../../support/faq/deprecated-apps.md#discovery-studio) licenses provided by CSC ended at the end of 2022.
 Please consider using, e.g., [Maestro](../../apps/maestro.md) or [AMS](../../apps/ams.md)
 instead.
 
@@ -524,8 +687,8 @@ instead.
 
 A wrapper for HyperQueue called `sbatch-hq` has been created to enable easy and efficient
 task farming, *i.e.* high-throughput computing workflows where the intention is to run many
-similar (non-MPI parallel, independent) commands/programs. [See the HyperQueue page for more
-details](../../apps/hyperqueue.md#task-farming-with-sbatch-hq-tool).
+similar (non-MPI parallel, independent) commands/programs. See the HyperQueue page for more
+details.
 
 ## PyTorch 1.13, 9.12.2022
 
@@ -560,12 +723,12 @@ and Mahti. [See release notes here](https://manual.gromacs.org/2022.3/release-no
 
 Users can now install software on CSC supercomputers using the Spack package
 manager. [See here for a short tutorial on how to use the user Spack module at
-CSC](../tutorials/user-spack.md).
+CSC](../tutorials/roihu-user-spack.md).
 
 ## Installing packages from Bioconda using Tykky, 10.10.2022
 
 A [new tutorial](../tutorials/bioconda-tutorial.md) on how to install packages from the Bioconda
-channel using the [Tykky container wrapper tool](../../computing/containers/tykky.md) has been
+channel using the [Tykky container wrapper tool](../../supercomputing/containers/tykky.md) has been
 published. This tutorial outlines the recommended way to install software packages related to
 bioinformatics and biomedical research. Note that CSC has deprecated the *direct* (non-containerized)
 usage of Conda installations on our supercomputers due to file system performance issues.
@@ -596,8 +759,8 @@ modifications to the `r-env` module setup, older R versions are currently unavai
 
 ## Discovery Studio and Material Studio license discontinued in 2023, 25.8.2022
 
-CSC has been providing a national academic license for [Discovery Studio](../../apps/discovery-studio.md)
-and [Materials Studio](../../apps/materialsstudio.md). Due to small usage and the availability of
+CSC has been providing a national academic license for [Discovery Studio](../../support/faq/deprecated-apps.md#discovery-studio)
+and [Materials Studio](../../support/faq/deprecated-apps.md#materials-studio). Due to small usage and the availability of
 overlapping tools ([Maestro](../../apps/maestro.md)), the license will not be continued after this
 year. This means that in 2023 these molecular modeling tools can't be used any more at CSC nor on
 users' own computers. Please contact [Service Desk](../contact.md) if you need help in moving your
@@ -621,7 +784,7 @@ expected.
 ## Python Data 3.9-3 and RAPIDS 22.04, 5.5.2022
 
 New versions of [Python Data](../../apps/python-data.md) and
-[RAPIDS](../../apps/rapids.md) are now available on both Puhti and Mahti. The
+RAPIDS are now available on both Puhti and Mahti. The
 default versions have been changed to these new versions.
 
 ## CP2K 9.1 linked to Gromacs 2022, 19.4.2022
@@ -648,7 +811,7 @@ performant filesystem for all users.
 
 ## Tykky 0.2.2, 31.3.2022
 
-[Tykky](../../computing/containers/tykky.md), a brand new tool for wrapping Conda/pip environments
+[Tykky](../../supercomputing/containers/tykky.md), a brand new tool for wrapping Conda/pip environments
 inside a Singularity container, has been released. Containerization will considerably improve
 startup times and decrease IO load with less files on the shared parallel filesystem. We recommend
 wrapping all existing Conda environments within containers using Tykky as the [direct usage of

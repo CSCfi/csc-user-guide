@@ -7,14 +7,14 @@ process and `sd-backup` commands that provide a way for SD Users to back up thei
 ## Installation 
 
 The tools for running backup process are not by default installed in SD Desktop Virtual Machines. Thus, the first step is that the 
-manager installs the **SD Backup tool** package using the [SD Software installer](../../sensitive-data/sd-desktop-software.md#customisation-via-sd-software-installer)
+manager installs the **SD Backup tool** package using the [SD Software installer](../../sensitive-data/sd-desktop-software.md/#add-software-provided-by-csc-via-sd-software-installer)
 
 Log in to your SD Desktop and open **Data Gateway**. If the software installation help tools are enabled for your project, then you should have folder: 
 `tools-for-sd-desktop` included in the directory that Data Gateway created (in `Projects/SD-Connect/your-project-name`). If you don't find `tools-for-sd-desktop` 
 directory through Data Gateway **send a request to [CSC Service Desk](../../../support/contact.md)**. In the request, indicate that you wish that the SD Desktop software installation help tools would 
 be made available for your project. You must also include to the message the **Project identifier string** of your project.
-You can check this random string for example in the [SD Connect service](https://sd-connect.csc.fi). There you find the 
-Project Identifier in the **User information** view.
+You can check this random string for example by logging in to [SD Connect service](https://sd-connect.csc.fi). There you can copy the 
+Project Identifier by selecting **Copy Share ID** button next to your CSC project number.
 
 Open `tools-for-sd-desktop` folder and from there, drag/copy file `sd-installer.desktop` to your desktop.
 
@@ -25,7 +25,7 @@ Open `tools-for-sd-desktop` folder and from there, drag/copy file `sd-installer.
 Double-click the copy of `sd-installer.desktop` to start the software installation tool. Use this tool to install _SD Backup_ tool
 to your SD Desktop virtual machine if you have not yet done so. 
 
-## Project Mangers Starts backup server
+## Project Manager Starts backup server
 
 When the SD Backup tool is installed, the Project Manager should start a new terminal session and there start a virtual terminal session with command:
 
@@ -36,15 +36,15 @@ screen
 and then launch the backup process with command:
 
 ```text
-sd-backup-server.sh
+backup-server.sh
 ```
 
-When launched, `sd-backup-server.sh` asks for the CSC password of the Project Manager.
+When launched, `backup-server.sh` asks for the CSC password of the Project Manager.
 
 After that the project manager can leave the virtual session running in background by pressing:
 `Ctrl+a+d`.
 
-This way the `sd-backup-server.sh` command remains active in the virtual terminal session even when the connection to SD Desktop is closed.
+This way the `backup-server.sh` command remains active in the virtual terminal session even when the connection to SD Desktop is closed.
 
 The actual server process is very simple. It checks the content of the backup directory once in a minute and moves the contents of this directory 
 to a bucket in SD Connect. The data is encrypted with CSC public key so that the backups can be used only in SD Desktop environment.
@@ -73,7 +73,7 @@ In SD Connect a timestamp is added to the file name in order to make the file na
 created. This file contains information about the user who requested the backup, original host and location of the file. If backup is done for 
 a directory, then the content of the directory is stored as one tar-archive file and the metadata file will contain list of the backed-up files. 
  
-For example, for a file called `my_data.csv` that locates in SD Desktop virtual machine called `secserver-1683868755`, a backup command:
+For example, for a file called `my_data.csv` located in SD Desktop virtual machine called `secserver-1683868755`, a backup command:
 
 ```text
 sd-backup  my_data.csv

@@ -1,30 +1,41 @@
 # Sensitive Data (SD) services for research: user guide
 
-Welcome to the user guide for CSC's Sensitive Data (SD) services. Use the left menu (if menu is not visible, try zooming out in your browser), search bar or [table of contents](sd-services-toc.md) to find topics quickly. 
+<div class="grid cards" markdown>
 
-- [Quick links to key topics :material-arrow-down:](#quick-links-to-key-topics)
-- [Links to services :material-arrow-down:](#links-to-services)
-- [Service Breaks :material-arrow-down:](#service-breaks)
-- [Support :material-arrow-down:](#support)
-- [Table of contents of user guide :material-arrow-right:](sd-services-toc.md)
+- :material-alert:{ .lg .middle } **Note**
+  { .warning-card }
+
+    New versions of SD Connect and SD Desktop are available from Monday, September 28. This introduces significant improvements, but also includes changes that are not compatible with the previous version of the service. Here you can find [guidance and support](major-upgrade.md).
+  
+</div>
 
 
-### Quick links to key topics
+Welcome to the user guides for CSC's Sensitive Data (SD) services. Each guide provides step-by-step instructions and video tutorials. Use the left menu (if menu is not visible, try zooming out in your browser), search bar or [table of contents](sd-services-toc.md) to find topics quickly. 
 
-<div class="grid cards csc-quick-links" markdown>
+<iframe width="280" height="155" srcdoc="https://www.youtube.com/embed/m5BK6UdWbNg" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-- #### Store and analyse research data
+
+### Quick links to user guides
+
+
+
+
+<div class="grid cards docs-quick-links docs-quick-links--compact" markdown>
+
+- #### Research data: store and analyse
 
     ---
 
-    [Start here: Accessing Sensitive Data services :material-arrow-right:](sd-access.md)
+    [Start here: create an account and a CSC project academic type](sd-store-and-analyze-research-data.md)
+
+    [Resource planning for your CSC project](sd-billing-units.md)
 
     [Store with SD Connect :material-arrow-right:](sd_connect.md)
 
     [Analyse with SD Desktop :material-arrow-right:](sd_desktop.md)
 
 
-- #### Publish and reuse research data
+- #### Research data: publish and reuse 
 
     ---
 
@@ -37,43 +48,20 @@ Welcome to the user guide for CSC's Sensitive Data (SD) services. Use the left m
 
     ---
 
-    [Start here with **Findata permit** :material-arrow-right:](findata-permit.md)
+    [Start here: Accessing secondary use health and social data :material-arrow-right:](secondarydata-access.md)
 
-    [Start here with **Public Register permit** :material-arrow-right:](single-register-permit.md)
+    [Create an account and a secondary use project :material-arrow-right:](sd-use-case-secondary-use-project.md)
 
-    [Analyse with SD Desktop for secondary use :material-arrow-right:](sd-desktop-audited.md)
-
-    [Submit secondary use data :material-arrow-right:](single-register-submission.md)
-
-
-- #### Additional Resources
-
-    ---
-
-    [What's new with Sensitive Data services :material-arrow-right:](../../support/wn/data-new.md)
-
-    [Frequently Asked Questions (FAQ) :material-arrow-right:](../../support/faq/index.md)
-
-    [Useful terminology :material-arrow-right:](sd-terminology.md)
-
-    [SD Services homepage on _research.csc.fi_ website :material-open-in-new:](https://research.csc.fi/sensitive-data-services-for-research/){ target=_blank }
+    [Start here to transfer data for secondary use as a Data Controller :material-arrow-right:](sd-use-case-secondary-use-data-controller.md)
 
 </div>
 
+!!! Note
+    **The guides are structured based on the type of data involved in your research and the legal grounds for its processing**. Start by identifying the type of confidential or sensitive data your research       involves, whether it is: **research data** (e.g. consented data collected for scientific studies) or **health and social data for secondary use** (e.g. register data provided by the Finnish Social and        Health Data Permit Authority, Findata, or a public register). This will also determine the appropriate CSC project type used to access the services and the access rights for project members.
 
-### Links to services
+### Quick access webpage to SD Services
 
-<div class="grid csc-quick-links csc-quick-links--portals" markdown>
-
-[Create and manage CSC account with MyCSC :material-open-in-new:](https://my.csc.fi/){ .md-button title="MyCSC user portal" target=_blank }
-
-[Store and share with SD Connect :material-open-in-new:](https://sd-connect.csc.fi/){ .md-button title="Sensitive Data (SD) Connect" target=_blank }
-
-[Analyse with SD Desktop :material-open-in-new:](https://sd-desktop.csc.fi){ .md-button title="Sensitive Data (SD) Desktop" target=_blank }
-
-[Reuse with SD Apply :material-open-in-new:](https://sd-apply.csc.fi/){ .md-button title="Sensitive Data (SD) Apply" target=_blank }
-
-</div>
+For convenient access to SD services, visit and bookmark the [Quick access webpage](https://research.csc.fi/sensitive-data/sensitive-data-sd-services-for-research/links-to-services/). This external page provides a centralized list that allows you to easily reach the services you need.
 
 
 ### Service breaks
@@ -88,3 +76,7 @@ Welcome to the user guide for CSC's Sensitive Data (SD) services. Use the left m
        - [Contact us](../../support/contact.md), subject: *Sensitive Data services*
        - Join the [CSC Research User Support Coffee - Every Wednesday at 14:00](https://ssl.eventilla.com/usersupportcoffee){ target="_blank" }.
        - We offer on demand training and online meetings to guide you step by step when setting up a project or accessing the service for the first time.
+!!! Note
+    When contacting our team, please **do not include sensitive or confidential information, or any personal data that should not be shared** in your message. Before sending screenshots or other attachments, please review them carefully to ensure they do not contain such information. 
+
+Sensitive Data (SD) Services - [Cookie policy](sd-cookie-policy.md)

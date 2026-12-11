@@ -6,7 +6,7 @@ speech translation, and language identification.
 
 * [Whisper home page](https://github.com/openai/whisper)
 
-Whisper can be installed to a SD Desktop virtual machine with [SD Software installer](../../sensitive-data/sd-desktop-software.md#customisation-via-sd-software-installer).
+Whisper can be installed to a SD Desktop virtual machine with [SD Software installer](../../sensitive-data/sd-desktop-software.md/#add-software-provided-by-csc-via-sd-software-installer).
 
 The version provided for SD Desktop is based on [Faster-Whisper-XXL](https://github.com/Purfview/whisper-standalone-win).
 

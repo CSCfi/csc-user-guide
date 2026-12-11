@@ -27,37 +27,35 @@ online course.
 
 ## Which system should I use?
 
-### Puhti
+### Roihu
 
 New users are recommended to start working on the
-[Puhti supercomputer](../../computing/available-systems.md#puhti).
-Compared to Mahti, it has much more
-[pre-installed software](../../apps/by_system.md#puhti), more GPU nodes, and
-typically more available memory per CPU core. Additionally, GPU nodes and some
-CPU nodes on Puhti have
-[fast local NVMe storage](../../computing/disk.md#temporary-local-disk-areas).
+[Roihu supercomputer](../../supercomputing/available-systems.md#roihu). Roihu is
+CSC's next-generation supercomputer offering enhanced performance and
+capabilities.
 
-### Mahti
+Roihu has two distinct partitions, **Roihu-CPU** and **Roihu-GPU**, for
+CPU-only and GPU workloads. The two partitions have separate login nodes and
+software stacks.
 
-If you know that your computations are highly parallelizable, you should
-consider running them on the
-[Mahti supercomputer](../../computing/available-systems.md#mahti).
-Compared to Puhti, Mahti has many more CPU nodes and cores per node. Mahti is
-intended for computations that are able to effectively utilize at least an
-entire CPU node.
+If you are new to CSC supercomputing, we recommend starting with
+the [CSC Computing Environment self-learning course](https://csc.fi/en/training-calendar/csc-computing-environment-self-learning/).
+It provides an introduction to CSC's computing services and the
+basics of working in an HPC environment.
+The [course materials](https://csc-training.github.io/csc-env-eff/)
+are also available without registration.
 
-Additionally, while Mahti has fewer GPU nodes than Puhti, the A100 GPUs on Mahti
-are considerably more powerful than the V100 GPUs on Puhti, which makes Mahti
-also suitable for demanding [machine learning](ml-guide.md) applications.
-In contrast to Puhti, only the GPU nodes on Mahti have fast local NVMe storage
-available.
+If you are already familiar with CSC supercomputers and want to start working on Roihu, you can go directly to the [Getting started with Roihu](./roihu.md) guide.
+
+* [Learn more about Roihu here!](../../supercomputing/systems-roihu.md)
+* [Getting started with Roihu](./roihu.md)
 
 ### LUMI
 
-The [LUMI supercomputer](../../computing/available-systems.md#lumi)
+The [LUMI supercomputer](../../supercomputing/available-systems.md#lumi)
 is one of the fastest in the world. It is intended primarily
 for running computations that benefit from the large amount of high-performance
-GPUs in its LUMI-G hardware partition. Whereas the GPUs on Puhti and Mahti are
+GPUs in its LUMI-G hardware partition. Whereas the GPUs on Roihu are
 manufactured by Nvidia, the LUMI GPUs are made by AMD, so make sure that your
 GPU applications are able to run on AMD GPUs. LUMI has
 [its own documentation pages](https://docs.lumi-supercomputer.eu/).
@@ -69,7 +67,7 @@ GPU applications are able to run on AMD GPUs. LUMI has
     not the only one using them*. On your personal workstation, you have, in
     principle, immediate access to resources. On a supercomputer, which is a shared
     system, you must typically queue for them, since their demand tends to be higher
-    than their supply. See our [usage policy](../../computing/usage-policy.md)
+    than their supply. See our [usage policy](../../supercomputing/usage-policy.md)
     for more information.
 
     It is also worth keeping in mind that running your computations on a
@@ -82,29 +80,29 @@ GPU applications are able to run on AMD GPUs. LUMI has
     pre-installed software and licenses are other factors which may make using
     CSC supercomputers attractive for you.
 
+
 ## How to access CSC supercomputers?
 
 ### Web interface
 
-Puhti, Mahti and LUMI each have
-[their own web interface](../../computing/webinterface/index.md), which allows
+Roihu and LUMI both have
+[their own web interface](../../supercomputing/webinterface/index.md), which allows
 interacting with the supercomputer through a web browser. The web interface is a
 good choice for interactive computing, such as analyzing, exploring and
 visualizing data. For this purpose, the web interface features multiple
 interactive applications, like
-[Visual Studio Code](../../computing/webinterface/vscode.md),
-[Jupyter](../../computing/webinterface/jupyter.md) and
-[RStudio](../../computing/webinterface/rstudio.md). In addition, it provides a
-[desktop environment](../../computing/webinterface/desktop.md) featuring
+[Visual Studio Code](../../supercomputing/webinterface/vscode.md),
+[Jupyter](../../supercomputing/webinterface/jupyter.md) and
+[RStudio](../../supercomputing/webinterface/rstudio.md). In addition, it provides a
+[desktop environment](../../supercomputing/webinterface/desktop.md) featuring
 software with graphical user interfaces (GUIs), as well as an
-[accelerated visualization app](../../computing/webinterface/accelerated-visualization.md)
+[accelerated visualization app](../../supercomputing/webinterface/accelerated-visualization.md)
 for GPU-accelerated visualization and rendering. For demanding computation,
 like running full-scale simulations or training neural networks, you should use
 the command-line interface, since it allows you to access more resources and
 schedule your jobs.
 
-- [Puhti web interface](https://www.puhti.csc.fi)
-- [Mahti web interface](https://www.mahti.csc.fi)
+- [Roihu web interface](https://www.roihu.csc.fi)
 - [LUMI web interface](https://www.lumi.csc.fi)
 
 ### Command-line interface
@@ -120,11 +118,11 @@ interface to interact directly with the supercomputer's
 seem archaic, it is truly powerful once you get used to it.
 
 The CLI allows you to
-[submit your computations as batch jobs](../../computing/running/getting-started.md)
-to the SLURM job scheduler, which runs them as soon as the requested resources
+[submit your computations as batch jobs](../../supercomputing/running/index.md)
+to the Slurm job scheduler, which runs them as soon as the requested resources
 are available. Importantly, the batch job system ensures that your jobs are run
-on the *compute nodes* opposed to the *login nodes*,
-which are [**not** intended for heavy computing](../../computing/usage-policy.md).
+on the *compute nodes* as opposed to the *login nodes*,
+which are [**not** intended for heavy computing](../../supercomputing/usage-policy.md).
 Another benefit of batch jobs is that running computations does not necessitate
 being tied to your workstation. While setting up this automation can require
 some more planning on your part, in the long run it makes your work more
@@ -132,9 +130,9 @@ efficient as well as more reproducible both to yourself and other parties, such
 as reviewers and collaborators.
 
 You can access the command-line interface either by
-using the [shell applications](../../computing/webinterface/shell.md)
+using the [shell applications](../../supercomputing/webinterface/shell.md)
 featured in the web interfaces or by
-[using an SSH client on your own workstation](../../computing/connecting/index.md#using-an-ssh-client).
+[using an SSH client on your own workstation](../../supercomputing/connecting/index.md#using-an-ssh-client).
 
 !!! note "Connecting with SSH"
     Please note that connecting to CSC supercomputers from the command-line
@@ -143,22 +141,24 @@ featured in the web interfaces or by
     adding your public key to a supercomputer is a much more secure way of
     authenticating than traditional passwords or manually managed SSH keys.
 
-    [Read the detailed instructions on setting up and using SSH keys](../../computing/connecting/ssh-keys.md).
+    Roihu additionally requires that you sign your public key in MyCSC to
+    obtain an SSH certificate, which is valid for 24 hours.
+    [Read how to sign your public key](../../supercomputing/connecting/ssh-keys.md#signing-public-key).
+
+    [Read the detailed instructions on setting up and using SSH keys](../../supercomputing/connecting/ssh-keys.md).
 
 ## How to work with software and data?
 
 ### Software
 
 A variety of useful [scientific computing software](../../apps/index.md) is
-available on CSC supercomputers. Puhti is especially distinguished in this
-regard, having over a hundred pre-installed programs. Our application pages
-include batch job script examples and guidelines for running the software
-efficiently on CSC supercomputers. We highly recommend using them as a
-starting point!
+available on CSC supercomputers. Software availability varies between systems
+and between the Roihu-CPU and Roihu-GPU partitions, so check the application
+pages and module availability on the system you plan to use.
 
-CSC supercomputers use [environment modules](../../computing/modules.md) for
+Both Roihu and LUMI use [environment modules](../../supercomputing/modules.md) for
 managing software environments. These modules cover everything from
-[compilers](../../computing/installing.md#compiling) and
+[compilers](../../supercomputing/installing.md#compiling) and
 [programming languages](../../apps/by_discipline.md#mathematics-and-statistics)
 to workflow utilities like
 [Nextflow](../../apps/nextflow.md) and [Snakemake](../../apps/snakemake.md).
@@ -171,13 +171,13 @@ While the pre-installed software covers a wide variety of use cases, it is also
 possible to install your own applications on CSC supercomputers. The process
 often differs from carrying out installations on your own computer, so make
 sure to familiarize yourself with our
-[installation instructions](../../computing/installing.md). For compiling HPC
+[installation instructions](../../supercomputing/installing.md). For compiling HPC
 applications we have various
-[compilers](../../computing/installing.md#compiling),
-[high-performance libraries](../../computing/hpc-libraries.md) and other
+[compilers](../../supercomputing/installing.md#compiling),
+[high-performance libraries](../../supercomputing/hpc-libraries.md) and other
 utilities available to facilitate this. Note that some installations, such as
 complex Python environments, benefit from
-[containerization](../../computing/containers/overview.md).
+[containerization](../../supercomputing/containers/index.md).
 
 You may also wish to develop your own scripts and programs instead of using existing
 software. It is most efficient to start writing and testing your code on your
@@ -189,7 +189,7 @@ using specific resources like GPUs.
 !!! note "Checking availability"
 
     If you have a piece of scientific software in mind, it is quite probable
-    that we have it installed on Puhti. Besides browsing Docs CSC, you can search
+    that we have it installed on Roihu. Besides browsing Docs CSC, you can search
     for software on the command-line using the command
     `module spider <search-pattern>`. Most often the name of the software module
     is simply the name of the software itself, and even if your search pattern
@@ -198,26 +198,33 @@ using specific resources like GPUs.
 
 ### Data storage
 
-CSC supercomputers provide distinct [disk areas](../../computing/disk.md) for
+Roihu provides distinct [disk areas](../../supercomputing/disk.md) for
 different data storage purposes. The *project-based* shared storage can be found
 under `/scratch/<project>`. This folder is shared by *all users* in a project
-and has a default quota of 1 TB.
+and has a default quota of 250 GB on Roihu.
 
 Please note that the **scratch disk is not meant for long-term data storage**
-and, on Puhti, files that have not been used for 180 days (scratch quota less than 5 TiB)
-or 90 days (scratch quota 5 TiB or more) will be automatically removed. We recommend the
-[Allas object storage service](../../data/Allas/introduction.md) for storing
-research data that is not actively used on the supercomputers. See
-[guidelines for managing data on Puhti and Mahti scratch disks](clean-up-data.md)
+and, on Roihu, files that have not been used for 180 days will be automatically removed.
+We recommend the [Allas object storage service](../../data/Allas/introduction.md)
+for storing research data that is not actively used on the supercomputers. See
+[guidelines for managing data on supercomputer scratch disks](clean-up-data.md)
 for more information. Also note that sensitive data must not be processed or
 stored on CSC supercomputers. For this purpose we have separate
 [sensitive data services](../../data/sensitive-data/index.md).
 
 CSC supercomputers also have a persistent project-based storage with a default
-quota of 50 GB. It is located under  
+quota of 15 GB on Roihu. It is located under  
 `/projappl/<project>` and recommended, for example, for custom software
-installations. Additionally, each user can store up to 10 GB of data in their
+installations. Additionally, each user can store up to 15 GB of data in their
 personal home directory (`$HOME`).
+
+If you need to host datasets that are shared by multiple projects, you can
+apply for a separate *dataset project* on Roihu. This gives you access to a
+`dataset` directory under `/dataset/<project>`, which is a project-specific
+storage area intended for sharing data between multiple computational projects
+on the system.
+
+See details about [dataset projects and the dataset disk area](../../supercomputing/disk.md#dataset-directory).
 
 [Moving data](../../data/moving/index.md) between a supercomputer and a local
 workstation is easy using the
@@ -246,26 +253,26 @@ at CSC.
       [adding members to an existing one](../../accounts/how-to-add-members-to-project.md)
     - [Adding service access for a project](../../accounts/how-to-add-service-access-for-project.md)
     - [Billing](../../accounts/billing.md) and
-      [applying for billing units](../../accounts/how-to-apply-for-billing-units.md)
+      [applying for Billing Units](../../accounts/how-to-apply-for-billing-units.md)
     - [Changing your password](../../accounts/how-to-change-password.md)
     - [MyCSC customer portal](https://my.csc.fi)
 
-=== "Computing"
-    - [Overview](../../computing/index.md)
-    - [Usage policy](../../computing/usage-policy.md)
-    - [Connecting to supercomputers](../../computing/connecting/index.md)
-    - [Running batch jobs](../../computing/running/getting-started.md) and
-      [available batch job partitions](../../computing/running/batch-job-partitions.md)
+=== "Supercomputing"
+    - [Overview](../../supercomputing/index.md)
+    - [Usage policy](../../supercomputing/usage-policy.md)
+    - [Connecting to supercomputers](../../supercomputing/connecting/index.md)
+    - [Running batch jobs](../../supercomputing/running/index.md) and
+      [available batch job partitions](../../supercomputing/running/batch-job-partitions.md)
     - [Pre-installed applications](../../apps/index.md) and
-      [how to install custom software](../../computing/installing.md)
+      [how to install custom software](../../supercomputing/installing.md)
     - [LUMI user guide](https://docs.lumi-supercomputer.eu/)
 
 === "Training materials and tutorials"
     - [*CSC Computing Environment* course materials](https://csc-training.github.io/csc-env-eff/)
     - [Linux basics tutorial](../tutorials/env-guide/index.md)
-    - [Machine learning guide](ml-guide.md)
+    - [Machine learning guide](ml-guide/index.md)
     - [Using Python on CSC supercomputers](python-usage-guide.md)
-    - [Managing data on Puhti and Mahti scratch disks](clean-up-data.md)
+    - [Managing data on scratch disks](clean-up-data.md)
     - Other [tutorials](index.md) and
       [training materials](../training-material/index.md)
 

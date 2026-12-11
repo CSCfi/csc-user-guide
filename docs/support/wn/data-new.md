@@ -1,15 +1,76 @@
 # Data management
 
 
+
+## SD Connect and SD Desktop, 11.2026
+
+- Service improvements and bug fixes, see the release notes for details: [SD Connect](../../data/sensitive-data/releases-sd-connect.md) and [SD Desktop](../../data/sensitive-data/releases-sd-desktop.md). 
+
+- Updated SD Desktop computing options, including new Big Memory and GPU virtual desktop options available [upon request](../../data/sensitive-data/sd-desktop-create.md).
+
+
+
+─────────────────────────────────────────────────────────────
+
+
+## SD Connect and SD Desktop major service upgrade, 09.2026
+
+A new version of SD Connect and SD Desktop is now available. The upgrade introduces significant improvements, but some changes require users to take action to continue using certain features.
+
+Please review the following [information and guides](../../data/sensitive-data/major-upgrade.md). 
+
+
+─────────────────────────────────────────────────────────────
+
+
+
+
+## Sensitive Data (SD) Desktop service: billing changes and export process update, 05.2026
+
+### Billing Units for external volumes: applies to all CSC project types (Academic & Secondary Use) with SD desktop service enabled
+
+Starting June 3, 2026, SD Desktop external volumes will begin consuming Cloud Billing Units from your CSC project. Please ensure you have sufficient Billing Units for the next 5–6 months.
+### Changes to data export: apply only to Secondary Use CSC projects type with SD Desktop service enabled 
+
+The process for exporting results from SD Desktop within Secondary Use projects has changed as of May 1, 2026. Amendments to the Secondary Use Act that took effect on May 1, 2026, have changed Findata Authority’s approach to ensuring the anonymity of exported results. Findata has adopted a risk-based assessment model, and the [SD Desktop export process has been updated accordingly](../../data/sensitive-data/sd-desktop-secondary-export.md).
+
+**What this means in practice**: CSC no longer submits results to Findata for scrutiny on behalf of researchers
+
+**Researchers must**: Complete a risk-based assessment on Findata’s website before exporting results. Notify Findata of all results to be exported. Findata may request results for scrutiny if there is a high risk of identifying individuals.
+
+
+## The Kaivos database service has been decommissioned, 2.1.2026
+
+The Kaivos database service has been decommissioned. The service is replaced by
+Pukki DBaaS. Instructions related to the use of Pukki can be found in the
+[Pukki user guide](../../cloud/dbaas/index.md).
+
+## Sensitive Data (SD) Desktop: Data gateway error workaround, 7.11.2025
+
+The Data Gateway application can no longer be opened on all virtual desktops created before November 5, 2025 and shows the error: "Initializing Data Gateway failed." A one time workaround is available and must be applied by each virtual desktop user.
+
+## The Kaivos database service will be decommissioned by the end of the year 2025
+
+The Kaivos database service will be
+decommissioned by the end of the year 2025. The Kaivos database service is no
+longer available to new users. The service will be replaced by Pukki database
+service. Instructions related to the use of Pukki database service can be
+found in the [Pukki user guide](../../cloud/dbaas/index.md).
+
+## Sensitive Data (SD) Desktop export problem: quick workaround, 18.8.2025
+
+Virtual desktops created before August 2025 display an incorrect error that blocks data export via the Data Gateway application and programmatically, even when accessed by the CSC Project Manager.  
+To resolve this issue, a one time workaround is available. It must be applied per virtual desktop, either via graphical interfaces (Data Gateway and SD Tool Installer) or programmatically.
+
 ## Sensitive Data (SD) Connect: new command line tools for automated key management, 02.2025
 
 We are excited to announce that, starting February 2025, new command line tools are available for automated key management with SD Connect. These tools allow you to upload and download files (using a-commands) and manage encryption keys automatically (using lock-unlock commands). After encrypting and uploading data programmatically, you can access it via the SD Connect user interface or SD Desktop. Please note that these tools require coding skills. A step-by-step guide is provided below to help you get started.
 
 Important: files uploaded programmratically before February 2025 were manually encrypted with your encryption key and will require manual decryption after download.
 
-Contiure reading: [user guide](../../data/sensitive-data/sd-connect-command-line-interface.md)
+Continue reading: [user guide](../../data/sensitive-data/sd-connect-command-line-interface.md)
 
-For questions, support or traning, don't hesitate to conact us at servicedesk@csc.fi (subject: SD Connect)
+For questions, support or training, don't hesitate to contact us at servicedesk@csc.fi (subject: SD Connect)
 
 
 ## SD Desktop, upgrade Heavy Computation option, 15.01.2025
@@ -24,7 +85,7 @@ We have updated the Heavy Computation virtual desktop option with the following 
 
 - Identifier: hpc.6.28 core (previously 5.32)
 
-- Cost: 65 billing units/hour (previously 52)
+- Cost: 65 Billing Units/hour (previously 52)
 
 This change only affects new virtual desktops created after January 15. 
 
@@ -61,6 +122,27 @@ On Monday October 7 SD Connect service has been upgraded. Please note, this upgr
 * If you have any questions or need assistance, please [contact CSC Service Desk](../contact.md) (subject: Sensitive Data).
 * Join us every Wednesday for the CSC Research Support Coffee session at 14:00 Finnish time for questions and support: [Zoom Link](https://cscfi.zoom.us/j/65059161807#success). For more information, visit our [training calendar](https://csc.fi/en/training-calendar/csc-research-support-coffee-every-wednesday-at-1400-finnish-time-2-2/).
 
+### SD Connect Downloading via Firefox: troubleshooting
+
+Firefox is a supported browser; however you might encounter issues where the download does not start.
+
+If this is your first time using the service, or if you have cleared your browser history and cookies, a pop-up may appear asking you to accept cookies. This pop-up only appears when you click on Download and may not be immediately visible, as it appears on the top bar of the browser. Please click Accept to enable the download to start." 
+
+If you have used the service before, but the download suddenly no longer starts, follow these steps (this process only needs to be done once):
+
+1. In your browser, click **Tools** > **Browser Tools** > **Web Developer Tools** (or on your keyboard press F12 for Windows or Fn+F12 on your Mac).
+2. A new window will open at the bottom of your browser. Click **Application** tab.
+3. Next to **Service Worker**, click **Unregister**.
+4. You can close **Web Developer Tools** window.
+5. Refresh your browser and download files.
+
+
+
+![SD Connect download via Firefox](https://a3s.fi/docs-files/sensitive-data/SD_Connect/SD_Connect_FirefoxDownload.png)
+
+![SD Connect download via Firefox](https://a3s.fi/docs-files/sensitive-data/SD_Connect/SD_Connect_FirefoxDownload2.png)
+
+
 ## SD Desktop: CentOS 7 will no longer be supported after June 2024
 
 We are implementing a security update for our virtual desktop operating system. As part of this update, the old operating system known as Linux CentOS 7 will no longer be supported after June 2024. Instead, we'll be transitioning exclusively to an operating system called Ubuntu for our virtual desktops.
@@ -85,11 +167,11 @@ User guide is available [here](../../data/sensitive-data/sd_connect.md)
 
 As of September 6, 2023, we have introduced two significant changes to our service usage according to CSC's data retention policies, which are currently in effect:
 
-* Billing Unit consumption: when all billing units allocated to a CSC project have been consumed, access to the SD Desktop service will be restricted, and virtual desktops associated with the project will be automatically paused. This means that users will temporarily lose access to the SD Desktop service until additional billing units are allocated to the project.
+* Billing Unit consumption: when all Billing Units allocated to a CSC project have been consumed, access to the SD Desktop service will be restricted, and virtual desktops associated with the project will be automatically paused. This means that users will temporarily lose access to the SD Desktop service until additional Billing Units are allocated to the project.
 
 * CSC Project closure: content stored within the SD Desktop and SD Connect services is subject to permanent deletion 90 days after the closure of a CSC project. **It is important to note that once data is deleted, it cannot be restored.**
 
-To ensure that you are well-informed about these changes and your account status,  all project members will receive email notifications when billing units have been consumed and when a  CSC project is scheduled for closure.
+To ensure that you are well-informed about these changes and your account status,  all project members will receive email notifications when Billing Units have been consumed and when a  CSC project is scheduled for closure.
 
 ## SD Desktop: Ubuntu OS now available, 8.9.2023
 

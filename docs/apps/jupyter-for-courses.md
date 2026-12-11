@@ -1,9 +1,15 @@
 ---
 tags:
   - Free
-system:
-  - www-mahti
-  - www-puhti
+catalog:
+  name: Jupyter for courses
+  description: A version of the Jupyter app for course environments
+  license_type: Free
+  disciplines:
+    - Miscellaneous
+  available_on:
+    - web_interfaces:
+        - Roihu
 ---
 
 # Jupyter for courses
@@ -20,14 +26,13 @@ Free
 
 Jupyter for courses is available as an interactive application via the web interface for
 
-  - Mahti
-  - Puhti
+  - Roihu
 
 
 ## More information
 
-More information on Jupyter for courses, interactive applications, and the web interfaces for courses can be found under the [Computing section](../computing/index.md):
+More information on Jupyter for courses, interactive applications, and the web interfaces for courses can be found under the [Supercomputing section](../supercomputing/index.md):
 
-  - [Jupyter for courses](../computing/webinterface/jupyter-for-courses.md)
-  - [Interactive applications](../computing/webinterface/apps.md)
-  - [Web interfaces](../computing/webinterface/index.md)
+  - [Jupyter for courses](../supercomputing/webinterface/jupyter-for-courses.md)
+  - [Interactive applications](../supercomputing/webinterface/apps.md)
+  - [Web interfaces](../supercomputing/webinterface/index.md)

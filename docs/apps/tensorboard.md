@@ -1,10 +1,17 @@
 ---
 tags:
   - Free
-system:
-  - www-mahti
-  - www-puhti
-  - www-lumi
+catalog:
+  name: TensorBoard
+  description: The visualization toolkit for TensorFlow
+  license_type: Free
+  disciplines:
+    - Miscellaneous
+  available_on:
+    - web_interfaces:
+        - LUMI
+        - Roihu
+    - LUMI
 ---
 
 # TensorBoard
@@ -20,15 +27,14 @@ Free
 TensorBoard is available as an interactive application via the web interface
 for
 
-- Mahti
-- Puhti
+- Roihu
 - LUMI
 
 ## More information
 
 More information on TensorBoard, interactive applications, and the web
-interfaces can be found under the [Computing section](../computing/index.md):
+interfaces can be found under the [Supercomputing section](../supercomputing/index.md):
 
-- [TensorBoard](../computing/webinterface/tensorboard.md)
-- [Interactive applications](../computing/webinterface/apps.md)
-- [Web interfaces](../computing/webinterface/index.md)
+- [TensorBoard](../supercomputing/webinterface/tensorboard.md)
+- [Interactive applications](../supercomputing/webinterface/apps.md)
+- [Web interfaces](../supercomputing/webinterface/index.md)

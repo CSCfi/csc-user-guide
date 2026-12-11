@@ -1,6 +1,15 @@
 ---
 tags:
   - Free
+catalog:
+  name: Python
+  description: The programming language and its modules at CSC
+  license_type: Free
+  disciplines:
+    - Mathematics and Statistics
+  available_on:
+    - Roihu
+
 ---
 
 # Python
@@ -13,8 +22,7 @@ please see our
 
 ## Available
 
-* Puhti: 3.x versions
-* Mahti: 3.x versions
+* Roihu: 3.x. versions
 
 ## License
 
@@ -43,42 +51,43 @@ is also available.
 ### System Python
 
 If using a pre-installed environment is not suitable,
-the basic system Python 3.9 can be launched with:
+the basic system Python 3.9 in Roihu can be launched with:
 
 ```bash
-python3.9
+python
 ```
-
-!!! warning
-    It is strongly advised to explicitly launch Python version 3.9 as
-    above, since **the default version launched by `python3` (3.6.8) has
-    [reached end-of-life](https://devguide.python.org/versions/)**.
 
 ### Pre-installed Python environments
 
-Puhti and Mahti have several pre-installed
-[environment modules](../computing/modules.md) containing
+Roihu has several pre-installed
+[environment modules](../supercomputing/modules.md) containing
 Python environments made for different science areas.
-For more details about the Python versions and libraries that are available
-for a module, please see the corresponding application page by opening
-one of the links in the table below.
 
-| Module name | Purpose | Package list |
+In Roihu: 
+
+| Module name | Purpose | Roihu-CPU/Roihu-GPU |
 |-|-|-|
-| [biopythontools](biopython.md) | bioinformatics | [open](https://a3s.fi/python-pkg-lists/biopythontools.txt) |
-| [geoconda](geoconda.md) | geoinformatics | [open](https://a3s.fi/python-pkg-lists/geoconda.txt) |
-| [jax](jax.md) | JAX ML framework | [open](https://a3s.fi/python-pkg-lists/jax.txt) |
-| [python-data](python-data.md) | data analysis and ML utilities | [open](https://a3s.fi/python-pkg-lists/python-data.txt) |
-| [pytorch](pytorch.md) | PyTorch ML framework | [open](https://a3s.fi/python-pkg-lists/pytorch.txt) |
-| [qiskit](qiskit.md) | quantum computing | [open](https://a3s.fi/python-pkg-lists/qiskit.txt) |
-| [tensorflow](tensorflow.md) | TensorFlow ML framework | [open](https://a3s.fi/python-pkg-lists/tensorflow.txt) |
+| [python-geo](python-geo.md) | geoinformatics | CPU |
+| [python-data](python-data.md) | data analysis and ML utilities | CPU/GPU |
+| [python-pytorch](pytorch.md) | PyTorch ML framework | CPU/GPU |
+| [python-vllm](vllm.md) | LLM inference | GPU |
+| [python-tensorflow](tensorflow.md) | Tensorflow ML framework | CPU/GPU |
+| [python-jax](jax.md) | JAX ML framework | GPU |
+| [python-ambertools](amber.md#ambertools-python-tools) | AmberTools Python utilities | CPU/GPU |
 
 To use any of the above environments, simply load the corresponding module
 using the `module load` command.
-For example:
 
 ```bash
-module load python-data
+module load <MODULE_NAME>  # e.g. module load python-data
+```
+
+To see the Python libraries included in a module, you can run the following
+line. The `-s` option
+[excludes packages installed by the user](https://docs.python.org/3/using/cmdline.html#cmdoption-s).
+
+```bash
+python3 -sm pip list
 ```
 
 Typically, after activating a Python-based module, the `python3` command points
@@ -92,12 +101,12 @@ modules listed above).
 
     Note that most of the pre-installed Python environment modules are
     self-contained and mutually exclusive environments, so it does not
-    make sense to for example load both python-data and pytorch
+    make sense to for example load both python-data and python-pytorch
     modules. The module loaded last will be the only active one, and
-    the module load command will warn about this, for example:
+    the module load command will warn about this, for example in Roihu:
 
     ```
-    Lmod is automatically replacing "python-data/3.10-24.04" with "pytorch/2.5".
+    Lmod is automatically replacing "python-data/3.12-31.03" with "python-pytorch/2.10".
     ```
 
 

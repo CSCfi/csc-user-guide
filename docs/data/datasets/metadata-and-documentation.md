@@ -27,7 +27,7 @@ Descriptive metadata of a dataset can be divided into two subcategories:
 
 **1) core metadata** *or study level metadata* (for discovery and identification - for search and citation), which includes:
 
- * a persistent identifier to be used when citing the dataset or reporting re-use
+ * a persistent identifier to be used when citing the dataset or reporting reuse
  * general information about the dataset (title, the field of science, keywords, content coverage, variables)
  * information about agents (creators, contributors, publisher, distributor)
  * information about access (download link or access information and rights statements)
@@ -77,14 +77,14 @@ Also, think about your file naming conventions, directory structure and **versio
 
 ## Semantic interoperability and machine-readability
 
-**Controlled vocabularies, thesauri, and ontologies** are all so called semantic artefacts, which are machine-readable models of knowledge. When a data standard and schema express the data structure (the relations of different elements in the data), semantic artefacts make the meaning of the content unambiguous and 'understandable' to a machine (machine actionable). For example, when you collect data about plants it may be obvious to other human readers, that the data is about living organisms and not about power plants and other factories, but a computer can't distinguish the difference by interpreting the meaning from the context as humans can. For this purpose, data should be accompanied by or refer to a publicly available vocabulary that tells a machine how to interpret the data in the context, and what values in the variables mean (for example are the numbers in the "Degrees" column Fahrenheit or Celsius degrees). It is also important to let the machine know whether an empty field, NULL, or zero means zero value, or if the data is simply missing. It can be crucial to the analyses and results if data is (mis)interpreted in different ways when reusing or merging datasets. 
+**Controlled vocabularies, thesauri, and ontologies** are all so called semantic artefacts, which are machine-readable models of knowledge. When a data standard and schema express the data structure (the relations of different elements in the data), semantic artefacts make the meaning of the content unambiguous and 'understandable' to a machine (machine actionable). For example, when you collect data about plants it may be obvious to other human readers, that the data is about living organisms and not about power plants and other factories, but a computer can't distinguish the difference by interpreting the meaning from the context as humans can. For this purpose, data should be accompanied by or refer to a publicly available vocabulary that tells a machine how to interpret the data in the context, and what values in the variables mean (for example are the numbers in the "Degrees" column Fahrenheit or Celsius degrees). It is also important to let the machine know whether an empty field, NULL, or zero means zero value, or if the data is simply missing. It can be crucial to the analyses and results if data is (mis)interpreted in different ways when reusing or merging datasets.<!-- codespell:ignore mis -->
 
 !!! note "Links to controlled vocabularies, thesauri, and ontologies"
     - [Finnish Thesaurus and Ontology Service (Finto.fi)](https://finto.fi/en/)
     - [National checklist of Finnish species (Laji.fi)](https://laji.fi/en/taxon)
     - [Basic Register of Thesauri, Ontologies & Classifications (BARTOC)](https://bartoc.org/)
     - [CESSDA Vocabulary Service](https://vocabularies.cessda.eu/)
-    - [Linked Open Vocabularies (LOV)](https://lov.linkeddata.es/dataset/lov)
+    - [Linked Open Vocabularies (LOV)](https://lov.linkeddata.es/dataset)
     - [The Open Biological and Biomedical Ontology (OBO) Foundry](https://obofoundry.org/)
     - [Repository of biomedical ontologies (BioPortal)](https://bioportal.bioontology.org/)
     - [NERC Vocabulary Server (NVS)](https://vocab.nerc.ac.uk/)
@@ -154,7 +154,8 @@ It is important to take some time to plan file and folder structures and naming.
 - Indicate version number by using 'V' or 'version' and number (and subversions with more digits if minor changes)
 
 !!! note "Additional readings"
-    - [The UK Data Service: Format your data](https://www.ukdataservice.ac.uk/manage-data/format)
+    - [The UK Data Service: File formats and data conversion](https://ukdataservice.ac.uk/learning-hub/data-producer-support/preparing-data-for-sharing-and-reuse/technical-preparation/fileformatsanddataconversion/)
+    - [UK Data Archive: Recommended formats](https://www.data-archive.ac.uk/managing-data/standards-and-procedures/recommended-formats/)
     - [RDMkit: Data Organisation](https://rdmkit.elixir-europe.org/data_organisation.html#what-is-the-best-way-to-name-a-file)
 
 <iframe allow="autoplay; encrypted-media" allowfullscreen="" frameborder="0" height="315" srcdoc="https://www.youtube.com/embed/Xkqkg1oiUOQ" title="Manage well and get preserved – 6. Managing files and file naming" width="560"></iframe>

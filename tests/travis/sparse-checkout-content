@@ -1,0 +1,15 @@
+/docs/
+!/docs/**/*.jpg
+!/docs/**/*.jpeg
+!/docs/**/*.png
+!/docs/**/*.svg
+!/docs/**/*.pdf
+/includes/
+/tests/
+
+/translation/dictionary.yml
+/properdocs.yml
+/LICENSE.txt
+/*.md
+
+/.codespellrc

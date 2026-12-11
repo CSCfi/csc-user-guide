@@ -1,11 +1,11 @@
-# I have set up SSH keys, but logging in to Puhti does not work or still asks for password
+# I have set up SSH keys, but logging in does not work or still asks for password
 
-Puhti is used as an example here. Same steps apply for Mahti as well.
+Roihu uses SSH keys together with time-limited SSH certificates. See Roihu-specific aspects of SSH at the end of the document, in the [Roihu section](#roihu-signing-your-ssh-key).
 
 ## Please check the following
 
 1. You have
-   [added your SSH public key to MyCSC](../../computing/connecting/ssh-keys.md#adding-public-key-in-mycsc)
+   [added your SSH public key to MyCSC](../../supercomputing/connecting/ssh-keys.md#adding-public-key-in-mycsc)
    and it is visible under _SSH PUBLIC KEYS_ on your _Profile_ page. Other ways
    to upload your key are **not** supported.
     * Ensure that the key you upload is formatted correctly. It should consist
@@ -32,26 +32,17 @@ Puhti is used as an example here. Same steps apply for Mahti as well.
    non-default location, you must tell the `ssh` command where to look for the
    key. When connecting from the terminal, use option `-i` as follows:
    ```bash
-   ssh -i /path/to/key/file <username>@puhti.csc.fi
+   ssh -i /path/to/key/file <username>@roihu-cpu.csc.fi
    ```
 4. If `ssh` command still asks for a password, double check whether it is
-   actually asking for the password for Puhti, or the _key passphrase_. If you
+   actually asking for a CSC password, or the _key passphrase_. If you
    have defined a passphrase for your key (**strongly recommended**), it is
-   normal that you will need to enter it when connecting. To avoid having to
-   type the passphrase, you may configure an
-   [authentication agent](../../computing/connecting/ssh-unix.md#authentication-agent)
+   normal that you will need to enter it when connecting. This
+is different from your CSC account password. To avoid having to
+   type the passphrase repeatedly, you may configure an
+   [authentication agent](../../supercomputing/connecting/ssh-unix.md#authentication-agent)
    that can hold your keys in memory.
-5. You have waited for at least one hour after adding the key to MyCSC. Syncing
-   the data to CSC servers takes some time and may depend on the current load
-   on the systems. To check if your public key has been synced, you may login
-   to [Puhti web interface](https://www.puhti.csc.fi), open a login node shell
-   and run:
-   ```bash
-   cat /var/lib/acco/sshkeys/${USER}/${USER}.pub
-   ```
-   For SSH login to work, the above file must exist **and** contain the key you
-   are trying to use.
-6. On **Linux** and **macOS**, ensure that your `~/.ssh` folder and private key
+5. On **Linux** and **macOS**, ensure that your `~/.ssh` folder and private key
    file have 0700 and 0600 permissions, respectively. Example of correct
    permissions:
    ```bash
@@ -66,11 +57,57 @@ Puhti is used as an example here. Same steps apply for Mahti as well.
    chmod 0600 ~/.ssh/<private key file>
    ```
 
-If everything above checks, and you are still unable to login to Puhti, please
+## Roihu: Signing your SSH key
+
+Roihu requires an SSH certificate together with an SSH key. Each **certificate is valid for 24 hours**
+at a time. After the certificate expires, you need to sign your SSH key again.
+
+If you cannot log in to Roihu, check that:
+
+* your public SSH key has been added to MyCSC
+* you have signed the public key in MyCSC
+* the certificate is still valid
+* the certificate is saved on your local computer
+* your SSH client is using the matching private key and certificate
+
+These steps are done automatically with the
+[certificate helper tool](../../supercomputing/connecting/ssh-keys.md#option-2-certificate-helper-tool).
+
+The certificate should normally be saved next to the private key using the name
+`<key>-cert.pub`. For example, if your private key is:
+
+```bash
+~/.ssh/id_ed25519
+```
+
+```bash
+~/.ssh/id_ed25519-cert.pub
+```
+
+With this file name, OpenSSH can usually find the certificate automatically.
+
+If you still get the following error:
+
+```bash
+Received disconnect from 86.50.172.17 port 22:2: Too many authentication failures
+Disconnected from 86.50.172.17 port 22
+```
+
+Your SSH client may be trying too many keys before it tries the correct one.
+Use the `-i` option to specify the correct key:
+
+```bash
+ssh -i ~/.ssh/id_ed25519-your-key <username>@roihu-cpu.csc.fi
+```
+
+See CSC instructions for details on how you can [sign your SSH key with a certificate](../../supercomputing/connecting/ssh-keys.md#signing-public-key).
+
+If everything above checks, and you are still unable to log in, please
 [contact CSC Service Desk](../contact.md).
 
 ## More information
 
-* [SSH keys documentation in Docs CSC](../../computing/connecting/ssh-keys.md)
+* [SSH keys documentation in Docs CSC](../../supercomputing/connecting/ssh-keys.md)
 * [Tutorial on setting up SSH keys at CSC](https://csc-training.github.io/csc-env-eff/hands-on/connecting/ssh-keys.html)
+* [Signing an SSH key with a certificate](../../supercomputing/connecting/ssh-keys.md#signing-public-key)
 * [FAQ: Troubleshooting other login issues](i-cannot-login.md)

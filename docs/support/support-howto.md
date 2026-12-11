@@ -2,21 +2,21 @@
 description: Things to include in your CSC servicedesk support request
 ---
 
-# How to write good support requests
+# How to write good support requests[^1]
 
 Writing a good support request will enable us to resolve your issue faster. Below is a list of good practices.
 
 ## Specify your environment
 
-On which system are running? Have you or your colleague compiled the code? Which modules were loaded? If you use non-default modules or e.g. Conda environments and you do not tell us about it, time will be wasted when we try to debug your issue in a different environment.
+Which system are you running on? Have you or your colleague compiled the code? Which modules were loaded? If you use non-default modules or e.g. Conda environments and you do not tell us about it, time will be wasted when we try to debug your issue in a different environment.
 
 ## Include actual commands and error messages
 
-We cover this below, but it’s so important it needs to be mentioned at the top, too: include the actual commands you run and the actual error messages (also Slurm error and output). Copy and paste.
+We cover this below, but it’s so important it needs to be mentioned at the top, too: include the actual commands you run and the actual error messages (also Slurm error and output). Copy and paste. It's also fine to attach files.
 
 ## Give a descriptive subject
 
-Your subject line should be descriptive. "Problem on Mahti" is not a good subject line since it could be valid for many of the support emails we get. The support staff is a team. The subjects are the first thing that we see and a good subject will speed up the issue going to the right specialist.
+Your subject line should be descriptive. "Problem on Roihu" is not a good subject line since it could be valid for many of the support emails we get. The support staff is a team. The subjects are the first thing that we see and a good subject will speed up the issue going to the right specialist.
 
 ## Be specific
 
@@ -61,7 +61,7 @@ To avoid the XY problem, if you struggle with Y but really what you are after is
 
 ## Create an example which reproduces the problem
 
-Create an example that we can ideally just copy/paste and run and which demonstrates the problem. It is otherwise very time consuming if the support team needs to write input files and run scripts based on your possibly incomplete description. See also next point. Make this example available to us. We do not search and read read-protected files without your permission (and only very few even can).
+Create an example that we can ideally just copy/paste and run and which demonstrates the problem. It is otherwise very time consuming if the support team needs to write input files and run scripts based on your possibly incomplete description. See also next point. Make this example available to us. We do not search and read files.
 
 ## Make the example as small and fast as possible
 
@@ -71,4 +71,4 @@ You run a calculation which crashes after running for one week. You are tempted 
 
 Explain the steps and commands you've given before the problem and all output and errors that are produced. If the amount of data is large (more than 1MB) you can use [FUNET FileSender](https://filesender.funet.fi/) or [a-flip](../data/Allas/using_allas/a_commands.md#a-flip) to deliver files. Be specific, see above.
 
-[_"How to" reused by permission from HPC group - UiT The Arctic University of Norway._](https://hpc-uit.readthedocs.io/en/latest/help/writing-support-requests.html)
+[^1]: ["How to" reused by permission from HPC group - UiT The Arctic University of Norway (now part of NRIS)](https://documentation.sigma2.no/getting_help/how_to_write_good_support_requests.html)

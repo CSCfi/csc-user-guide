@@ -1,5 +1,7 @@
 # Extended instructions for using Maestro at CSC
 
+--8<-- "puhti-mahti-cleanup-notice.md"
+
 Please first read the actual [CSC Maestro page](../../apps/maestro.md)
 and then consult the power user and special case instructions below.
 Further down there are steps to help solving or diagnosing issues
@@ -16,7 +18,7 @@ and to prepare data for support requests.
 
 The recommended way to run Maestro jobs on Puhti is to create the input files on
 your local computer and instead of running them, write them to disk. The procedure
-is shown in [a video](../../apps/maestro.md#standalone-usage-on-puhti) on our
+is shown in a video on our
 main Maestro page. Use e.g. `scp` on your local machine to copy the inputs to
 Puhti (edit your username and project accordingly):
 
@@ -110,7 +112,7 @@ For example, this HOST entry, available for Schrödinger jobs as _test_ (from `n
 will use the Slurm partition _test_ (from `-p test`), allocate a maximum of 10 minutes of time,
 2 GB of memory and consume resources from Project_2042424. If you need different resources you
 can edit this file e.g. by adding a new entry. The requests must be within the
-[partition limits](../../computing/running/batch-job-partitions.md).
+[partition limits](../../supercomputing/running/batch-job-partitions.md).
 
 If your `schrodinger.hosts` file **on Puhti** does not have the `--account=<project>` defined,
 delete the file and rerun the script to create it (`module load maestro` will print out the
@@ -153,7 +155,7 @@ sure you don't ask for too many (sub)jobs. As a rule of thumb, each subjob
 should last at least 1 hour, and for very large jobs preferably 24 hours.
 Running a lot of very short jobs is inefficient in many ways and may degrade
 the performance of the system for all users, see our [high-throughput computing
-guidelines](../../computing/running/throughput.md). For large workflows, you'll
+guidelines](../../supercomputing/running/throughput.md). For large workflows, you'll
 need to edit your scripts, see below.
 
 ### Quantum ESPRESSO
@@ -241,7 +243,7 @@ workflow to take more than 3 days (queuing included). A "driver process"
 that is not using a lot of CPU is also allowed on a login node, but
 a subjob is not. Never submit jobs on Puhti _login nodes_ with
 `-HOST localhost`. It's ok if you create your own batch script or
-[interactive session](../../computing/running/interactive-usage.md) _and_ use
+[interactive session](../../supercomputing/running/interactive-usage.md) _and_ use
 localhost on a compute node, but that's for special cases only and not
 discussed on this page.
 
@@ -323,7 +325,7 @@ and the time spent waiting in the queue will be wasted.
 ## Optimal disk usage
 
 The Schrödinger HOSTs in Puhti have not been configured to use the
-[local NVMe disk](../../computing/running/creating-job-scripts-puhti.md#local-storage),
+local NVMe disk,
 which is available only on some of the compute nodes. Since most jobs don't
 gain speed advantage from NVMe disk, you'll likely queue less by not asking
 for it. If your job performs a lot of I/O operations, please contact
@@ -333,7 +335,7 @@ sense to copy the files to a "temporary" location at the start of the job.
 
 ## Running the Maestro GUI on Puhti
 
-[The _Desktop_ app in the Puhti web interface](../../computing/webinterface/desktop.md)
+[The _Desktop_ app in the Puhti web interface](../../supercomputing/webinterface/desktop.md)
 can be used to run the Maestro GUI on Puhti. The performance may, however, be
 slower than running the GUI locally (recommended). Running the GUI on Puhti over
 SSH using X11 forwarding over SSH is **not recommended** as it performs extremely
@@ -358,8 +360,8 @@ Note that some Maestro tools or workflows use multiple modules and hence license
 or tokens from multiple modules. Typically, one running instance of a module (a job or
 a subjob) requires several tokens. For example, Desmond and Glide jobs take 8 tokens each.
 
-CPU time (billing units) is a different resource and has nothing to do with license tokens.
-When you run out of billing units, you or your project manager can
+CPU time (CPU Billing Units) is a different resource and has nothing to do with license tokens.
+When you run out of Billing Units, you or your project manager can
 [apply for more via the MyCSC portal](../../accounts/how-to-apply-for-billing-units.md).
 
 ## Fizzled jobs
@@ -435,7 +437,7 @@ An efficient support request will help us to solve your issue faster.
 ## Recap of Maestro usage on Puhti
 
 1. Always test your workflow first with a **small** sample.
-      * Please mind the [Slurm partition limits](../../computing/running/batch-job-partitions.md).
+      * Please mind the [Slurm partition limits](../../supercomputing/running/batch-job-partitions.md).
 2. Don't run the Maestro GUI on a login node.
       * If you _must_ run the GUI on Puhti, use the Puhti web interface _Desktop_ app.
 3. Don't specify too many subjobs – an optimal subjob takes 1-24 hours.
@@ -444,7 +446,7 @@ An efficient support request will help us to solve your issue faster.
       * If the driver process is heavy, use e.g. `-HOST "longrun:1 normal_72h:9"` for 10 subjobs.
 6. Never run anything in parallel on the login node.
       * Do not use `localhost` in your script unless you write your own batch script or run
-        Maestro in an [interactive session](../../computing/running/interactive-usage.md).
+        Maestro in an [interactive session](../../supercomputing/running/interactive-usage.md).
 7. Submit all jobs from your `/scratch` area.
 8. If your local computer uses Windows, edit `\` to `/` in your script.
 9. Use the same version of Maestro locally and on Puhti.

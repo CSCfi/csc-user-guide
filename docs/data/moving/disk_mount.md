@@ -1,5 +1,7 @@
 # Remote disk mounts
 
+--8<-- "ssh-ca.md"
+
 With remote disk mounts you can access your CSC directories in a way that
 resembles the usage of an external disk or USB memory stick. Using this
 approach normally requires installing some extra software to your local
@@ -16,7 +18,7 @@ the required packages are [macFUSE and SSHFS](https://osxfuse.github.io/).
 Please note that you need to have set up SSH keys and uploaded your public key
 to MyCSC in order to work with remote disk mounts, just as when connecting over
 regular SSH.
-[Read how to set up SSH keys here](../../computing/connecting/ssh-keys.md).
+[Read how to set up SSH keys here](../../supercomputing/connecting/ssh-keys.md).
 
 ## Using sshfs in Linux
 
@@ -27,19 +29,27 @@ mount with command syntax:
 sshfs username@hostname:/path/to/dir /path/to/mountpoint
 ```
 
-For example, to make the home directory of user _kayttaja_ on Puhti visible to
+For example, to make the home directory of user _kayttaja_ on Roihu visible to
 a local Linux computer, one would execute the following commands on the local
 machine:
 
 ```bash
 mkdir csc_home
-sshfs kayttaja@puhti.csc.fi:/users/kayttaja csc_home
+sshfs kayttaja@roihu-cpu.csc.fi:/users/kayttaja csc_home
 ```
 
-!!! Note
-    On macOS you might need to add the `-o defer_permissions` option to the
-    `sshfs` command in case you are getting `Permission denied` errors after
-    mounting.
+!!! info "Note"
+    If you have stored your SSH key file with a non-default name or in a
+    non-default location (somewhere else than `~/.ssh/id_<algorithm>`), you
+    must specify where to look for the key as follows:
+
+    ```bash
+    sshfs username@hostname:/path/to/dir /path/to/mountpoint -o IdentityFile=/path/to/key
+    ```
+
+    Also, on macOS you might need to add the `-o defer_permissions` option to
+    the `sshfs` command in case you are getting `Permission denied` errors
+    after mounting.
 
 The first command creates an empty directory that will be used as the mount
 point in the second command. When the remote mount is established, you can use

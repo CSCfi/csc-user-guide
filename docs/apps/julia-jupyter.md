@@ -1,10 +1,17 @@
 ---
 tags:
   - Free
-system:
-  - www-mahti
-  - www-puhti
-  - www-lumi
+catalog:
+  name: Julia-Jupyter
+  description: Interactive computational environment for Julia
+  license_type: Free
+  disciplines:
+    - Miscellaneous
+  available_on:
+    - web_interfaces:
+        - LUMI
+        - Roihu
+    - LUMI
 ---
 
 # Julia-Jupyter
@@ -19,14 +26,13 @@ Free
 
 Julia-Jupyter is available as an interactive application via the web interface for
 
-- Mahti
-- Puhti
+- Roihu
 - LUMI
 
 ## More information
 
-More information on Julia-Jupyter, interactive applications, and the web interfaces can be found under the [Computing section](../computing/index.md):
+More information on Julia-Jupyter, interactive applications, and the web interfaces can be found under the [Supercomputing section](../supercomputing/index.md):
 
-- [Julia-Jupyter](../computing/webinterface/julia-on-jupyter.md)
-- [Interactive applications](../computing/webinterface/apps.md)
-- [Web interfaces](../computing/webinterface/index.md)
+- [Julia-Jupyter](../supercomputing/webinterface/julia-on-jupyter.md)
+- [Interactive applications](../supercomputing/webinterface/apps.md)
+- [Web interfaces](../supercomputing/webinterface/index.md)

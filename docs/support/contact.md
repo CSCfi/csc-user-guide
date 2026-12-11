@@ -1,6 +1,6 @@
 # Contact
 
-## Technical service support requests
+## Technical service support requests and feedback
 
 * Contact us through email or phone or come to our weekly user support session on Zoom
 * Email: <mailto:servicedesk@csc.fi>
@@ -12,12 +12,11 @@
     joining our weekly research support coffee sessions on Wednesdays at 2 p.m. where
     you can directly discuss with our specialists!
 
-    !!! info-label
-        [See here for more information and connection details](https://csc.fi/en/training-calendar/csc-research-support-coffee-every-wednesday-at-1400-finnish-time-2-2/).
+    [See here for more information and connection details :material-open-in-new:](https://csc.fi/en/training-calendar/csc-research-support-coffee-every-wednesday-at-1400-finnish-time-2-2/){ target=_blank style="padding: .2rem .8em; border: 1px solid var(--c-link-500); border-radius: 4px; background-color: var(--c-link-100);" }
 
 !!! info "LUMI User Support Team"
     If you have any questions or issues related to using LUMI, please
-    [contact the LUMI User Support Team](https://lumi-supercomputer.eu/user-support/need-help/).
+    [contact the LUMI User Support Team :material-open-in-new:](https://lumi-supercomputer.eu/user-support/need-help/){ target=_blank }.
 
 ## How to write good support requests
 
@@ -38,10 +37,13 @@ Having trouble finding an email or a newsletter sent to you by CSC? Browse the a
 
 ### Mailing lists
 
+* [roihu-users](archives/roihu-users.md)
 * [puhti-users](archives/puhti-users.md)
 * [mahti-users](archives/mahti-users.md)
 * [lumi-users](archives/lumi-users.md)
+* [cloud-users](archives/cloud-users.md)
 * [pouta-users](archives/pouta-users.md)
 * [rahti-users](archives/rahti-users.md)
 * [sd-desktop-users](archives/sd-desktop-users.md)
 * [compute-server-announcements](archives/compute-server-announcements.md)
+* [compute-server-users](archives/compute-server-users.md)

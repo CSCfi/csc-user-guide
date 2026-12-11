@@ -2,10 +2,10 @@
 
 
 !!! Note
-    Podman is not available at the moment.
+    Podman is only available in SD Desktop virtual machines where the operating system is Podman Ubuntu 22.04. Note that with this version, running sessions in the background doesn't currently work. 
 
 
-The [Podman](https://podman.io/) container manager is available in Ubuntu 22-based SD Desktop virtual machines.
+The [Podman](https://podman.io/) container manager is available in Podman Ubuntu 22-based SD Desktop virtual machines.
 Podman is able to use Docker containers and thus it can be used to replace Docker in your SD Desktop workflows.
 
 As SD Desktop doesn't have access to software container repositories, 
@@ -49,7 +49,7 @@ For example, using the imported container to run Trimmomatic filtering for file 
 with command: 
  
 ```text
-podman --cgroup-manager cgroupfs run -v /media/volume:/media/volume trimmomatic:latest trimmomatic SE /media/volume/rawdata.fastq  /media/volume/flitered.fastq MINLEN:100
+podman --cgroup-manager cgroupfs run -v /media/volume:/media/volume trimmomatic:latest trimmomatic SE /media/volume/rawdata.fastq  /media/volume/filtered.fastq MINLEN:100
 ```
 
 In the command above the first part of the command is the actual `podman` command that defines the Podman operation (`run`), and mounting between local and container environments (`-v`).
@@ -61,5 +61,5 @@ podman --cgroup-manager cgroupfs run -v /media/volume:/media/volume trimmomatic:
 Rest of the command defines the actual `trimmomatic` analysis command:
 
 ```text
-trimmomatic SE /media/volume/rawdata.fastq  /media/volume/flitered.fastq MINLEN:100
+trimmomatic SE /media/volume/rawdata.fastq  /media/volume/filtered.fastq MINLEN:100
 ```

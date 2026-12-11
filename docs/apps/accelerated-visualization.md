@@ -1,9 +1,17 @@
 ---
 tags:
   - Free
-system:
-  - www-puhti
-  - www-lumi
+catalog:
+  name: Accelerated visualization
+  description: A selection of GPU accelerated visualization applications
+  license_type: Free
+  disciplines:
+    - Miscellaneous
+  available_on:
+    - web_interfaces:
+        - LUMI
+        - Roihu
+    - LUMI
 ---
 
 # Accelerated visualization
@@ -17,18 +25,18 @@ Free
 ## Available
 
 Accelerated visualization is available as an interactive application via the
-Puhti web interface. On LUMI, GPU accelerated graphical applications can be run
+Roihu web interface. On LUMI, GPU accelerated graphical applications can be run
 through the regular Desktop app by selecting the `lumid` partition.
 
 ## More information
 
 More information on Accelerated visualization, interactive applications, and
 the web interfaces can be found under the
-[Computing section](../computing/index.md):
+[Supercomputing section](../supercomputing/index.md):
 
-- [Accelerated visualization](../computing/webinterface/accelerated-visualization.md)
-- [Interactive applications](../computing/webinterface/apps.md)
-- [Web interfaces](../computing/webinterface/index.md)
+- [Accelerated visualization](../supercomputing/webinterface/accelerated-visualization.md)
+- [Interactive applications](../supercomputing/webinterface/apps.md)
+- [Web interfaces](../supercomputing/webinterface/index.md)
 
 For instructions on running graphical applications with GPU acceleration on
 LUMI, see the

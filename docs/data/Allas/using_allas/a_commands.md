@@ -1,103 +1,96 @@
-# a-commands, easy and safe
+# `a`-commands, easy and safe
 
-The Allas object storage system can be used in multiple ways and for many purposes. In many cases, using Allas efficiently requires that the user know the features of both the object storage system and the software or protocol used to manage the data in Allas.
+The Allas object storage system can be used in multiple ways and for many purposes. In many cases, using Allas efficiently requires that the user knows the features of both the object storage system and the software or protocol used to manage the data in Allas.
 
 For users who simply want to use Allas for storing data that is in the CSC computing environment, CSC provides a set of commands for managing and moving data between the CSC computing environment and Allas:
 
 
-| a-command | help text | Function |
+| `a`-command | Help text | Function |
 | :--- | :--- | :--- |
-| [a-put](#a-put)| [help](https://github.com/CSCfi/allas-cli-utils/blob/master/help/a-put.md)|Upload a file or directory to Allas |
-| [a-check](#a-check) |[help](https://github.com/CSCfi/allas-cli-utils/blob/master/help/a-check.md)| Check if all the objects, that a-put should have created, are found in Allas |
-| [a-list](#a-list) |[help](https://github.com/CSCfi/allas-cli-utils/blob/master/help/a-list.md)| List buckets and objects in Allas |
-| [a-publish](#a-publish) |[help](https://github.com/CSCfi/allas-cli-utils/blob/master/help/a-publish.md)|Upload a file to Allas into a bucket that allows public access over the internet |
-| [a-flip](#a-flip) |[help](https://github.com/CSCfi/allas-cli-utils/blob/master/help/a-flip.md)|Upload a file temporarily to Allas into a bucket that allows public access over the internet |
-| [a-get](#a-get) |[help](https://github.com/CSCfi/allas-cli-utils/blob/master/help/a-get.md)| Download a stored dataset (object) from Allas |
-| [a-find](#a-find)|[help](https://github.com/CSCfi/allas-cli-utils/blob/master/help/a-find.md)|Search and locate data uploaded with *a-put* |
-| [a-delete](#a-delete) |[help](https://github.com/CSCfi/allas-cli-utils/blob/master/help/a-delete.md)| Delete an object in Allas |
-| [a-info](#a-info) |[help](https://github.com/CSCfi/allas-cli-utils/blob/master/help/a-info.md)| Display information about an object in Allas |
-| [a-access](#a-access) |[help](https://github.com/CSCfi/allas-cli-utils/blob/master/help/a-access.md)| Control access permissions of a bucket in Allas |
-| a-stream |[help](https://github.com/CSCfi/allas-cli-utils/blob/master/help/a-stream.md)|Stream the content of an object to standard output |
-| a-encrypt |[help](https://github.com/CSCfi/allas-cli-utils/blob/master/help/a-encrypt.md)|Make an encrypted copy of an object uploaded in Allas |
+| [`a-put`:material-arrow-down:](#a-put)| [GitHub:material-open-in-new:](https://github.com/CSCfi/allas-cli-utils/blob/master/help/a-put.md){ target=_blank}|Upload a file or directory to Allas |
+| [`a-list`:material-arrow-down:](#a-list) |[GitHub:material-open-in-new:](https://github.com/CSCfi/allas-cli-utils/blob/master/help/a-list.md){ target=_blank }| List buckets and objects in Allas |
+| [`a-publish`:material-arrow-down:](#a-publish) |[GitHub:material-open-in-new:](https://github.com/CSCfi/allas-cli-utils/blob/master/help/a-publish.md){ target=_blank }|Upload a file to Allas into a bucket that allows public access over the internet |
+| [`a-flip`:material-arrow-down:](#a-flip) |[GitHub:material-open-in-new:](https://github.com/CSCfi/allas-cli-utils/blob/master/help/a-flip.md){ target=_blank }|Upload a file temporarily to Allas into a bucket that allows public access over the internet |
+| [`a-get`:material-arrow-down:](#a-get) |[GitHub:material-open-in-new:](https://github.com/CSCfi/allas-cli-utils/blob/master/help/a-get.md)| Download a stored dataset (object){ target=_blank } from Allas |
+| [`a-find`:material-arrow-down:](#a-find)|[GitHub:material-open-in-new:](https://github.com/CSCfi/allas-cli-utils/blob/master/help/a-find.md){ target=_blank }|Search and locate data uploaded with `a-put` |
+| [`a-delete`:material-arrow-down:](#a-delete) |[GitHub:material-open-in-new:](https://github.com/CSCfi/allas-cli-utils/blob/master/help/a-delete.md){ target=_blank }| Delete an object in Allas |
+| [`a-info`:material-arrow-down:](#a-info) |[GitHub:material-open-in-new:](https://github.com/CSCfi/allas-cli-utils/blob/master/help/a-info.md){ target=_blank }| Display information about an object in Allas |
+| [`a-access`:material-arrow-down:](#a-access) |[GitHub:material-open-in-new:](https://github.com/CSCfi/allas-cli-utils/blob/master/help/a-access.md){ target=_blank }| Control access permissions of a bucket in Allas |
+| `a-stream` |[GitHub:material-open-in-new:](https://github.com/CSCfi/allas-cli-utils/blob/master/help/a-stream.md){ target=_blank }|Stream the content of an object to standard output |
+| `a-encrypt` |[GitHub:material-open-in-new:](https://github.com/CSCfi/allas-cli-utils/blob/master/help/a-encrypt.md){ target=_blank }|Make an encrypted copy of an object uploaded in Allas |
 
 In addition to the above commands, there are separate tools for other purposes:
 
- * __allas_conf__ : Set up and open a connection to Allas
- * [__allas-backup__](./a_backup.md) : Create a backup copy of a local dataset in a backup repository in Allas.
- * __allas-mount__ : Mount a bucket in allas to be used as a read-only directory in the local environment.
- * __allas-health-check__ : Check the integrity of over 5 GB objects in Allas.
- * [__allas-dir-to-bucket__](https://github.com/CSCfi/allas-cli-utils/blob/master/help/allas-dir-to-bucket.md) : copy a local file or directory to Allas. Parallel upload processes are used for over 5GB files.
+ * [`allas_conf`](allas-conf.md) : Set up and open a connection to Allas
+ * [`allas-backup`](./a_backup.md) : Create a backup copy of a local dataset in a backup repository in Allas.
+ * `allas-mount` : Mount a bucket in allas to be used as a read-only directory in the local environment.
+ * `allas-health-check` : Check the integrity of over 5 GB objects in Allas.
+ * [`allas-dir-to-bucket`:material-open-in-new:](https://github.com/CSCfi/allas-cli-utils/blob/master/help/allas-dir-to-bucket.md){ target=_blank } : copy a local file or directory to Allas. Parallel upload processes are used for over 5GB files.
  
-If you use the a-commands outside the supercomputers, check the [allas-cli-utils documentation](https://github.com/CSCfi/allas-cli-utils/blob/master/README.md) for how to install these tools.
+If you use the `a`-commands outside the supercomputers, check the [allas-cli-utils documentation:material-open-in-new:](https://github.com/CSCfi/allas-cli-utils/blob/master/README.md){ target=_blank } for how to install these tools.
 
-Below we discuss briefly of the most frequetly used features of a-commands. New features are added to a-commands every now and then and they may not be covered in the examples below. Use the help option `--help` to check the command specific information. For example:
-```text
+Below we discuss briefly of the most frequently used features of `a`-commands. New features are added to `a`-commands every now and then and they may not be covered in the examples below. Use the help option `--help` to check the command specific information. For example:
+```bash
 a-put --help
 ```
 
 
-# Example: Saving data from scratch directory to Allas
+## Example: Saving data from scratch directory to Allas
 
-## Opening a connection
+### Configuring a connection in supercomputers
 
-In order to use these tools in Puhti and Mahti, first load a-commands:
-```text
+In order to use these tools in Roihu, first load `a`-commands:
+```bash
 module load allas
 ```
-Then open a connection to Allas:
-```text
+
+Configure Allas connection with [`allas-conf`](allas-conf.md).
+
+```bash
 allas-conf
 ```
-The connection remains open for eight hours. You can rerun the _allas-conf_ command at any time
-to extend the validity of the connection for eight more hours or to switch to another Allas 
-project. 
 
-By default, _allas-conf_ lists your projects that have access to Allas, but if you know the name of the project, you
-can also give it as an argument:
-```text
-allas-conf project_201234
+In Roihu `allas-conf` and `a`-commands use by default S3 protocol. If you wish to use Swift protocol, that was the default Allas protocol in older CSC supercomputers, you will need to add option `--swift` to both `allas-conf` command
+and `a`-commands. For example:
+
+```bash
+allas-conf --swift
+a-list --swift
 ```
-Note that the Allas project does not need to be the same as the project you are using in Puhti or Mahti.
 
-If you are running big, multistep processes (e.g. batch jobs), it may be that your data management pipeline takes more than eight hours. In those cases you can add option `-k` to the `allas-conf` command.
-```text
-allas-conf -k
-```
-With this option on, the password is stored into environment variable OS_PASSWORD. A-commands recognize this environment variable and when executed, automatically refresh the current Allas connection.
-
-## Copying data between Puhti scratch directory and Allas
+### Copying data between Roihu scratch directory and Allas
 
 Copying data from directory _/scratch/project_201234/dataset_3_ to Allas:
 
-```text
+```bash
 cd /scratch/project_201234
 a-put dataset_3
 ```
-The data in directory _dataset_3_ is stored to the default bucket _201234-puhti-SCRATCH_ as object: _dataset_3.tar_.
+The data in directory _dataset_3_ is stored to the default bucket _201234-roihu-scratch_ as object: _dataset_3.tar_.
 Available data buckets in Allas can be listed with command:
 
-```text
+```bash
 a-list
 ```
-And the content of 201234-puhti-SCRATCH can be listed with command:
+And the content of 201234-roihu-scratch can be listed with command:
 
 ```
-a-list 201234-puhti-SCRATCH
+a-list 201234-roihu-scratch
 ```
-The directory that was stored to Allas can be retrieved back to Puhti with command:
+The directory that was stored to Allas can be retrieved back to Roihu with command:
 
-```text
-a-get 201234-puhti-SCRATCH/dataset_3.tar
+```bash
+a-get 201234-roihu-scratch/dataset_3.tar
 ```
 
 
-# A commands in more detail
+## `a`-commands in more detail
 
-## a-put uploads data to Allas<a name="a-put"></a>
+### `a-put`
 
-`a-put` is used to upload data from the disk environment of Mahti and Puhti to 
+`a-put` is used to upload data from the disk environment of Roihu to 
 the Allas storage environment. The basic syntax of the command:
-```text
+```bash
 a-put directory_or_file
 ```
 
@@ -107,148 +100,132 @@ By default, this tool performs the following operations:
 define the project that will be used to store the data.
 
 2.    In the case of a directory, the content of the directory is collected as a single file
-using the `tar` command.
+using the `tar` command. If you have a lot of data, this might not be a good option, consider then using some other [Allas client](../accessing_allas.md) that does not package files.
 
-3.    The packed data is uploaded to Allas using the `rclone` command and the _Swift_ protocol.
+3.    The packed data is uploaded to Allas using the `rclone` command and the _S3_ protocol.
 
 
-By default, a-put uses the standard bucket and object names that depend on the username, project and location
+By default, `a-put` uses the standard bucket and object names that depend on the username, project and location
 of the data uploaded:
 
-*    a) Data from /scratch in Puhti is uploaded to the bucket _projectNumber-puhti-SCRATCH_
-*    b) Data from /scratch in Mahti is uploaded to the bucket _projectNumber-mahti-SCRATCH_
-*    c) Data from /projappl in Puhti is uploaded to the bucket _projectNumber-puhti-PROJAPPL_ 
-*    d) Data from /projappl in Mahti is uploaded to the bucket _projectNumber-mahti-PROJAPPL_ 
-*    e) Data from $LOCAL_SCRATCH in Puhti is uploaded to the bucket _projectNumber-puhti-LOCAL_SCRATCH_
-*    f) In other cases, the data is uploaded to _username-projectNumber-MISC_
+*    a) Data from /scratch in Roihu is uploaded to the bucket _projectNumber-rahti-scratch_
+*    b) Data from /project in Lumi is uploaded to bucket:  projectNumber-lumi-o-project
+*    c) Data form /flash in Lumi is uploaded to bucket:  projectNumber-lumi-o-flash
+*    d) Data from /projappl in Roihu is uploaded to the bucket _projectNumber-roihu-projappl_ _ 
+*    f) In other cases, the data is uploaded to _username-projectNumber-misc_
 
 For example, for the user _kkayttaj_, a member of the project _12345_, data located in the HOME directory
-is uploaded to the bucket _kkayttaj-12345-MISC_.
+is uploaded to the bucket _kkayttaj-12345-misc_.
 
 If you wish to use other than the standard bucket, you can define a bucket name with the option _-b_ or  
 _--bucket_.
 
-The compressed dataset is stored as one object. By default, the object name depends on the file name and location. The possible subdirectory path in Puhti or Mahti is included in the object name, e.g. a file called _test_1.txt_ in /scratch/project_2012345 in Puhti can be stored using the commands:
-```text
+The compressed dataset is stored as one object.
+
+In cases where the bucket name is not defined and default buckets are used, the object name depends on the file name and location. T
+he possible subdirectory path in Roihu is included in the object name, e.g. a file called _test_1.txt_ in /scratch/project_2012345 in Roihu can be stored using the commands:
+```bash
 cd /scratch/project_2012345
 a-put test_1.txt
 ```
 
-In this case, the file is stored in the bucket _2012345-puhti-SCRATCH_.
+In this case, the file is stored in the bucket _2012345-roihu-scratch_.
 as the object _test_1.txt_
 
 If you have another file called _test_1.txt_ located in _/scratch/project_2012345/kkayttaj/project2/_,
-you can store it using the commands
-```text
+you can store it using the commands:
+```bash
 cd /scratch/project_2012345/kkayttaj/project2/
 a-put test_1.txt
 ```
 or
-```text
+```bash
 cd /scratch/project_2012345/kkayttaj
 a-put project2/test_1.txt
 ```
-In this case, the file is stored in the bucket _2012345-puhti-SCRATCH_ 
+In this case, the file is stored in the bucket _2012345-roihu-scratch_ 
 as the object _kkayttaj/project2/test_1.txt_.
 
 In addition to the actual data object, another object containing metadata is created. This metadata object has the 
 same name as the main object with the extension *_ameta*. This metadata file is used by the 
-other *a-commands*, and normally, it is not displayed to the user, but if you examine the buckets
-using tools like _swift_ or _rclone_, you will see these metadata objects as well.
+other `a`-commands, and normally, it is not displayed to the user, but if you examine the buckets
+using tools like _rclone_, you will see these metadata objects as well.
+
+
+Note, that if you define the target bucket with option `-b` then the loation in the directory is not included in the object name.
+
+For examplle commands:
+
+```bash
+cd /scratch/project_2012345/kkayttaj
+a-put project2/test_1.txt -b 2012345-data
+```
+Would store the data to Allas into location: 2012345-data/test_1.txt
+
 
 If you wish to use a name differing from the default object name, you can define it with the option _-o_ or  
-_--object_:
-```text
+_--object_  the possible pseudofolder path needs to be included in the bucket name definition:
+```bash
 cd /scratch/project_2012345
-a-put project2/test_1.txt -b newbucket1 -o case1.txt -c
+a-put project2/test_1.txt -b  2012345-data/dir_a -o case1.txt -c
 ```
 
-The command above uploads the file *test_1.txt* to Allas in the bucket _newbucket1_ as the object _case1.txt.zst_.
+The command above uploads the file *test_1.txt* to Allas in the bucket _2012345-data_ as the object _dir_a/case1.txt.zst_.
 As the option _-c_ is used, the data is stored in zstd compressed format. 
 
-You can give several file or directory names for _a-put_ and use * as a wildcard character when naming the data to be uploaded. Note that in these cases each item (file or directory) will be stored as a separate object. For example, say that we have a directory called _job123_ that contains files _input1.txt_, _input2.txt_ and _program.py_. In addition there are directories _output_dir_1_ and _output_dir_2_ .
+You can give several file or directory names for `a-put` and use * as a wildcard character when naming the data to be uploaded. Note that in these cases each item (file or directory) will be stored as a separate object. For example, say that we have a directory called _job123_ that contains files _input1.txt_, _input2.txt_ and _program.py_. In addition there are directories _output_dir_1_ and _output_dir_2_ .
 
 Command:
-```text
+```bash
 a-put job123/output_dir_1 jobs123/input1.txt
 ```
 uploads content of _output_dir_1_ to object _job123/output_dir_1.tar_ and _input1.txt_ to _job123/input1.txt_.
 
 Similarly command
-```text
+```bash
 a-put job123/output_dir*
 ```
 uploads content of _output_dir_1_ to object _job123/output_dir_1.tar_ and content of _output_dir_2_ to object _job123/output_dir_2.tar_. 
 
-During upload datasets that are larger than 5 GB will be split and stored as several objects. This is done automatically to a bucket that is named by adding extension `_segments` to the original bucket name. For example, if you would upload a large file to  bucket  _kkayttaj-12345-MISC_ the actual data would be stored as several pieces into bucket _kkayttaj-12345-MISC_segments_. The target bucket (_kkayttaj-12345-MISC_) would contain just a front object that contains information what segments make the stored dataset. Operations performed to the front object are automatically reflected to the segments. Normally users don't need to operate with the segments buckets at all and objects inside these buckets should not be deleted or modified.
 
+### `a-list`
 
-## a-check<a name="a-check"></a>
+`a-list` is used to show the names of buckets and objects stored to Allas. `a-list` is designed to be used for objects uploaded with `a-put` but it shows objects that have been uploaded with other tools too. However, it doesn't show the _ameta_ metadata file files created by `a-put`, to keep the object listings shorter.
 
-This command goes through the Allas object names, that a corresponding `a-put` command would create, and then checks if object with the same name already exists in Allas. The main purpose of this command is to provide a tool to check if a large `a-put` command was successfully executed. `a-check` accepts the same command line options as `a-put`.
-
-For example, if a dataset is uploaded with command:
-```text
-a-put job123/*
-```
-The upload can be checked with command: 
-```text
-a-check job123/*
-```
-The _a-check_ command compares the item names to be uploaded to the matching objects in Allas.
-The files or directories that don't have a target object Allas, are reported and stored to a file:
-missing_bucket-name_number. If some of the objects in the sample commands above would be missing, then
-a-check would list the missing files and directories in file `missing_job123_67889` (the number in the end is
-just a random number).
-
-This file of missing items can be used with a-put option --input-list, to continue the failed upload process:
-```text
-a-put --input-list missing_job123_67889
-```
-
-You should note, that _a-check_ does does not check if the actual contents of the object is correct. It checks only the object names, which may originate from some other sources.
-
-In addition to checking, if upload was successful, _a-check_ can be used to do a "dry-run" test for _a-put_ to see, what objects will be created or replaced before running the actual _a-put_ command. 
-
-
-## a-list<a name="a-list"></a>
-
-a-list is used to show the names of buckets and objects stored to Allas. a-list is designed to be used for objects uploaded with _a-put_ but it shows objects that have been uploaded with other tools too. However, it doesn't show the _ameta_ metadata file files created by a-put, to keep the object listings shorter.
-
-### a-list examples
+#### `a-list` examples
 
 List all buckets belonging to a project:
-```text
+```bash
 a-list
 ```
 Display the objects included in a bucket:
-```text
+```bash
 a-list bucket_name
 ```
 Typing a part of an object's name lists a subset of objects:
-```text
+```bash
 a-list bucket_name/beginning_of_the_object
 ```
 A more detailed listing, containing object size and date can be obtained with option `-l`
-```text
+```bash
 a-list -l 
 ```
-Option `-d` make a-list to interpret /-characters in object names as pseudofolder separators.
-```text
+Option `-d` make `a-list` to interpret /-characters in object names as pseudofolder separators.
+```bash
 a-list -d 
 ```
 
-## a-publish<a name="a-publish"></a>
+### `a-publish`
 
 `a-publish` copies a file to Allas in a bucket that can be publicly accessed. Thus, anyone with the address (URL) of the 
 uploaded data object can read and download the data with a web browser or tools like _wget_ and _curl_. 
-a-publish works similarly to a-put with some differences: 
+`a-publish` works similarly to a-put with some differences: 
 
-1) a-publish can upload only files, not directories. 
+1) `a-publish` can upload only files, not directories. 
 2) The access control of the target bucket is set so that it is available for any user in read-only mode.
 
 The basic syntax:
-```text
+```bash
 a-publish file_name
 ```
 By default, the file is uploaded to the bucket _username-projectNumber_-pub. You can define other bucket names using the option _-b_. You should note that this command makes all data in the target bucket publicly accessible, including data that has been previously uploaded to the bucket.
@@ -256,11 +233,12 @@ By default, the file is uploaded to the bucket _username-projectNumber_-pub. You
 The public URL of a data object will be:
 `https://a3s.fi/username-projectNumber-pub/object_name`
 
-An object uploaded with _a-publish_ can be removed from Allas using the command _a-delete_.
+An object uploaded with `a-publish` can be removed from Allas using the command `a-delete`_.
 
-A sample session with _a-publish_, uploading the document _presentation.pdf_ to the default public bucket in Allas:
+A sample session with `a-publish`, uploading the document _presentation.pdf_ to the default public bucket in Allas:
 
-<pre><b>a-publish presentation.pdf</b> 
+```console
+$ a-publish presentation.pdf
 Files to be uploaded:  presentation.pdf
 Bucket: kkayttaj-1234567-pub
 Processing: presentation.pdf
@@ -277,26 +255,26 @@ presentation.pdf OK
 
 Adding metadata for uploaded presentation.pdf
 presentation.pdf uploaded to kkayttaj-1234567-pub
-Publick link: https://a3s.fi/kkayttaj-1234567-pub/presentation.pdf
+Public link: https://a3s.fi/kkayttaj-1234567-pub/presentation.pdf
 
 Upload ready
+```
 
-</pre>
 
-## a-flip<a name="a-flip"></a>
+### `a-flip`
 
 `a-flip` is a tool to make individual files temporarily available over the internet. It is intended for situations where you
 want to make a copy of a file visible on the internet for a short while e.g. for copying to another platform shared with a co-worker.
 
-a-flip copies a file to Allas into a bucket that can be publicly accessed. Thus, anyone with the address (URL) of the 
+`a-flip` copies a file to Allas into a bucket that can be publicly accessed. Thus, anyone with the address (URL) of the 
 uploaded data object can read and download the data with a web browser or tools like _wget_ and _curl_. 
-a-flip works similarly to a-publish with some differences:
+`a-flip` works similarly to `a-publish` with some differences:
 
 1. Only the predefined bucket name (_username-projectNumber_-flip) can be used.
 1. Upon execution, it checks the content of the flip bucket and deletes objects that are older than two days.
 
 The basic syntax:
-```text
+```bash
 a-flip file_name
 ```
 The file is uploaded to the bucket _username-projectNumber_-flip. The URL of the uploaded object:
@@ -305,19 +283,19 @@ https://a3s.fi/username-projectNumber-flip/file_name
 ```
 
 
-## a-find<a name="a-find"></a>
+### `a-find`
 
 The `a-find` command lists and locates data that has been uploaded to Allas using `a-put`.
 
 The basic syntax:
-```text
+```bash
 a-find query_term
 ```
 
 The query term is compared to the names and original paths of the files that have been uploaded to
 Allas, and matching objects are reported (but not downloaded).
 
-The query term is processed as a regular repression where some characters, e.g. period (.), have a special meaning.
+The query term is processed as a regular expression where some characters, e.g. period (.), have a special meaning.
 The same regular expression syntax is used with e.g. the _grep_, _awk_ and _sed_ commands.
 The most commonly occurring special characters:
 
@@ -327,53 +305,52 @@ The most commonly occurring special characters:
 - **[ ]** matches any character inside the brackets. For example, [abc] would match a, b or c.
 - **[^ ]** matches any character except the characters inside the brackets.   
     For example, [^abc] would select all rows that contain characters than are not a, b and c.
-- ** * ** matches zero or more of the preceding characters or expressions.
+- **\*** matches zero or more of the preceding characters or expressions.
     `\{n,m\}` matches n to m occurrences of the preceding characters or expressions.
 
 Options:
 
 
-- **-a**, **--all**  By default only the standard buckets, used by a-put, are searched. Option `--all` defines that all the buckets of the project will be included in the search.
+- **-a**, **--all**  By default only the standard buckets, used by `a-put`, are searched. Option `--all` defines that all the buckets of the project will be included in the search.
 - **-f**, **--files** List the names of matching files inside the objects in addition to the object names.
 - **-p**,**--project _project_ID_** Search matches in the buckets of the defined project instead of the currently configured project. 
 - **-b**, **--bucket _bucket_name_** By default, all default buckets used by `a-put` are searched. The option _-bucket_ allows you to specify a single bucket for the search. Use this option also in cases where you have stored data in a bucket with a non-standard name.
 - **-s**, **-silent** Print only object names and the number of hits. If the _-f_ option is used, print the object name and the matching file names on one row.
 
-## a-info shows information about an uploaded dataset<a name="a-info"></a>
+### `a-info`
                              
 The command `a-info` allows you to get information about a dataset that has been uploaded to Allas using `a-put`.   
 
-```text
+```bash
 a-info bucket/object_name
 ```           
 If you execute this command without any object name, it will list basic information of all of the objects of the current project and a total summary about how much data and objects your Allas project contains.
-```text
+```bash
 a-info 
 ```   
 
                              
-## a-get retrieves stored data<a name="a-get"></a>
+### `a-get`
 
 This tool is used to download data that has been uploaded to the Allas service using the `a-put` command.
 The basic syntax:
-```text
+```bash
 a-get object_name
 ```
 By default, the object is retrieved, uncompressed and extracted to a file or directory that was used in upload. If a directory or file with the same name already exists, you must either remove the existing file or directory, or assign the downloaded data to a new directory with the `-target` option.
 
 Options:
 
-- **-p**, **--project _project_ID_** Retrieve data from the buckets of the defined project instead of the currently configured project. 
 - **-f**, **--file _file_name_** Retrieve only a specific file or directory from the stored dataset. **Note:** Define the full path of the file or directory within the stored object.
 - **-d** **--target_dir** <dir_name> If this option is defined, a new target directory is created and the data is retrieved there.
 - **-t** **--target_file** <file_name> Define a file name for the object for the object to be downloaded.
 - **-l** **--original_location**       Retrieve the data to the original location in the directory structure.
 - **--asis**                        Download the object without unpacking tar files and uncompressing zst compressed data.
-- **--s3cmd**                       Use S3 protocol and s3cmd command for data retrieval in stead of Swift protocol and rclone.
+- **--swift**                       Use Swift protocol for data retrieval in stead of S3 protocol.
 
-At the moment, _a-get_ can download only one object at a time. If you need to download large number of objects you need to use loops. For example to download all the objects in bucket _bucket_123_ , you could use commands:
+At the moment, `a-get` can download only one object at a time. If you need to download large number of objects you need to use loops. For example to download all the objects in bucket _bucket_123_ , you could use commands:
 
-```text
+```bash
 #make a list of objects
 a-list bucket_123 > object_list_bucket123
 
@@ -388,26 +365,28 @@ rm object_list_bucket123
 ```
 
 
-## a-delete<a name="a-delete"></a>
-a-delete is used to remove data that has been uploaded to Allas service using the a-put command.
+### `a-delete`
+`a-delete` is used to remove data that has been uploaded to Allas service using the `a-put` command.
 The basic syntax of the command is:
-<pre>a-delete object_name</pre>
+```bash
+a-delete object_name
+```
 
-By default _a-delete_ asks user to confirm the removal of an object. This checking can be skipped with option `-f`.
+By default `a-delete` asks user to confirm the removal of an object. This checking can be skipped with option `-f`.
 
-If you want to remove a bucket, you can use option `--rmb`. By default _a-delete --rmb_ removes only empty buckets. If you want to delete non-empty bucket, you need to add option `--FORCE` to the command.
+If you want to remove a bucket, you can use option `--rmb`. By default `a-delete --rmb` removes only empty buckets. If you want to delete non-empty bucket, you need to add option `--FORCE` to the command.
 
-## a-access<a name="a-access"></a>
+### `a-access`
 
 By default, only project members can read and write the data in a bucket.
 Members of the project can grant read and write access to the bucket and 
 the objects it contains, for other Allas projects or make the bucket publicly
 accessible to the internet.
 
-**a-access** is a tool to control access permissions (swift protocol) of a bucket in Allas.
+`a-access` is a tool to control access permissions (swift protocol) of a bucket in Allas.
 
 Syntax 
-```text
+```bash
 a-access +/-type project_id bucket
 ```
 Options:
@@ -422,7 +401,7 @@ Options:
 - **-p**,  **-public**                   Remove public read-only access to the bucket.
 
 For example, to allow members of project: _project_2001234_ to have read-only access to bucket: _my_data_bucket_, you can use command:
-```text
+```bash
 a-access +r project_2001234  my_data_bucket
 ```
 The access permissions are set similarly to the corresponding _segments bucket too.
@@ -432,42 +411,40 @@ not even in cases were the project has read and/or write permissions to the buck
 
 For example in this case a user, belonging to project _project_2001234_, 
 don't see the _my_data_bucket_ in the bucket list produced by command:
-```text  
+```bash
 a-list
 ```
 but the user can still list the contents of this bucket with command:  
-```text
+```bash
 a-list my_data_bucket
 ```
-And download objects from the bucket with a-get.
+And download objects from the bucket with `a-get`.
 
-a-access manages the access permissions only in the project and bucket level.
+`a-access` manages the access permissions only in the project and bucket level.
 Use **swift post** command for more sophisticated access control.
 
-If you run _a-access_ command for a bucket without any modification options,
+If you run `a-access` command for a bucket without any modification options,
 it will print out the current settings of the bucket.
 
 
-### Configuring your a-commands
+## Configuring your `a`-commands
 
-A users can modify the default settings of a-commands by making a configuration file named as **.a_tools_conf** to their **home directory**.  In this file you can set default values for many of the functions that are defined with a-put command options.
+A users can modify the default settings of `a`-commands by making a configuration file named as **.a_tools_conf** to their **home directory**.  In this file you can set default values for many of the functions that are defined with `a-put` command options.
 
-For example, if you are working mostly with files that would benefit from compression, you might like to use the _--compress_ option with a-put. If you want this to be default setting you could create .a_tools_conf file
+For example, if you want to switch `a`-commands to use by default Swift protocol, you could create .a_tools_conf file
 that contains setting:
 
 ```text
-compression=1
+mode=swift
 ```
 Now command:
-```text
+```bash
 a-put my_data.b
 ```
-will compress the data during the upload process (that would normally not be the case). However, you can still skip compression with option _--nc_.
+will upload the data to Allas using Swift protocol. However, you can still use S3 protocol with option _--s3_.
 
-```text
-a-put --nc my_data.b
+```bash
+a-put --s3 my_data.b
 ```
  
-You can check most commonly used settings from this sample [.a_tools_conf](https://github.com/CSCfi/allas-cli-utils/edit/master/.a_tools_conf) file. Copy the sample file to your home directory and un-comment and define the variables you wish to use.
-
-
+You can check most commonly used settings from this sample [`.a_tools_conf`:material-open-in-new:](https://github.com/CSCfi/allas-cli-utils/edit/master/.a_tools_conf){ target=_blank } file. Copy the sample file to your home directory and un-comment and define the variables you wish to use.

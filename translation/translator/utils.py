@@ -1,0 +1,178 @@
+"""Provides utility functions.
+"""
+import os
+import pathlib
+import logging
+import itertools
+
+import yaml
+
+from .constants import DEFAULTS
+
+
+logger = logging.getLogger(__name__)
+
+
+def _get_config_filepath(filename: str) -> pathlib.Path:
+    module_path = pathlib.Path(__file__).parent
+
+    return module_path.parent / filename
+
+
+def _get_attrs(obj, attr_names):
+    """Returns a dict of attributes listed in attr_names for obj.
+    """
+    return {attr: getattr(obj, attr)
+            for attr
+            in dir(obj)
+            if attr in attr_names}
+
+
+def check_environment(*env_var_names):
+    """Asserts that every variable in 'env_var_names' is defined in the
+    environment.
+    """
+    for var_name in env_var_names:
+        assert var_name in os.environ, f"{var_name} not found in environment"
+
+
+def md_filter(diff_obj):
+    """Return True if diff_obj describes a Markdown file.
+    """
+    diff_attrs = _get_attrs(diff_obj, ("a_path", "b_path", "rename_to",))
+
+    return any(d_path.lower().endswith(".md")
+               for d_path
+               in _get_attrs(diff_obj, diff_attrs).values()
+               if isinstance(d_path, str))
+
+
+def batched(iterable, n):
+    """Yield successive n-sized batches from iterable.
+    """
+    # https://docs.python.org/3.11/library/itertools.html#itertools-recipes
+    if n < 1:
+        raise ValueError('n must be at least one')
+    it = iter(iterable)
+    while batch := tuple(itertools.islice(it, n)):
+        yield batch
+
+
+def get_excluded_filepaths(src_prefix):
+    """Returns a list of file paths, relative to src_prefix, to exclude from
+    translation.
+    """
+    def excludes_filter(path_obj):
+        if path_obj.is_file():
+            return True
+
+        missing = path_obj.relative_to(src_prefix)
+        logger.warning("Non-existing file found in %s: %s",
+                       DEFAULTS.excludes_filename,
+                       missing)
+        return False
+
+    excludes_path = _get_config_filepath(DEFAULTS.excludes_filename)
+    try:
+        with excludes_path.open(mode="rt", encoding="utf-8") as excludes_txt:
+            lines = filter(lambda line: line and not line.startswith("#"),
+                           (txt_line.strip() for txt_line in excludes_txt.readlines()))
+
+            return list(filter(excludes_filter,
+                               (pathlib.Path(src_prefix) / exclude
+                                for exclude in lines)))
+
+    except FileNotFoundError as e:
+        logger.warning("Can't read list of excluded files: %s", str(e))
+
+        return []
+
+
+def _read_force_yaml(repo, commit_sha: str) -> dict[str, dict]:
+    """Returns the contents of force.yml at 'commit_sha' normalised into a
+    dict of {label: {path: [lang_code, ...]}}. A missing or malformed file is
+    treated as empty.
+    """
+    blob_path = f"{DEFAULTS.repo_config_dir}/{DEFAULTS.force_filename}"
+    try:
+        blob = repo.commit(commit_sha).tree / blob_path
+        force = yaml.safe_load(blob.data_stream.read()) or []
+    except KeyError:
+        logger.info("No '%s' at %s.", blob_path, commit_sha)
+        return {}
+    except yaml.YAMLError as e:
+        logger.warning("Failed to parse '%s' at %s: '%s'",
+                       blob_path, commit_sha, str(e))
+        return {}
+
+    batches = {}
+    if not isinstance(force, list):
+        logger.warning("'%s' at %s is not a list, ignoring.",
+                       blob_path, commit_sha)
+        return batches
+
+    for entry in force:
+        if not isinstance(entry, dict):
+            continue
+        for label, paths in entry.items():
+            if isinstance(paths, dict):
+                batches[str(label)] = {str(path): list(langs or [])
+                                       for path, langs in paths.items()}
+    return batches
+
+
+def get_forced_filepaths(repo,
+                         latest_sha: str,
+                         head_sha: str,
+                         lang_code: str) -> list[pathlib.Path]:
+    """Returns a list of file paths to re-translate into 'lang_code'.
+
+    A batch in force.yml is forced if its label is present at 'head_sha' but
+    not at 'latest_sha' (the commit of the previous translation run), or if
+    its contents differ between the two. Since every successful translation
+    run advances 'latest_sha', each batch is applied exactly once.
+    """
+    latest = _read_force_yaml(repo, latest_sha)
+    head = _read_force_yaml(repo, head_sha)
+
+    forced_paths = {}
+    for label, paths in head.items():
+        if latest.get(label) == paths:
+            continue
+        logger.info("Applying forced re-translation batch '%s'.", label)
+        for path, languages in paths.items():
+            if len(languages) == 0 or lang_code in languages:
+                forced_paths[path] = pathlib.Path(path)
+
+    n_forced_paths = len(forced_paths)
+    if n_forced_paths > 0:
+        logger.info("Forcing %i re-translations.", n_forced_paths)
+
+    return list(forced_paths.values())
+
+
+def get_dictionary(lang_code):
+    """Returns a dict of translation instructions for 'lang_code'.
+    """
+    dictionary_path = _get_config_filepath(DEFAULTS.dictionary_filename)
+    src = DEFAULTS.source_lang_code
+    tgt = lang_code
+    try:
+        with dictionary_path.open(mode="rt", encoding="utf-8") as dict_yaml:
+            entries = yaml.safe_load(dict_yaml)
+            return {entry[src]: entry[tgt]
+                    for entry
+                    in entries
+                    if all(key in entry for key in (src, tgt,))}
+    except FileNotFoundError as e:
+        logger.warning("Can't read translation dictionary: '%s'", str(e))
+    except TypeError:
+        pass
+
+    return {}
+
+
+def mkparents(path: pathlib.Path):
+    """Creates parent directories for path.
+    """
+    path.parent.mkdir(parents=True, exist_ok=True)

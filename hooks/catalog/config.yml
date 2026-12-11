@@ -1,0 +1,87 @@
+# The path where generated JSON file is placed.
+export_filepath: apps/catalog.json
+
+export_props:
+  # The fields included for apps in the generated JSON file.
+  - name
+  - description
+  - license_type
+  - disciplines
+  - available_on
+  - url
+
+# Template file used in rendering app index pages
+index_template: apps-index.html
+
+listing_order:
+  # The literal order of categories on the app index pages. Categories
+  # not included (string-valued) and categories with fallback key set to
+  # true (mapping-valued) will appear (in undefined order) below the categories
+  # listed here.
+  #
+  # Categories not included below (string-valued) and categories
+  # with the 'fallback' key set to 'true' (mapping-valued) will
+  # appear (in undefined order) below the categories listed here.
+  #
+  # Examples include the license type 'Other' (not included below)
+  # and the 'Miscellaneous' discipline (fallback: true).
+  #
+  # *** IMPORTANT: If these are changed, translations need to be provided
+  # in overrides/catalog/partials/translation.html ***
+  #
+  license_types:
+    - Free
+    - Academic
+    - Non-commercial
+  disciplines:
+    - name: "Biosciences"
+    - name: "Chemistry"
+    - name: "Computational Engineering"
+    - name: "Data Analytics and Machine Learning"
+    - name: "Geosciences"
+    - name: "Language Research and Other Digital Humanities and Social Sciences"
+    - name: "Mathematics and Statistics"
+    - name: "Physics"
+    - name: "Quantum"
+    - name: "Miscellaneous"
+      fallback: true
+  systems:
+    - name: Roihu
+      description: "New national CSC supercomputer replacing Puhti and Mahti"
+    - name: Mahti
+      description: "CSC supercomputer for massively parallel jobs"
+    - name: Puhti
+      description: "CSC supercomputer for small and medium jobs"
+    - name: LUMI
+      description: "EuroHPC supercomputer for CPU and especially GPU jobs"
+
+appendix:
+  - name: "Chipster"
+    description: "Easy-to-use analysis platform for RNA-seq, single cell RNA-seq and other NGS data"
+    disciplines:
+      - "Biosciences"
+    doc: "https://chipster.csc.fi/"
+
+  - name: "Finnish Tagtools"
+    description: "Finnish Tagtools"
+    disciplines:
+      - "Language Research and Other Digital Humanities and Social Sciences"
+    doc: "http://urn.fi/urn:nbn:fi:lb-201908161"
+
+  - name: "HFST"
+    description: "Helsinki Finite-State Transducer Technology"
+    disciplines:
+      - "Language Research and Other Digital Humanities and Social Sciences"
+    doc: "http://urn.fi/urn:nbn:fi:lb-20140730183"
+
+  - name: "HFST-fi"
+    description: "Helsinki Finite-State Technology for Finnish"
+    disciplines:
+      - "Language Research and Other Digital Humanities and Social Sciences"
+    doc: "http://urn.fi/urn:nbn:fi:lb-201509034"
+
+  - name: "HFST-sv"
+    description: "Helsinki Finite-State Technology for Swedish"
+    disciplines:
+      - "Language Research and Other Digital Humanities and Social Sciences"
+    doc: "http://urn.fi/urn:nbn:fi:lb-201509035"

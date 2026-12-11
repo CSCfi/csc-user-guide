@@ -1,6 +1,15 @@
 ---
 tags:
   - Free
+catalog:
+  name: JAX
+  description: Autograd and XLA, brought together for high-performance machine learning
+  license_type: Free
+  disciplines:
+    - Data Analytics and Machine Learning
+  available_on:
+    - LUMI
+    - Roihu
 ---
 
 # JAX
@@ -8,26 +17,26 @@ tags:
 JAX is Autograd and XLA, brought together for high-performance machine
 learning research.
 
+!!! info "News"
+
+    **25.6.2026** JAX is now available on Roihu-GPU, the module has been 
+    renamed `python-jax`.
+
 
 ## Available
 
 Currently supported JAX versions:
 
-| Version | Module             | Puhti   | Mahti   | LUMI       | Notes          |
-|:-------:|--------------------|:-------:|:-------:|:----------:|----------------|
-| 0.5.0   | `jax/0.5.0`        | default | default | -          | all packages   |
-|         | `jax/0.5.0-small`  | X       | X       | -          | framework only |
-| 0.4.38  | `jax/0.4.38`       | X       | X       | default*   | all packages   |
-|         | `jax/0.4.38-small` | X       | X       | X*         | framework only |
-| 0.4.30  | `jax/0.4.30`       | X       | X       | X*         | all packages   |
-|         | `jax/0.4.30-small` | X       | X       | X*         | framework only |
-| 0.4.23  | `jax/0.4.23-py3.9` | X       | X       | X*         |                |
-| 0.4.20  | `jax/0.4.20`       | X       | X       | X*         |                |
-| 0.4.18  | `jax/0.4.18`       | -       | -       | X*         |                |
-| 0.4.14  | `jax/0.4.14`       | X       | X       | -          |                |
-| 0.4.13  | `jax/0.4.13`       | X       | X       | -          |                |
-| 0.4.1   | `jax/0.4.1`        | X       | X       | -          |                |
-| 0.3.13  | `jax/0.3.13`       | X       | X       | -          |                |
+| Version | Module             | Roihu-GPU | LUMI     | Notes                |
+|:-------:|--------------------|-----------|:--------:|----------------------|
+| 0.10.2  | `python-jax/0.10`  | X         | -        | Default on Roihu-GPU |
+| 0.4.38  | `jax/0.4.38`       |           | default* | all packages         |
+|         | `jax/0.4.38-small` |           | X*       | framework only       |
+| 0.4.30  | `jax/0.4.30`       |           | X*       | all packages         |
+|         | `jax/0.4.30-small` |           | X*       | framework only       |
+| 0.4.23  | `jax/0.4.23-py3.9` |           | X*       |                      |
+| 0.4.20  | `jax/0.4.20`       |           | X*       |                      |
+| 0.4.18  | `jax/0.4.18`       |           | X*       |                      |
 
 The modules contain [JAX](https://github.com/google/jax/) for Python with GPU support via CUDA/ROCm as well as a large list of additional python packages commonly used together with JAX.
 The Python version differs between modules releases. Modules with JAX version up to 0.4.23 use Python 3.9, later modules use Python 3.12.
@@ -46,20 +55,17 @@ Since version 0.4.30, the JAX module comes in two flavours:
   check `pip list` for a full list of all included packages. These follow the naming scheme `jax/<version>`,
   or you can simply use `jax` to load the default (latest) version.
 
-!!! note
-
-    Since JAX releases new versions on a somewhat irregular schedule
-    we will not make all new versions immediately available.
-    Instead we endeavour to update the JAX version available on our systems approximately every six months, targeting February and August, on a best effort basis.
+On Roihu-GPU there is only a single module with a full set of
+packages. The module on Roihu-GPU has been renamed to `python-jax`.
 
 All modules are based on containers using Apptainer (previously known
-as Singularity). Wrapper scripts have been provided via [tykky](../computing/containers/tykky.md)
+as Singularity). Wrapper scripts have been provided via [tykky](../supercomputing/containers/tykky.md)
 so that common commands such as `python`, `python3`, `pip` and `pip3` and
 those provided by installed packages should work as normal.
 For other commands, you may need to prefix them with
 `apptainer_wrapper exec`. For more information, see [CSC's general
 instructions on how to run Apptainer
-containers](../computing/containers/run-existing.md).
+containers](../supercomputing/containers/index.md#running-containers).
 
 
 ## Additional packages
@@ -73,6 +79,10 @@ If you think that some important package should be included in the
 module provided by CSC, please [contact our
 servicedesk](../support/contact.md).
 
+If adding a few packages with `pip` is not enough, you can also build
+your own containers, for example by [extending CSC's machine learning
+containers](../supercomputing/containers/index.md#ml-containers).
+
 ## License
 
 JAX is licensed under [Apache License
@@ -80,20 +90,15 @@ JAX is licensed under [Apache License
 
 ## Usage
 
-To use the default version (most-recent) on Puhti or Mahti, initialize it with:
+To use the default version of JAX on Roihu-GPU, initialize it with:
 
-```bash
-module load jax
-```
-
-or
-```bash
-module load jax/small
+```text
+module load python-jax
 ```
 
 To access CSC-installed JAX on LUMI:
 
-```bash
+```text
 module use /appl/local/csc/modulefiles/
 module load jax  # jax/small
 ```
@@ -102,7 +107,7 @@ module load jax  # jax/small
 
     In your scripts we recommend to fix the version so that
     changes in future upgrades do not break scripts, e.g.,:
-    `module load jax/0.5.0` or `module load jax/0.5.0-small`
+    `module load jax/0.10` (Roihu-GPU) or `module load jax/0.4.30-small` (LUMI)
 
 Please note that the JAX modules already include the corresponding
 CUDA and cuDNN or ROCm libraries, so **there is no need to load any
@@ -111,7 +116,8 @@ cuda, cudnn, or rocm modules separately!**
 This will show all available versions of JAX:
 
 ```bash
-module avail jax
+module avail python-jax  # on Roihu-GPU
+module avail jax         # on LUMI
 ```
 
 !!! note
@@ -119,18 +125,18 @@ module avail jax
     Note that the login nodes are not intended for heavy computing,
     please use slurm batch jobs instead. See our [instructions on how
     to use the batch job
-    system](../computing/running/getting-started.md).
+    system](../supercomputing/running/index.md).
 
 !!! note
 
     Please **do not read a huge number of files from the shared file system**, use
     fast local disk or package your data into larger files instead! See the [Data
     storage section in our machine learning
-    guide](../support/tutorials/ml-data.md) for more details.
+    guide](../support/tutorials/ml-guide/data.md) for more details.
 
 ## More information
 
-- [CSC's Machine learning guide](../support/tutorials/ml-guide.md)
+- [CSC's Machine learning guide](../support/tutorials/ml-guide/index.md)
 - [JAX in LUMI Software Library](https://lumi-supercomputer.github.io/LUMI-EasyBuild-docs/j/jax/)
 - [JAX GitHub page](https://github.com/google/jax)
 - [JAX reference documentation](https://jax.readthedocs.io/en/latest/)

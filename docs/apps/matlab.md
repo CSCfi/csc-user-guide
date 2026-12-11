@@ -1,70 +1,105 @@
 ---
 tags:
   - Academic
-system:
-  - www-puhti
-  - www-lumi
+catalog:
+  name: MATLAB
+  description: High-level technical computing language
+  license_type: Academic
+  disciplines:
+    - Mathematics and Statistics
+  available_on:
+    - web_interfaces:
+        - LUMI
+        - Roihu
+    - LUMI
+    - Roihu
 ---
 
 # MATLAB
+
 [MATLAB](https://mathworks.com/products/matlab.html) is a high-level technical computing language and interactive environment for algorithm development, data visualization, data analysis, and numeric computation.
 
 [TOC]
 
 
 ## License
-MATLAB is proprietary software.
 
+MATLAB is proprietary software that requires a valid license to use
+It is freely available for academic use.
+CSC provides the following licenses, shared between all users, for **academic** use:
+
+=== "Roihu"
+
+    A network license `1766@license4.csc.fi` provides the following academic licenses for Roihu: 5 MATLAB, 2 Parallel Computing Toolbox, 500 MATLAB Parallel Server.
+    The academic license allows use only for affiliates, that is, staff and students, of Finnish higher education institutions.
+
+=== "LUMI"
+
+    A network license `1766@license10.csc.fi` provides the following academic licenses for LUMI: 25 MATLAB, 25 Simulink, 25 Control System Toolbox, 25 Curve Fitting Toolbox, 25 Deep Learning Toolbox, 25 Global Optimization Toolbox, 25 Image Processing Toolbox, 25 Optimization Toolbox, 25 Parallel Computing Toolbox, 25 Signal Processing Toolbox, 25 Statistics and Machine Learning Toolbox, 25 Wavelet Toolbox.
+    The academic license allows use only for teaching and academic research at degree-granting institutes.
+
+!!! info
+    If you are a user from a commercial company or research institute, you must bring and use your own **commercial** license.
+    Please [contact CSC Service Desk](../support/contact.md) for further instructions.
 
 ## Available
-### Puhti - Interactive MATLAB
-Puhti has MATLAB installations for interactive use and batch jobs.
-The interactive MATLAB is intended for temporary, light pre- and postprocessing of data.
-It is available as follows:
 
-- License: Academic
-- Versions: from R2023a to R2024b
-- Toolboxes: Parallel Computing Toolbox.
-  There are 2 licenses for each toolbox.
+We offer three ways to use MATLAB on CSC supercomputers.
+The best choice depends on your needs.
 
-### Puhti - MATLAB Parallel Server
-MATLAB Parallel Server (MPS) allows sending work as a batch job from a local MATLAB installation to Puhti.
-It is available as follows:
+1. **MATLAB web application** is best for interactive use.
+It works like the desktop version and it's available on Roihu-CPU and LUMI.
 
-- License: Academic
-- Versions: from R2021a to R2024b
-- Toolboxes: MATLAB Parallel Server.
-  There is license for using upto 500 computing cores simultaneously.
-  Furthermore, toolboxes that you have license on your local MATLAB license can also be used with MATLAB Parallel Server.
+2. **MATLAB command-line interface** is good for basic interactive and batch work.
+Available on Roihu-CPU and LUMI.
 
-The academic license allows use only for the affiliates, that is staff and students, of Finnish higher education institutions.
-If you are a user from a commercial company or Finnish research institute, please [contact CSC Service Desk](../support/contact.md) for further instructions.
+3. **[MATLAB Parallel Server](matlab-parallel-server.md)** is best for batch computing.
+You send jobs from your local MATLAB to the Roihu supercomputer.
+Your local toolboxes work on the supercomputer too.
 
-### LUMI - Interactive MATLAB
-LUMI has MATLAB an installation for interactive use.
+All options support MATLAB versions R2023b to R2026b.
 
-- License: Academic
-- Versions: from R2023b to R2024a
-- Toolboxes: Simulink, Control System Toolbox, Curve Fitting Toolbox, Deep Learning Toolbox, Global Optimization Toolbox, Image Processing Toolbox, Optimization Toolbox, Parallel Computing Toolbox, Signal Processing Toolbox, Statistics and Machine Learning Toolbox, Wavelet Toolbox.
-  There are 25 licenses of each toolbox.
+## MATLAB web application
 
-The academic license allows use only for teaching and academic research at a degree-granting institute.
+![MATLAB web application](https://a3s.fi/docs-files/apps/matlab-ood-interface.png){width=1000}
+
+We recommend using the [web interface](../supercomputing/webinterface/index.md) to use MATLAB interactively.
+
+1. Start by logging into the web interface of the cluster you want to use: [www.roihu.csc.fi](https://www.roihu.csc.fi) or [www.lumi.csc.fi](https://www.lumi.csc.fi).
+
+2. Then press the MATLAB icon to choose the MATLAB web application.
+    - ![MATLAB OOD pinned apps](https://a3s.fi/docs-files/apps/matlab-ood-pinned-apps.png){width=400}
+
+3. In the submit form, select appropriate resources for your session.
+We recommend at least 8 GB of memory before launching the MATLAB application.
+The MATLAB web application by itself consumes around 4 GB of memory.
+    - ![MATLAB OOD form](https://a3s.fi/docs-files/apps/matlab-ood-form.png){width=400}
+
+4. You will be presented with the MATLAB web application license GUI.
+Select Online License Manager to log in with your MathWorks credentials.
+If you don't have a MathWorks account, you need to [create a MathWorks account](https://www.mathworks.com/mwaccount/account/create) with your university's or organization's email address.
+Alternatively, select Network License Manager to use a network license.
+    - ![MATLAB license GUI](https://a3s.fi/docs-files/apps/matlab-ood-license-menu.png){width=400}
+
+5. The MATLAB application takes a couple of minutes to load.
+Then press Connect to MATLAB and the web application will open.
+
+!!! error
+    If you are trying to log in using MathWorks credentials, but the MATLAB license GUI automatically loads the CSC license server, you need to clear the cached credentials first.
+    To do this:
+
+    1. Open the **Login node shell** application in the web interface.
+    2. Run the following command to remove the cached credentials:
+       ```bash
+       rm -rf "$HOME/.matlab/MWI"
+       ```
 
 
-## Using interactive MATLAB on Puhti and LUMI
-### Command-line interface
-We can run an interactive MATLAB session on the command line.
-We first need to make a reservation using Slurm:
+## MATLAB command-line interface
 
-```bash
-srun --account=project_id --partition=small --time=0:15:00 --cpus-per-task=1 --mem-per-cpu=4g --pty bash
-```
+=== "Roihu-CPU"
 
-Please, replace the `project_id` with your project identifier, otherwise the script will fail.
-
-=== "Puhti"
-
-    Then, we need to load the MATLAB module:
+    On Roihu-CPU, you can load the MATLAB module as follows:
 
     ```bash
     module load matlab
@@ -72,46 +107,74 @@ Please, replace the `project_id` with your project identifier, otherwise the scr
 
 === "LUMI"
 
-    On LUMI, we must add the module files under CSC's local directory to the module path before loading the module.
+    On LUMI, you must add the module files under CSC's local directory to the module path before loading the module as follows:
 
     ```bash
     module use /appl/local/csc/modulefiles
     module load matlab
     ```
 
-Now `matlab`, `mbuild`, `mex` and `mcc` commands are available.
-For example, we can open the MATLAB command line interface as follows:
+You can use the MATLAB command-line interface with your own license (recommended) using Login Named User or Online Licensing modes.
+Both will prompt for your MathWorks username and password.
+Use via Login Named User (LNU):
 
 ```bash
-matlab -nodisplay
+matlab -nodisplay -licmode online
 ```
 
-We can also run MATLAB scripts using the batch mode as follows:
+Use via Online Licensing (OLL):
+
+```bash
+matlab -nodisplay -licmode onlinelicensing
+```
+
+Alternatively, you can use the license pointed to by the `MLM_LICENSE_FILE` environment variable's value, which defaults to the CSC-provided academic license.
+
+You can also run MATLAB scripts using the batch mode as follows:
 
 ```bash
 matlab -batch <script>
 ```
 
+You can use a different license by setting the following environment variable before starting MATLAB:
 
-### Web interface
-We can also use the [web interface](../computing/webinterface/index.md) for interactive MATLAB sessions.
-First, we need to log into [www.puhti.csc.fi](https://www.puhti.csc.fi) or [www.lumi.csc.fi](https://www.lumi.csc.fi).
-Then, we have two options:
+```bash
+export MLM_LICENSE_FILE="port@mylicenseserver.com"
+```
 
-1. We can use **MATLAB web application** which opens a web version of the MATLAB graphical user interface.
+## MATLAB Parallel Server
 
-2. We can use the **Desktop application** and click the MATLAB icon to open the desktop version of MATLAB graphical user interface.
+To submit batch jobs to Roihu from MATLAB on your own computer, see [MATLAB Parallel Server](matlab-parallel-server.md).
 
-_On the LUMI Desktop Application, Matlab can be found via the menu button in the bottom left corner. Simply search for matlab and click the icon / drag it to the desktop to easily find it again._
+## Computational threads and parallel computing toolbox
 
-We need to set atleast 4 GB of memory before launching the MATLAB application.
+MATLAB's linear algebra operations, element-wise operations on large arrays, and built-in mathematical operations have built-in threading, which is controlled by `maxNumCompThreads`.
+MATLAB typically sets it automatically to the correct value, even in Slurm jobs.
+You can compare the effects of setting one versus two threads for matrix multiplication by running the following MATLAB script:
 
+```matlab title="compthreads.m"
+A = rand(1000, 1000);
 
-## Parallel computing on MATLAB
-In MATLAB, we can parallelize code using the high-level contructs from the [Parallel Computing Toolbox](https://mathworks.com/help/parallel-computing/index.html).
-Consider the following serial code written in `funcSerial.m` file that pauses for one second `n` times and measures the execution time:
+% One thread
+maxNumCompThreads(1);
+t0 = tic;
+B = A*A;
+t1 = toc(t0);
 
-```matlab
+% Two threads
+maxNumCompThreads(2);
+t2 = tic;
+C = A*A;
+t3 = toc(t2);
+
+% Compare times
+fprintf("One thread : %g\nTwo threads: %g\n", t1, t3);
+```
+
+We can also parallelize code in MATLAB using the high-level constructs from the [Parallel Computing Toolbox](https://mathworks.com/help/parallel-computing/index.html).
+Consider the following serial code that pauses for one second `n` times and measures the execution time:
+
+```matlab title="funcSerial.m"
 function t = funcSerial(n)
 t0 = tic;
 for idx = 1:n
@@ -124,12 +187,12 @@ end
 The following serial execution should run for around two seconds:
 
 ```matlab
-funcSerial(2)
+t_serial = funcSerial(2)
 ```
 
-We can parallelize the function using the parallel for-loop construct, `parfor`, written into `funcParallel.m` file as follows:
+We can parallelize the function using the parallel for-loop construct, `parfor`, as follows:
 
-```matlab
+```matlab title="funcParallel.m"
 function t = funcParallel(n)
 t0 = tic;
 parfor idx = 1:n
@@ -140,258 +203,144 @@ end
 ```
 
 To run parallel code, we need to create a parallel pool using processes or threads and then run the parallel code.
-We can create a parallel pool using two processes and run the parallel code with the same argument as serial but it should only take around one second:
+We can create a parallel pool using two processes and run the parallel code with the same argument as the serial version, but it should only take around one second:
 
-```matlab
-pool = parpool('Processes', 2);
-funcParallel(2)
+```matlab title="funcProcesses.m"
+function t = funcProcesses(n)
+pool = parpool('Processes', n);
+t = funcParallel(n);
 delete(pool);
+end
 ```
 
-Same using parallel pool with threads:
-
 ```matlab
-pool = parpool('Threads', 2);
-funcParallel(2)
+t_processes = funcProcesses(2)
+```
+
+Here's the same using a parallel pool with threads:
+
+```matlab title="funcThreads.m"
+function t = funcThreads(n)
+pool = parpool('Threads', n);
+t = funcParallel(n);
 delete(pool);
+end
 ```
 
-With MATLAB Parallel Server we can also create parallel pools to Puhti and run parallel code there.
+```matlab
+t_threads = funcThreads(2)
+```
 
-<!-- TODO: Constructs for using GPUs are also available. -->
+It is also possible to use GPUs in MATLAB, but only Nvidia GPUs are supported.
+
+We can query the available GPU devices and perform computation on the GPU as follows:
+
+```matlab title="funcGPU.m"
+function C = funcGPU(n)
+gpuDevice();
+A_gpu = gpuArray(rand(n, n));
+B_gpu = gpuArray(rand(n, n));
+C_gpu = A_gpu * B_gpu;
+C = gather(C_gpu);
+end
+```
+
+Let's run the function:
+
+```matlab
+C = funcGPU(1000);
+```
 
 
-## Submitting work from local MATLAB to Puhti using MATLAB Parallel Server
-### Configuring MPS on local MATLAB
-Puhti's MATLAB Parallel Server (MPS) allows users to send batch jobs from a local MATLAB session to the Puhti cluster.
-Using Puhti MPS requires a local MATLAB installation with a supported MATLAB version and the Parallel Computing Toolbox and access to the Puhti cluster.
-We can configure MPS on a local computer using the following instructions.
+## Extending the MATLAB environment
 
-1. Log in and out to Puhti via SSH client to ensure you have a home directory.
-2. Download the configuration script archive [**mps_puhti.zip**](https://github.com/CSCfi/csc-env-matlab/raw/refs/heads/main/config/mps_puhti.zip) for Puhti.
-3. Create a local MATLAB configuration directory.
-4. Extract the configurations to the configuration directory.
-5. Add the directory to the unzipped configuration files to MATLAB's path using `addpath` and `savepath` functions in MATLAB.
-6. Configure your MATLAB to submit jobs to Puhti by calling `configCluster` in MATLAB and supply your username to the prompt.
+CSC's MATLAB installation runs inside an [Apptainer container](../supercomputing/containers/index.md).
+If you need software that the installation does not provide, such as a Python interpreter, extra system libraries, or command-line tools that your MATLAB code calls, you can build your own container image on top of CSC's MATLAB image and use it with the `matlab` module.
 
+Since MATLAB is available on Roihu-CPU, build the container on the Roihu-CPU login node or on a Roihu-CPU compute node.
+See [Building container images](../supercomputing/containers/index.md#building-container-images) for general instructions and best practices about building containers on CSC supercomputers.
 
-#### Linux and MacOS
-Step 1: Run in shell:
+### Writing the definition file
+
+We extend CSC's MATLAB image by using it as the base image of the container, that is, by bootstrapping from a local image.
+You can see the path of the image that a specific MATLAB version uses as follows:
 
 ```bash
-ssh <username>@puhti.csc.fi exit
+module show matlab/r2026a
 ```
 
-Step 2: Run in shell:
+The MATLAB image is built on Rocky Linux, thus we install software into it with the DNF package manager.
+Here is an example of installing the [MATLAB engine for Python](https://www.mathworks.com/help/matlab/matlab_external/install-the-matlab-engine-for-python.html) on top of the MATLAB image:
+
+```sh title="matlab.def"
+Bootstrap: localimage
+From: /appl/soft/manual/general/x86_64/matlab/r2026a/matlab.sif
+
+%post
+    # Install Python
+    dnf install -y python3.11 python3.11-pip
+
+    # Install MATLAB engine into a virtual environment
+    cd /opt
+    python3.11 -m venv venv
+    . venv/bin/activate
+    export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/opt/matlab/bin/glnxa64
+    python3.11 -m pip install matlabengine
+
+%environment
+    PATH=/opt/venv/bin:$PATH
+    LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/opt/matlab/bin/glnxa64
+```
+
+The `matlabengine` package must match the MATLAB version of the base image.
+The `%environment` section makes the virtual environment and the MATLAB libraries available at runtime, so that `python3` resolves to the Python of the virtual environment and `import matlab.engine` finds the MATLAB libraries.
+
+### Building the container
+
+We build the container from the definition file (`matlab.def`) into a container image (`matlab.sif`) using fakeroot.
+The MATLAB image is large, so build it on scratch (replace `<project>` with your project) and keep an eye on your [quota](../supercomputing/disk.md):
 
 ```bash
-curl --location --output "$HOME/Downloads/mps_puhti.zip" https://github.com/CSCfi/csc-env-matlab/raw/refs/heads/main/config/mps_puhti.zip
+cd /scratch/<project>
+apptainer build --fakeroot --bind="$TMPDIR:/tmp" matlab.sif matlab.def
 ```
 
-Step 3: Run in shell:
+The build takes a while because Apptainer has to copy and recompress the whole base image.
+
+### Using the custom container
+
+Load the same MATLAB version that you used as the base image and point the `MATLAB_SIF_IMAGE` environment variable to your own image:
 
 ```bash
-mkdir -p "$HOME/.matlab"
+module load matlab/r2026a
+export MATLAB_SIF_IMAGE=/scratch/<project>/matlab.sif
 ```
 
-Step 4: Run in shell:
-```bash
-unzip "$HOME/Downloads/mps_puhti.zip" -d "$HOME/.matlab/mps_puhti"
-```
-
-Step 5: Run in MATLAB:
-```matlab
-addpath(fullfile(getenv("HOME"), ".matlab", "mps_puhti"))
-savepath
-```
-
-Step 6: Run in MATLAB:
-```matlab
-configCluster
-```
-
-#### Windows
-Step 1: Run in Windows Powershell:
+The MATLAB commands provided by the module now run inside your own image:
 
 ```bash
-ssh <username>@puhti.csc.fi exit
+matlab -nodisplay
 ```
 
-Step 2: Run in Windows Powershell:
-
-```powershell
-Invoke-WebRequest -Uri "https://github.com/CSCfi/csc-env-matlab/raw/refs/heads/main/config/mps_puhti.zip" -OutFile "$env:USERPROFILE\Downloads\mps_puhti.zip"
-```
-
-Step 3: Run in Windows Powershell:
-
-```powershell
-New-Item -Path "$env:APPDATA\Mathworks\MATLAB" -ItemType Directory -Force 
-```
-
-Step 4: Run in Windows Powershell:
-```powershell
-Expand-Archive -Path "$env:USERPROFILE\Downloads\mps_puhti.zip" -DestinationPath "$env:APPDATA\Mathworks\MATLAB\mps_puhti"
-```
-
-Step 5: Run in MATLAB:
-```matlab
-addpath(fullfile(getenv("APPDATA"), "Mathworks", "MATLAB", "mps_puhti"))
-savepath
-```
-
-Step 6: Run in MATLAB:
-```matlab
-configCluster
-```
-
-
-### Submitting serial jobs
-Before submitting the batch job, we have to specify the resource reservation using `parcluster`.
-Because the `parcluster` is stateful, it is safest to explicitly unset properties we don't use by setting them to the empty string `''`.
-Furthermore, `CPUsPerNode` is set automatically by the `batch` command, thus we unset it.
-For example, a simple CPU reservation looks as follows:
-
-```matlab
-c = parcluster;
-% Replace 'project_id' to your project identifier, otherwise the script will fail.
-c.AdditionalProperties.ComputingProject = 'project_id';
-c.AdditionalProperties.Partition = 'small';
-c.AdditionalProperties.WallTime = '00:15:00';
-c.AdditionalProperties.CPUsPerNode = '';
-c.AdditionalProperties.MemPerCPU = '4g';
-c.AdditionalProperties.GpuCard = '';
-c.AdditionalProperties.GPUsPerNode = '';
-c.AdditionalProperties.EmailAddress = '';
-```
-
-Now, we can use the [`batch`](http://se.mathworks.com/help/distcomp/batch.html) function to submit a job to Puhti.
-It returns a job object which we can use to access the output of the submitted job.
-
-The first time you submit a job, MATLAB will prompt you to choose between password or SSH key authentication.
-Password authentication is no longer supported on Puhti, so you must select SSH key authentication.
-Provide the path to your private key and enter the password for the private key if one exists.
-MATLAB will store the path to your key and will not request it again in future sessions.
-
-We can submit a simple test job that returns the current working directory as follows:
-
-```matlab
-j = batch(c, @pwd, 1, {}, 'CurrentFolder', '.', 'AutoAddClientPath', false)
-```
-
-In the example, we set the working directory to the home directory by setting `'CurrentFolder'` to `'.'`.
-Also, we should disable MATLAB from adding the local MATLAB search path to the remote workers by setting `'AutoAddClientPath'` to `false`.
-
-
-### Submitting parallel jobs
-Let's create a reservation:
-
-```matlab
-c = parcluster;
-% Replace 'project_id' to your project identifier, otherwise the script will fail.
-c.AdditionalProperties.ComputingProject = 'project_id';
-c.AdditionalProperties.Partition = 'small';
-c.AdditionalProperties.WallTime = '00:15:00';
-c.AdditionalProperties.CPUsPerNode = '';
-c.AdditionalProperties.MemPerCPU = '4g';
-c.AdditionalProperties.GpuCard = '';
-c.AdditionalProperties.GPUsPerNode = '';
-c.AdditionalProperties.EmailAddress = '';
-```
-
-Now, we can use the batch command to create a parallel pool of workers by setting the `'Pool'` argument to the amount of cores we want to reserve.
-For example, we can submit a parallel job to eight cores as follows:
-
-```matlab
-j = batch(c, @funcParallel, 1, {8}, 'Pool', 8, 'CurrentFolder', '.', 'AutoAddClientPath', false)
-```
-
-Note that the parallel pool will always request one additional CPU core to manage the batch job and pool of cores.
-For example, a job that needs eight cores will consume nine CPU cores.
-
-
-### Submitting serial GPU jobs
-We can create a GPU reservation by setting the appropriate values for the `Partition`, `GpuCard`, and `GPUsPerNode` properties.
-For example, a single GPU reservation looks as follows:
-
-```matlab
-c = parcluster;
-% Replace 'project_id' to your project identifier, otherwise the script will fail.
-c.AdditionalProperties.ComputingProject = 'project_id';
-c.AdditionalProperties.Partition = 'gpu';
-c.AdditionalProperties.WallTime = '00:15:00';
-c.AdditionalProperties.CPUsPerNode = 1;
-c.AdditionalProperties.MemPerCPU = '4g';
-c.AdditionalProperties.GpuCard = 'v100';
-c.AdditionalProperties.GPUsPerNode = 1;
-c.AdditionalProperties.EmailAddress = '';
-```
-
-Now, we can submit a simple GPU job that queries the available GPU device as follows:
-
-```matlab
-j = batch(c, @gpuDevice, 1, {}, 'CurrentFolder', '.', 'AutoAddClientPath', false)
-```
-
-
-### Querying jobs and output
-To retrieve a list of currently running or completed jobs, use
-
-```matlab
-c = parcluster;
-c.Jobs
-```
-
-Get a handle to the job with sequence number 1
-
-```matlab
-j = c.Jobs(1);
-```
-
-Once we have a handle to the cluster, we'll call the `findJob` method to search for the job with the specified job ID, on example below `ID = 11`.
-
-```matlab
-j = findJob(c, 'ID', 11);
-```
-
-Once the job has been completed, we can fetch the function outputs as follows:
-
-```matlab
-fetchOutputs(j)
-```
-
-Data that has been written to files on the cluster needs to be retrieved directly from the file system.
-
-
-<!--
-Once we've identified the job we want, we can retrieve the results as we've done previously.
-If the job has produced an error, we can call the `getDebugLog` method to view the error log file.
-The error log can be lengthy and is not shown here.
-
-As an example, we will retrieve the debug log of the serial job.
-
-```matlab
-getDebugLog(j.Parent, j.Tasks(1))
-```
-
-For debugging, retrieve the log file.
-
-```matlab
-getDebugLog(j.Parent ,j)
-```
--->
-
-
-<!--
-### Checking license status
-You can check the status of MPS licenses on Puhti after logging in with `scontrol` command.
+We can also run other software that we installed into the image using the `matlab-apptainer-exec` command:
 
 ```bash
-scontrol show lic=mdcs
+matlab-apptainer-exec python3 --version
 ```
 
-```text
-LicenseName=mdcs
-    Total=500 Used=320 Free=180 Remote=no
+For example, we can call MATLAB from Python using the MATLAB engine as follows:
+
+```python title="engine.py"
+import matlab.engine
+
+eng = matlab.engine.start_matlab()
+print(eng.sqrt(16.0))
+eng.quit()
 ```
--->
+
+```bash
+matlab-apptainer-exec python3 engine.py
+```
+
+Note that CSC updates the MATLAB images, for example, to apply patches to a MATLAB version.
+If the base image changes, you need to rebuild your own image to pick up the changes.

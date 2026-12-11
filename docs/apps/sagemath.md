@@ -1,9 +1,18 @@
 ---
 tags:
   - Free
+catalog:
+  name: SageMath
+  description: Free open-source mathematics software system
+  license_type: Free
+  disciplines:
+    - Mathematics and Statistics
+  unchecked: true
 ---
 
 # SageMath
+
+--8<-- "puhti-mahti-cleanup-notice.md"
 
 SageMath is a free open-source mathematics software system licensed
 under the GPL. It builds on top of many existing open-source packages:

@@ -10,18 +10,18 @@ csc-workspaces
 An example output is shown below:
 
 ```text
-[kkayttaj@puhti-login11 ~]$ csc-workspaces 
+[kkayttaj@roihu-cpu-login1 ~]$ csc-workspaces 
 
 Disk area               Capacity(used/max)  Files(used/max)  Cleanup
 ----------------------------------------------------------------------
 Personal home folder
 
-/users/kkayttaj                 4.4G/10G         24K/100K        n/a
+/users/kkayttaj                 4.4G/15G         24K/150K        n/a
 ----------------------------------------------------------------------
 Project: project_2000123 "Project X"
 
-/projappl/project_2000123        24G/50G         36K/100K        n/a
-/scratch/project_2000123        103G/1.0T       389K/1.0M       180d
+/projappl/project_2000123       4.2G/15G         36K/150K        n/a
+/scratch/project_2000123        103G/250G       389K/500K       180d
 ----------------------------------------------------------------------
 Project: project_2001234 "Project Y"
 
@@ -43,10 +43,10 @@ can [apply for more quota](../../accounts/how-to-increase-disk-quotas.md).
     prolonged startup times and disk slowness affecting all users.
 
     If you need to use Conda on CSC supercomputers, we require that you
-    [containerize](../../computing/containers/overview.md) your environment,
-    see [usage policy](../../computing/usage-policy.md#conda-installations). To
+    [containerize](../../supercomputing/containers/index.md) your environment,
+    see [usage policy](../../supercomputing/usage-policy.md#conda-installations). To
     easily containerize your Conda environments, please see the
-    [Tykky container wrapper tool](../../computing/containers/tykky.md).
+    [Tykky container wrapper tool](../../supercomputing/containers/tykky.md).
 
 If you are new to containers, you can consult the following relevant sections
 of tutorials which are collected as part of previous CSC courses:
@@ -75,3 +75,6 @@ lue $HOME
 ```
 
 [See also this LUE tutorial](https://csc-training.github.io/csc-env-eff/hands-on/disk-areas/disk-areas-tutorial-lue.html).
+
+If you are a Python user and you notice that `.cache/pip` seems to be the culprit, 
+see our FAQ entry on [how to configure the pip cache](../faq/python-pip-cache.md).

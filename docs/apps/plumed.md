@@ -1,6 +1,15 @@
 ---
 tags:
   - Free
+catalog:
+  name: PLUMED
+  description: Library and tools for enhanced sampling methods
+  license_type: Free
+  disciplines:
+    - Chemistry
+  available_on:
+    - Roihu
+    - LUMI
 ---
 
 # PLUMED
@@ -13,8 +22,9 @@ in molecular dynamics. It can be used with several MD codes.
 
 ## Available
 
--   Puhti: 2.7.4, 2.8.0
--   Mahti: 2.6.3, 2.7.2
+-   Roihu-CPU: 2.9.2, 2.10.0
+-   Roihu-GPU: 2.9.2, 2.10.0
+-   LUMI: 2.9.4, 2.10.0
 
 ## License
 
@@ -31,9 +41,16 @@ module spider plumed
 module load <dependencies reported by the spider command> plumed/<version>
 ```
 
+To access CSC's PLUMED modules on LUMI, remember to first run:
+
+```bash
+module use /appl/local/csc/modulefiles
+```
+
 If you want to run molecular dynamics with PLUMED, either compile your MD engine of
 choice with PLUMED (see [selection e.g. here](https://www.plumed.org/)), or use e.g.
-[GROMACS](gromacs.md), which is available at CSC.
+[GROMACS](gromacs.md), which is available at CSC. GROMACS versions >=2025.0
+support PLUMED by default.
 
 ## References
 

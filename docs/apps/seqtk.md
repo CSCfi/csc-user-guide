@@ -1,6 +1,14 @@
 ---
 tags:
   - Free
+catalog:
+  name: Seqtk
+  description: Tool for processing sequences in the FASTA or FASTQ format
+  license_type: Free
+  disciplines:
+    - Biosciences
+  available_on:
+    - Roihu
 ---
 
 # Seqtk
@@ -15,20 +23,16 @@ Free to use and open source under [MIT License](https://github.com/lh3/seqtk/blo
 
 ## Available
 
-* Puhti: 1.3-r106, 1.4
+* Roihu-CPU: 1.4, via the `bio-apps` module.
 
 ## Usage
 
-Seqtk is included in the biokit module:
+Seqtk is part of the [bio-apps](bio-apps.md) collection on Roihu. Load the
+bio-apps module tree and then the Seqtk module:
 
 ```bash
-module load biokit
-```
-
-Alternatively, Seqtk can be loaded as an independent module:
-
-```bash
-module load seqtk/<version>
+module load bio-apps/v202603
+module load seqtk/1.4
 ```
 
 `seqtk` command syntax is:
@@ -53,7 +57,7 @@ The available Seqtk commands are:
 |`mutfa`   |point mutate FASTA at specified positions |
 |`mergefa` |merge two FASTA/Q files |
 |`famask`  |apply an X-coded FASTA to a source FASTA |
-|`dropse`  |drop unpaired from interleaved PE FASTA/Q |
+|`dropse`  |drop unpaired from interleaved PE FASTA/Q |<!-- codespell:ignore dropse -->
 |`rename`  |rename sequence names |
 |`randbase`|choose a random base from hets |
 |`cutN`    |cut sequence at long N |
@@ -78,6 +82,12 @@ Extract sequences in regions contained in file `reg.bed`:
 ```bash
 seqtk subseq in.fa reg.bed > out.fa
 ```
+
+Run seqtk in an [interactive session](../supercomputing/running/interactive-usage.md) or as a batch job, not on the login node. See [creating a batch job script for Roihu](../supercomputing/running/creating-job-scripts-roihu.md) for more information about running batch jobs.
+
+## Support
+
+[CSC Service Desk](../support/contact.md)
 
 ## More information
 

@@ -2,23 +2,37 @@
 
 See [the page on firewalls](firewalls.md) for instructions on opening access to your database.
 
+## Ensuring your database connection is encrypted
+
+PostgreSQL database instances in Pukki support encrypted connections using a self-signed certificate, and most clients should default to using an encrypted connection. If you want to make sure your current connection is encrypted, you can use the following query to check:
+
+```sql
+SELECT a.pid, a.usename, a.client_addr, a.application_name, s.ssl
+FROM pg_stat_activity a
+JOIN pg_stat_ssl s USING (pid);
+```
+
+The last column, `ssl`, shows 't' for encrypted connections and 'f' for unencrypted ones. Keep in mind that it only shows all connections when executed as root.
+
+The method to force an encrypted connection varies by client, but a common way is to include the `sslmode=require` -variable in the connection string.
+
 ## Graphical user interface
 
-A popular tool for working with PostgreSQL databases is pgAdmin, which can be found [here](https://www.pgadmin.org/). It can be installed as a desktop application, or on a server to be accessed via its web GUI. Note that it can not be installed on the Pukki database instance, and the DBaaS team does not provide support for it, as we are more comfortable using the CLI tools.
+A popular tool for working with PostgreSQL databases is pgAdmin, which can be found [here](https://www.pgadmin.org/). It can be installed as a desktop application, or on a server to be accessed via its web GUI. Note that it can not be installed on the Pukki database instance, and the Pukki team does not provide support for it, as we are more comfortable using the CLI tools.
 
 ## Command-line
 
 1. Install the `postgresql` command line tool. Note that some Linux distributions might provide ancient versions of it by default. Please consult [this page](https://www.postgresql.org/download/) for detailed installation instructions.
-2. Find the public IP of your database instance from its Overview tab in the web GUI, or with `openstack database instance list`.
+2. Find the public IP address of your database instance from its Overview tab in the web GUI, or with `openstack database instance list`.
 3. Use the following commands to access your PostgreSQL instance from the command line:
    ```
    psql --user ${USERNAME} --host ${PUBLIC_IP} ${DATABASE_NAME}
    ```
 
-   If your application is using a configuration file The syntax normally looks something like this:
+   If your application is using a configuration file the syntax should look something like this:
 
    ```
-   postgresql://${USERNAME}:${PASSWORD}@{PUBLIC_IP}:5432/${DATABASE_NAME}
+   postgresql://${USERNAME}:${PASSWORD}@{PUBLIC_IP}:5432/${DATABASE_NAME}?sslmode=require
    ```
 
    You can also use the latter syntax to access the database with `psql` but it will omit column names from query responses.
@@ -38,16 +52,15 @@ A popular tool for working with PostgreSQL databases is pgAdmin, which can be fo
    it means you're trying to access the wrong database.
 3. If `psql` asks for a password but rejects it, make sure you typed it correctly, and check that the database user exists, either through the Users tab in the web GUI or with `openstack database user list ${DATABASE_ID}`.
 
-## Accessing your Pukki PostgreSQL database from Puhti
+## Accessing your Pukki PostgreSQL database from Roihu
 
-1. First make sure that your database's [firewall allows traffic from Puhti](firewalls.md#puhti).
-2. [Log in to Puhti](../../computing/connecting/index.md).
+1. First make sure that your database's [firewall allows traffic from Roihu](firewalls.md#roihu).
+2. [Log in to Roihu](../../supercomputing/connecting/index.md).
 3. To be able to use the `psql` command line tool you need to first load the module:
    ```
    module load psql
    ```
-4. Store your database password in your home directory. This is needed if you want to use
-   PostgreSQL from a batch job. You can do it by creating a file with the necessary credentials:
+4. To use PostgreSQL from a batch job, you need to store your database password in a file in your home directory:
     1. Create a file `~/.pgpass` with the following content (modify the placeholder variables accordingly):
     ```
     $PUBLIC_IP:5432:*:$USERNAME:$PASSWORD
@@ -62,7 +75,7 @@ A popular tool for working with PostgreSQL databases is pgAdmin, which can be fo
    psql --user ${USERNAME} --host ${PUBLIC_IP} ${DATABASE_NAME}
    ```
 
-### Basic Puhti batch job example using psql
+### Basic Roihu batch job example using psql
 
 1. This requires that you have configured `~/.pgpass` correctly in the previous section.
 2. Create a file named `my-first-psql-batch-job.bash`:
@@ -107,7 +120,7 @@ A popular tool for working with PostgreSQL databases is pgAdmin, which can be fo
 ### Show table descriptions
 
 ```sql
-\d $TABEL_NAME
+\d $TABLE_NAME
 ```
 
 ### Change database
@@ -136,7 +149,7 @@ SHOW ALL;
 select * from pg_user;
 ```
 
-This is also visible from the web interface or the OpenStack CLI. Note that the PostgreSQL user is a service user, i.e. the user that the DBaaS uses to communicate with your database.
+This is also visible from the web interface or the OpenStack CLI. Note that the PostgreSQL user is a service user, i.e. the user that Pukki uses to communicate with your database.
 
 ### Extended display
 

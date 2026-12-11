@@ -1,23 +1,31 @@
 ---
 tags:
   - Free
+catalog:
+  name: Qiskit-on-iqm
+  description: open-source qiskit adapter for quantum computing
+  license_type: Free
+  disciplines:
+    - Quantum
+  available_on:
+    - LUMI
 ---
 
 # Qiskit-on-iqm
 
 Qiskit on IQM is an open-source qiskit adapter for IQM quantum computers. It is
-installed as `helmi_qiskit` on LUMI. It is used for running quantum circuits on
-[Helmi](../computing/quantum-computing/helmi/running-on-helmi.md).
+installed as `fiqci-qiskit` on LUMI. It is used for running quantum circuits on the
+[quantum computers](../quantum-computing/running-quantum-jobs/index.md).
 
 
 ## Available
 
-Currently supported [qiskit-on-iqm](https://iqm-finland.github.io/qiskit-on-iqm/)
+Currently supported [qiskit-on-iqm](https://docs.meetiqm.com/iqm-client/user_guide_qiskit)
 versions:
 
-| Version | Module                               | LUMI  | Notes           |
-|:--------|:-------------------------------------|:-----:|-----------------|
-| 15.5    | `helmi_qiskit/15.5`                  | X     |                 |
+| Module                              | LUMI  | Notes           |
+:-------------------------------------|:-----:|-----------------|
+| `fiqci-qiskit`             | X     | Supports Q50 and Q20   |
 
 All modules are based on Tykky using LUMI-container-wrapper.
 Wrapper scripts have been provided so that common commands such as `python`,
@@ -30,54 +38,83 @@ qiskit-experiments, matplotlib, numpy, and jupyterlab.
 ## License
 
 qiskit-on-iqm is licensed under
-[Apache License 2.0](https://github.com/iqm-finland/qiskit-on-iqm/blob/main/LICENSE).
+[Apache License 2.0](https://docs.meetiqm.com/iqm-client/license).
 
 ## Usage
 
-To use `helmi_qiskit` on LUMI, initialize it with:
+To use `fiqci-qiskit` on LUMI, initialize it with:
 
 ```bash
 module use /appl/local/quantum/modulefiles
+
+or 
+
+module load Local-quantum
 ```
 
 and 
 
 ```bash
-module load helmi_qiskit
+module load fiqci-qiskit
 ```
 
-This command will also show how to load `helmi_qiskit`:
+This command will also show how to load `fiqci-qiskit`:
 
 ```bash
-module avail helmi_qiskit
+module avail fiqci-qiskit
 ```
 
 ### Example batch script
 
-Example batch script for running a quantum job on Helmi:
+Example batch script for running a quantum job:
 
-```bash title="LUMI"
-#!/bin/bash -l
+=== "Q20"
 
-#SBATCH --job-name=helmijob     # Job name
-#SBATCH --output=helmijob.o%j   # Name of stdout output file
-#SBATCH --error=helmijob.e%j    # Name of stderr error file
-#SBATCH --partition=q_fiqci     # Partition (queue) name
-#SBATCH --ntasks=1              # One task (process)
-#SBATCH --cpus-per-task=1       # Number of cores (threads)
-#SBATCH --mem-per-cpu=1G        # Memory allocation
-#SBATCH --time=00:15:00         # Run time (hh:mm:ss)
-#SBATCH --account=project_xxx   # Project for billing
+    ```bash
+    #!/bin/bash -l
 
-module use /appl/local/quantum/modulefiles
-module load helmi_qiskit
+    #SBATCH --job-name=quantumjob     # Job name
+    #SBATCH --output=quantumjob.o%j   # Name of stdout output file
+    #SBATCH --error=quantumjob.e%j    # Name of stderr error file
+    #SBATCH --partition=small     # Partition (queue) name
+    #SBATCH --ntasks=1              # One task (process)
+    #SBATCH --cpus-per-task=1       # Number of cores (threads)
+    #SBATCH --mem-per-cpu=1G        # Memory allocation
+    #SBATCH --time=00:15:00         # Run time (hh:mm:ss)
+    #SBATCH --account=project_xxx   # Project for billing
 
-python -u quantum_job.py
-```
+    module use /appl/local/quantum/modulefiles
+    module load fiqci-qiskit
+    export DEVICES=("radiance20")
+    source $RUN_SETUP
+    python -u quantum_job.py
+    ```
+
+=== "Q50"
+
+    ```bash
+    #!/bin/bash -l
+
+    #SBATCH --job-name=quantumjob     # Job name
+    #SBATCH --output=quantumjob.o%j   # Name of stdout output file
+    #SBATCH --error=quantumjob.e%j    # Name of stderr error file
+    #SBATCH --partition=q_fiqci     # Partition (queue) name
+    #SBATCH --ntasks=1              # One task (process)
+    #SBATCH --cpus-per-task=1       # Number of cores (threads)
+    #SBATCH --mem-per-cpu=1G        # Memory allocation
+    #SBATCH --time=00:15:00         # Run time (hh:mm:ss)
+    #SBATCH --account=project_xxx   # Project for billing
+
+    module use /appl/local/quantum/modulefiles
+    module load fiqci-qiskit
+    export DEVICES=("Q50")
+    source $RUN_SETUP
+    python -u quantum_job.py
+    ```
 
 Submit the script with `sbatch <script_name>.sh`.
 
 ## More information
 
-- [Qiskit-IQM documentation](https://iqm-finland.github.io/qiskit-on-iqm/)
-- [Quantum-Computing](../computing/quantum-computing/helmi/running-on-helmi.md)
+- [Qiskit-IQM documentation](https://docs.meetiqm.com/iqm-client/user_guide_qiskit)
+- [Quantum-Computing](../quantum-computing/running-quantum-jobs/index.md)

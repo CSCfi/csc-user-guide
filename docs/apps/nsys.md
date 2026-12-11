@@ -1,14 +1,21 @@
 ---
 tags:
   - Free
+catalog:
+  name: nsys
+  description: Nvidia GPU and CPU profiler
+  license_type: Free
+  disciplines:
+    - Miscellaneous
+  available_on:
+    - Roihu
 ---
 
-# nsys: Nvidia GPU and CPU profiler
+# nsys: NVIDIA GPU and CPU profiler
 
 ## Available
 
-- Puhti: 2022.1.3.3
-- Mahti: 2021.3.3.2
+- Roihu-GPU: version depends on the CUDA environment
 
 ## License
 
@@ -16,12 +23,17 @@ Usage is possible for both academic and commercial purposes.
 
 ## Usage
 
-The *nsys* profiling tool collects and views profiling data from the
-command-line. It enables the collection of a timeline of CUDA-related
-activities on both CPU and GPU, including kernel execution, memory transfers,
-memory set and CUDA API calls and events or metrics for CUDA kernels. The tool is very useful in identifying the high-level bottlenecks, hotspots and for determining which kernels should be targeted for optimization and analysis with the [Nsight Compute](ncu.md) tool.
-Profiling results are displayed in the console after the profiling data is
-collected, and may also be saved for later viewing by *nsys-ui* tool.
+[NVIDIA Nsight Systems](https://developer.nvidia.com/nsight-systems) is a performance analysis tool for tracing GPU and CPU workloads.
+It enables the collection of a timeline of CUDA-related activities, including kernel execution, memory transfers,
+memory set and CUDA API calls and events or metrics for CUDA kernels.
+The tool is very useful for identifying the high-level bottlenecks, hotspots, and
+for determining which kernels should be targeted for more detailed analysis and optimization
+with the [Nsight Compute](ncu.md) tool.
+
+Profiling is done in two steps:
+
+1. Collect profiling data by running the application under `nsys` command line tool
+2. Analyze the results with `nsys-ui` GUI
 
 To use `nsys`, one needs to first load the CUDA module:
 
@@ -29,63 +41,98 @@ To use `nsys`, one needs to first load the CUDA module:
 module load cuda
 ```
 
-To profile a CUDA code, one then adds the command `nsys` before the normal
-command to execute the code. Running is otherwise similar to that of any other
-CUDA job on [Puhti](../computing/running/example-job-scripts-puhti.md#single-gpu) or [Mahti](../computing/running/example-job-scripts-mahti.md#1-2-gpu-job-ie-gpusmall-partition).
+### Collecting profiling data
 
-An example of usage and output of `nsys`:
+To collect profiling data, run your application normally via Slurm and prepend your executable with `nsys profile <profiling options>`:
 
 ```bash
-$ nsys profile -t nvtx,cuda -o <results_file> --stats=true --force-overwrite true ./a.out
-Collecting data...
-Processing events...
-Capturing symbol files...
-Saving temporary "/tmp/cristian/6584503/nsys-report-b4eb-c068-9292-3b17.qdstrm" file to disk...
-Creating final output files...
+#SBATCH ...
+...
 
-Processing [==============================================================100%]
-Saved report file to "/tmp/cristian/6584503/nsys-report-b4eb-c068-9292-3b17.qdrep"
-
-Exporting 4657 events:
-
-Generating CUDA API Statistics...
-
-CUDA API Statistics (nanoseconds)
-Time(%)      Total Time       Calls         Average         Minimum         Maximum  Name
--------  --------------  ----------  --------------  --------------  --------------  -------------------------------------------------------------
-   85.3       323223522           4      80805880.5          128957       322811927  cudaMalloc
-   13.6        51524634           1      51524634.0        51524634        51524634  cudaDeviceReset
-   ....
-
-Generating CUDA Kernel Statistics...
-CUDA Kernel Statistics (nanoseconds)
-Time(%)      Total Time   Instances         Average         Minimum         Maximum  Name
--------  --------------  ----------  --------------  --------------  --------------  -------------------------------------------------------------
-  100.0           22912           1         22912.0           22912           22912  multiply_add_kn(float*, float const*, float const*, float const*, int)
-
-Generating CUDA Memory Operation Statistics...
-CUDA Memory Operation Statistics (nanoseconds)
-Time(%)      Total Time  Operations         Average         Minimum         Maximum  Name
--------  --------------  ----------  --------------  --------------  --------------  -------------------------------------------------------------
-   79.0         2022300           3        674100.0          663903          692095  [CUDA memcpy HtoD]
-   21.0          536223           1        536223.0          536223          536223  [CUDA memcpy DtoH]
-
-CUDA Memory Operation Statistics (KiB)
-              Total      Operations              Average            Minimum              Maximum  Name
--------------------  --------------  -------------------  -----------------  -------------------  ------------------------------------------------
-           3906.250               1             3906.250           3906.250             3906.250  [CUDA memcpy DtoH]
-          11718.750               3             3906.250           3906.250             3906.250  [CUDA memcpy HtoD]
-
-Generating Operating System Runtime API Statistics...
-Operating System Runtime API Statistics (nanoseconds)
-Time(%)      Total Time       Calls         Average         Minimum         Maximum  Name
--------  --------------  ----------  --------------  --------------  --------------  -------------------------------------------------------------
-   67.0       343435124          29      11842590.5           23172       100249843  poll
-   22.6       115645051        1102        104941.1            1286        25309244  ioctl
-   5.5        28249766           4       7062441.5            3763        15288473   fread
-   ....
+srun nsys profile -t nvtx,cuda -o profile ./my_executable
 ```
 
-`nsys` supports many useful running options. For more details please check the [nvidia documentation](https://docs.nvidia.com/nsight-systems/).
+This example collects CUDA and NVTX traces and stores the profiling report in `profile.nsys-rep`.
 
-The report above can also be viewed using the graphical interface. The results of the analysis are saved in the the specified file, `<results_file>.qdrep` and can be viewed directly on the CSC servers running `nsys-ui` or copied on local computers and viewed using a local installation of the `nsight-systems`.
+Profiling introduces some runtime overhead and can generate large report files.
+For this reason, it is recommended to profile only a representative part of the
+application, for example by running only a small number of time steps or iterations.
+
+`nsys` supports many useful options for controlling which events are traced and when profiling data is collected.
+For more details please check the [NVIDIA documentation](https://docs.nvidia.com/nsight-systems/).
+
+### Analyzing the results on the command line
+
+A summary of the profiling results can be inspected on the command line:
+
+```bash
+nsys stats profile.nsys-rep
+```
+
+### Analyzing the results in a GUI
+
+We recommend analyzing the profiling reports on your local workstation
+using a local installation of NVIDIA Nsight Systems. This provides
+a more responsive GUI, especially when analyzing large profiling reports.
+You do not need to have an NVIDIA GPU on your local workstation to view the reports.
+
+First, check the version of Nsight Systems used to collect the profiling
+data on Roihu:
+
+```bash
+nsys --version
+```
+
+Download and install [NVIDIA Nsight Systems](https://developer.nvidia.com/nsight-systems/get-started)
+on your local workstation. Use the same version as or a newer version
+than the one used to collect the profiling data.
+
+Copy the profiling report (`profile.nsys-rep`) from Roihu to your
+local workstation, for example by running the following command
+in a local terminal:
+
+```bash
+scp username@roihu-gpu.csc.fi:/scratch/project_2012345/username/profile.nsys-rep .
+```
+
+Replace the username and path with your own. For more information,
+see our [instructions for moving data](../data/moving/index.md).
+
+Open the downloaded report in the Nsight Systems GUI using
+**File > Open**, or launch the GUI from a local terminal
+if `nsys-ui` is available in your PATH:
+
+```bash
+nsys-ui profile.nsys-rep
+```
+
+### Lightweight analysis through X11 forwarding
+
+For short and lightweight analysis of small profiling reports,
+the GUI can be launched on a Roihu-GPU login node:
+
+First, connect to Roihu-GPU with X11 forwarding enabled:
+
+```bash
+ssh -X <username>@roihu-gpu.csc.fi
+```
+
+For more information on setting up X11 forwarding, see our
+[SSH instructions for Linux and macOS](../supercomputing/connecting/ssh-unix.md)
+and [Windows](../supercomputing/connecting/ssh-windows.md).
+
+Load the CUDA module:
+
+```bash
+module load cuda
+```
+
+Start the GUI:
+
+```bash
+nsys-ui profile.nsys-rep
+```
+
+## More information
+
+- [NVIDIA Nsight Systems main documentation](https://developer.nvidia.com/nsight-systems)

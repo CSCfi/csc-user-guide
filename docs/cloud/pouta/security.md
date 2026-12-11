@@ -40,7 +40,7 @@ Wherever possible, use encrypted and secure communication protocols to avoid man
 
 ### Use intrusion detection software
 
-Tools such as [denyhosts](https://github.com/denyhosts/denyhosts) or [Fail2ban](https://en.wikipedia.org/wiki/Fail2ban) will analyse log files and ban IP addresses that are attempting to make brute-force attacks to your application. They are very powerful tools, but they have to be used used with care as they can lead to false positives, i.e. Banning IPs that should not be banned. 
+Tools such as [denyhosts](https://github.com/denyhosts/denyhosts) or [Fail2ban](https://en.wikipedia.org/wiki/Fail2ban) will analyse log files and ban IP addresses that are attempting to make brute-force attacks to your application. They are very powerful tools, but they have to be used with care as they can lead to false positives, i.e. Banning IPs that should not be banned. 
 
 ## Software
 
@@ -61,7 +61,7 @@ sudo yum install dnf-automatic -y
 systemctl enable --now dnf-automatic-install.timer
 ```
 
-`yum-cron` for Centos 7:
+`yum-cron` for Centos 7 (and older RedHat related distributions):
 
 ```yaml
 sudo yum install yum-cron -y

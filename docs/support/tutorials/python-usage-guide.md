@@ -45,7 +45,12 @@ in a module provided by CSC, do not hesitate to contact our
     source <venv_name>/bin/activate
     pip install whatshap
     ```
-
+    
+    !!! warning
+    
+        The virtual environment needs to be created with the correct python module activated, i.e., the environment where you intend to use the new packages. 
+        You can check which python your venv refers to with: `readlink <venv_name>/bin/python3`.
+    
     Unlike for example Tykky, `venv` creates a new directory for the
     environment, so there is no need for you to create one beforehand.
     Do not forget to use the `--system-site-packages` flag when creating
@@ -79,7 +84,11 @@ in a module provided by CSC, do not hesitate to contact our
 
     Packages are by default installed to your home
     directory under `.local/lib/pythonx.y/site-packages` (where `x.y` is
-    the version of Python being used). **Please note that if you install a lot of
+    the version of Python being used) except in Roihu. In Roihu, the 
+    default installation path for additional packages is set accordingly 
+    to the CPU architecture: `.local/x86_64/lib/pythonx.y/site-packages` 
+    for Roihu-CPU and `.local/aarch64/lib/pythonx.y/site-packages` for Roihu-GPU.
+    **Please note that if you install a lot of
     packages, your home directory can easily run out of space.**
     This can be avoided by changing the installation folder to make
     a project-wide installation instead of a personal one. This is
@@ -122,14 +131,26 @@ in a module provided by CSC, do not hesitate to contact our
         You can fix this by editing the first line of the executable
         (which in our example is located using `which whatshap`) to point
         to the real Python interpreter (can be found with `which python3`).
-        In our example we would edit the file `~/.local/bin/whatshap`
+        In our example we would edit the file `~/.local/bin/whatshap` (`~/.local/$(uname -m)/bin/whatshap` in Roihu)
         to have the following as its first line:
 
         ```bash
-        #!/appl/soft/ai/tykky/python-data-2022-09/bin/python3
+        #!/appl/soft/manual/aida/$(uname -m)/python-data/python-data-2026-03/bin/python3
         ```
 
     ---
+    
+!!! info "Pip installations that require compilation"
+    When building from source, the `--no-build-isolation` flag can be used to compile the package using the active module instead of pip creating an isolated build environment. 
+    In addition, it can be useful to use the verbose `-v`flag to see what pip is doing inside the environment.
+
+!!! warning 
+
+    Even if you are installing Python packages to projappl or scratch, the
+    pip command may still fill up your home directory as it stores its
+    cache there by default. See our FAQ entry on [how to configure the pip
+    cache](../faq/python-pip-cache.md).
+
 
 ### Creating your own Python environments
 
@@ -148,12 +169,12 @@ It is also possible to create your own Python environments.
        `--system-site-packages` flag when creating the virtual environment.
 
     2. Another option is to create a pip environment inside a
-       [container](../../computing/containers/overview.md).
+       [container](../../supercomputing/containers/index.md).
        The most straightforward way to do so is by using the
-       [Tykky container wrapper](../../computing/containers/tykky.md).
+       [Tykky container wrapper](../../supercomputing/containers/tykky.md).
        To find out how to easily containerize your environment,
        see the
-       [Tykky instructions for pip-based installations](../../computing/containers/tykky.md#pip-based-installations).
+       [Tykky instructions for pip-based installations](../../supercomputing/containers/tykky.md#pip-based-installations).
 
     3. An alternative to using Tykky is creating a pip environment
        inside a custom Apptainer container. This is a practical choice if, for
@@ -161,8 +182,8 @@ It is also possible to create your own Python environments.
        For more information about using Apptainer containers, please see the
        related documentation:
 
-        * [Running Apptainer containers](../../computing/containers/run-existing.md)
-        * [Creating Apptainer containers](../../computing/containers/creating.md),
+        * [Running Apptainer containers](../../supercomputing/containers/index.md#running-containers)
+        * [Creating Apptainer containers](../../supercomputing/containers/index.md#building-container-images),
         including how to convert Docker containers to Apptainer containers.
 
     ---
@@ -175,15 +196,15 @@ It is also possible to create your own Python environments.
     [**CSC has deprecated the use of conda**](conda.md)
     for direct installations on supercomputers.
     However, you can still create and use
-    [containerized](../../computing/containers/overview.md)
+    [containerized](../../supercomputing/containers/index.md)
     conda environments.
 
     1. The most straightforward way to create a containerized conda
        environment is by using the
-       [Tykky container wrapper](../../computing/containers/tykky.md).
+       [Tykky container wrapper](../../supercomputing/containers/tykky.md).
        To find out how to easily containerize your environment,
        see the
-       [Tykky instructions for conda-based installations](../../computing/containers/tykky.md#conda-based-installation).
+       [Tykky instructions for conda-based installations](../../supercomputing/containers/tykky.md#conda-based-installation).
 
     2. An alternative to using Tykky is creating a conda environment
        inside a custom Apptainer container. This is a practical choice if, for
@@ -191,8 +212,8 @@ It is also possible to create your own Python environments.
        For more information about using Apptainer containers, please see the
        related documentation:
 
-        * [Running Apptainer containers](../../computing/containers/run-existing.md)
-        * [Creating Apptainer containers](../../computing/containers/creating.md),
+        * [Running Apptainer containers](../../supercomputing/containers/index.md#running-containers)
+        * [Creating Apptainer containers](../../supercomputing/containers/index.md#building-container-images),
         including how to convert Docker containers to Apptainer containers.
 
     ---
@@ -205,7 +226,7 @@ like `vim` or `emacs`. In addition to these terminal-based editors,
 several graphical programming environments,
 such as Jupyter notebooks, Visual Studio Code and Spyder,
 can be used on a supercomputer through
-[our web interface](../../computing/webinterface/index.md).
+[our web interface](../../supercomputing/webinterface/index.md).
 
 In addition to editing code directly on a supercomputer, it is also
 possible to [develop code remotely](./remote-dev.md) using some
@@ -228,14 +249,14 @@ write and run Python code in individual cells.
 The notebooks combine code, equations, visualizations and narrative text
 in a single document. 
 
-The [Jupyter interactive application](../../computing/webinterface/jupyter.md)
+The [Jupyter interactive application](../../supercomputing/webinterface/jupyter.md)
 on our web interface allows using Jupyter on CSC supercomputers.
 Many of our Python environments, including
-[`python-data`](../../apps/python-data.md), [`geoconda`](../../apps/geoconda.md)
-as well as deep learning modules like [`pytorch`](../../apps/pytorch.md)
+[`python-data`](../../apps/python-data.md), [`python-geo`](../../apps/python-geo.md)
+as well as deep learning modules like [`python-pytorch`](../../apps/pytorch.md)
 include the main Jupyter packages, so they can be used in the application.
 The documentation page for the application includes a
-[list of supported environments](../../computing/webinterface/jupyter.md#currently-supported-python-environments).
+[list of supported environments](../../supercomputing/webinterface/jupyter.md#supported-python-environments-in-the-roihu-web-interface).
 
 ### Visual Studio Code
 
@@ -247,7 +268,7 @@ default with all CSC- and custom-made Python environments.
 
 There are two ways to run VSCode on CSC supercomputers:
 
-1. [As an interactive app on our web interface](../../computing/webinterface/vscode.md)
+1. [As an interactive app on our web interface](../../supercomputing/webinterface/vscode.md)
 2. [Remotely using the Remote-SSH plugin](./remote-dev.md#visual-studio-code-with-remote-ssh-plugin) (unsupported)
 
 !!! info "Using custom environments in VSCode"
@@ -262,9 +283,9 @@ There are two ways to run VSCode on CSC supercomputers:
 
 [Spyder](https://www.spyder-ide.org/) is a scientific Python development
 environment. The [python-data](../../apps/python-data.md) and
-[geoconda](../../apps/geoconda.md) modules
+[python-geo](../../apps/python-geo.md) modules
 have Spyder included. The best option for using it is through the
-[Puhti web interface remote desktop](../../computing/webinterface/desktop.md).
+[Roihu web interface remote desktop](../../supercomputing/webinterface/desktop.md).
 
 ## Python parallel jobs
 
@@ -278,20 +299,16 @@ There are several Python libraries for parallel computing. Below are a few sugge
 The `multiprocessing` package is likely the easiest to use. Being part of the
 Python standard library, it is included in all Python installations by default.
 `joblib` provides some more flexibility in comparison. These two packages are suitable for
-single-node parallelization (max. 40 cores).
+single-node parallelization (up to 384 cores on a Roihu-CPU node).
 
 `dask` is the most versatile of the bunch and has several options for
 parallelization. Please see the [CSC Dask tutorial](./dask-python.md) for
-examples of both single-node (max. 40 cores) and multi-node parallelization.
+examples of both single-node (up to 384 cores on a Roihu-CPU node) and multi-node parallelization.
 
 In addition, there are examples of
-[using different parallelization options on Puhti](https://github.com/csc-training/geocomputing/tree/master/python/puhti)
+[using different parallelization options on Roihu](https://github.com/csc-training/geocomputing/tree/master/python/roihu)
 on our CSC Training GitHub organization. Of the above four packages, examples are
 provided for `multiprocessing`, `joblib` and `dask`.
 
 The `mpi4py` package is included in our [PyTorch environment](../../apps/pytorch.md).
 It is generally the most efficient option for multinode jobs with non-trivial parallelization.
-For a short tutorial on `mpi4py`, along with other approaches for improving the
-performance of Python programs, please see the free
-[Python in High Performance Computing](https://www.futurelearn.com/courses/python-in-hpc)
-online course.

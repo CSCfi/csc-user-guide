@@ -1,18 +1,28 @@
 [Table of contents of user guide :material-arrow-right:](sd-services-toc.md)
 
-# Login to SD Desktop
-
 ## Prerequisites
-* [Access SD Connect and SD Desktop for the first time](./sd-access.md)
+
+* [Access SD Connect and SD Desktop for the first time](sd-store-and-analyze-research-data.md)
 
 ## Step by step
 
-1. Go to login page: **[https://sd-desktop.csc.fi](https://sd-desktop.csc.fi){ target="_blank" }**.
-2. Log in with MyCSC-credentials or Haka. Enter your username and password.
-3. You need to verify your identity with a second verification step (i.e. Multi-factor Authentication, MFA). Enter the verification code provided via your MFA mobile application (e.g. Google Authenticator)
-4. Press *Continue*.
+1. **Navigate to [SD Desktop](https://sd-desktop.csc.fi)** and click **Log in**.
+2. **Choose your login method**. Select CSC Login, Haka, Virtu or Life Science login.
+3. **Enter your details**. Type in your username and password, then click **Login**.
+4. **Enter MFA code**. Complete two-factor authentication by entering the temporary code from your mobile authenticator app.
+5. If you see an additional identity verification message, click **Continue**.
 
-[![Authentication](images/desktop/desktop_login-mfa1.png)](images/desktop/desktop_login-mfa1.png)
+<div class="grid cards" markdown>
+
+- :material-alert:{ .lg .middle } 
+  { .warning-card }
+
+    If you run into any issues, try clearing your browser history and cookies before logging in again. 
+
+</div>
+
+
+![Authentication](https://a3s.fi/docs-files/sensitive-data/SD_Desktop/SD-DesktopNew_Login.png)
 
 ## Your next steps in this guide
 

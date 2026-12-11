@@ -1,31 +1,56 @@
 ---
 tags:
   - Free
+catalog:
+  name: LAMMPS
+  description: Fast molecular dynamics engine with large force field selection
+  license_type: Free
+  disciplines:
+    - Chemistry
+  available_on:
+    - LUMI
+    - Roihu
 ---
 
 # LAMMPS
 
 LAMMPS is a "Molecular Dynamics Simulator" which supports a wide variety of
 [different force fields](https://docs.lammps.org/Intro_features.html#ff). CSC
-does not have a general purpose installation of LAMMPS as each user typically
-needs a more or less customized version. Please read below how to create yours.
+provides a general purpose installation of LAMMPS, but it does not include all
+[optional packages and plugins](https://docs.lammps.org/Packages.html) that are
+available. Thus, you may have to build your own custom version depending on
+your needs. Please read the instructions below.
 
 [TOC]
 
 ## Available
 
-* Puhti: Instructions and CMake files available for building in
-  `/appl/soft/chem/lammps/`
-* Mahti: Instructions and CMake files available for building in
-  `/appl/soft/chem/lammps/`
-* LUMI: Instructions and CMake files available for building in
-  `/appl/local/csc/soft/chem/lammps`
+=== "Roihu-CPU"
+    | Release          | Available modules   | Notes |
+    |:----------------:|:--------------------|:-----:|
+    | 11 February 2026 | `lammps/20260211`   | Default, [Pre-release](https://github.com/lammps/lammps/releases#release-patch_11Feb2026) |
+    | 22 July 2025     | `lammps/20250722.3` | [Stable release, update 3](https://github.com/lammps/lammps/releases/tag/stable_22Jul2025_update3) |
 
-!!! info "Note"
-    Don't use prebuilt binaries, but take a look at the instructions below for
-    configuring and compiling LAMMPS for optimal performance. Don't hesitate to
-    [contact CSC Service Desk](../support/contact.md) if you encounter any
-    problems!
+    * Instructions for building your own custom versions available at
+      `/appl/soft/manual/chem/x86_64/lammps/custom/`.
+
+=== "Roihu-GPU"
+    | Release          | Available modules   | Notes |
+    |:----------------:|:--------------------|:-----:|
+    | 11 February 2026 | `lammps/20260211`   | Default, [Pre-release](https://github.com/lammps/lammps/releases#release-patch_11Feb2026) |
+    | 22 July 2025     | `lammps/20250722.3` | [Stable release, update 3](https://github.com/lammps/lammps/releases/tag/stable_22Jul2025_update3) |
+
+    * Instructions for building your own custom versions available at
+      `/appl/soft/manual/chem/aarch64/lammps/custom/`.
+
+=== "LUMI"
+    | Release        | Available modules  | Notes |
+    |:--------------:|:-------------------|:-----:|
+    | 29 August 2024 | `lammps/29Aug2024-cpu`<br>`lammps/29Aug2024-gpu` | [Stable release, update 4](https://github.com/lammps/lammps/releases/tag/stable_29Aug2024_update4)<br>GPU-version ([Kokkos](https://docs.lammps.org/Speed_kokkos.html)) available |
+    | 22 July 2025 | `lammps/22Jul2025-cpu`<br>`lammps/22Jul2025-gpu` | [Stable release, update 3](https://github.com/lammps/lammps/releases/tag/stable_22Jul2025_update3)<br>GPU-version ([Kokkos](https://docs.lammps.org/Speed_kokkos.html)) available |
+
+    * Instructions for building your own custom versions available at
+      `/appl/local/csc/soft/chem/lammps/custom`.
 
 ## License
 
@@ -34,18 +59,46 @@ Public License (GPL).
 
 ## Usage
 
-1. Navigate to `/appl/soft/chem/lammps/` on Puhti/Mahti, or
-   `/appl/local/csc/soft/chem/lammps` on LUMI.
-2. If you can't find a pre-downloaded source code (e.g.
-   `stable_2Aug2023.tar.gz`) or the LAMMPS version is not suitable, download it
-   yourself from the [LAMMPS home page](https://lammps.org/download.html).
-3. Read the compilation instructions, e.g. `lammps-cpu-instruction.txt`.
-4. Select the packages you want to include and compile the software following
+Check which versions of LAMMPS are available:
+
+```bash
+module spider lammps
+```
+
+Load a module installed by CSC and check which packages are available. For
+example on **Roihu**:
+
+```bash
+module load gcc/15.2.0 openmpi/5.0.10
+module load lammps/20260211
+lmp -help
+```
+
+On **LUMI**, you need to first activate CSC's local software stack before you can
+see and load the module. For example:
+
+```bash
+module use /appl/local/csc/modulefiles
+module load lammps/29Aug2024-gpu
+lmp -help
+```
+
+If the pre-installed module does not include the packages you need, you may
+install your own custom version as follows:
+
+1. Navigate to `/appl/soft/manual/chem/x86_64/lammps/custom/` on Roihu-CPU,
+   `/appl/soft/manual/chem/aarch64/lammps/custom/` on Roihu-GPU, or
+   `/appl/local/csc/soft/chem/lammps/custom` on LUMI.
+2. Read the compilation instructions, e.g. `lammps-cpu-instruction.txt`.
+3. Select the packages you want to include and compile the software following
    the instructions.
-5. Example input and batch scripts are available in the `example` directory.
+4. Test your installation.
+    1. Example inputs are available in the
+       [LAMMPS GitHub repository](https://github.com/lammps/lammps/tree/develop/bench).
+    2. Example batch scripts are available [below](#batch-script-examples).
 
 !!! info "Compile using the fast local disk"
-    Please compile in `$TMPDIR` on Puhti/Mahti for faster performance and
+    Please compile on the node's fast local disk for faster performance and
     less load on the shared file system. As the local disk is cleaned
     frequently, remember to move your files to your project's `/projappl`
     directory afterwards. Setting `-DCMAKE_INSTALL_PREFIX=/projappl/...` will
@@ -61,32 +114,103 @@ Public License (GPL).
     When running, it is recommended to set the number of MPI tasks per node to
     be equal to the number of physical GPUs on the node (GCDs on LUMI).
     Assigning multiple MPI tasks to the same GPU is usually only faster if some
-    portions of the input script have not been ported to use Kokkos. See
-    [the LAMMPS documentation](https://docs.lammps.org/Speed_kokkos.html) for
-    more details.
+    parts of the input script have not been ported to use Kokkos.
+    [See the LAMMPS documentation for more details](https://docs.lammps.org/Speed_kokkos.html).
 
-Consult these pages for generic instructions about running jobs:
+### Batch script examples
 
-* [How to create batch jobs on Puhti](../computing/running/creating-job-scripts-puhti.md)
-* [How to create batch jobs on Mahti](../computing/running/creating-job-scripts-mahti.md).
-* [How to create batch jobs on LUMI](https://docs.lumi-supercomputer.eu/runjobs/scheduled-jobs/batch-job/)
+=== "Roihu (pure MPI, partial node)"
+    ```bash
+    #!/bin/bash
+    #SBATCH --account=<project>
+    #SBATCH --partition=small
+    #SBATCH --time=01:00:00
+    #SBATCH --nodes=1
+    #SBATCH --ntasks-per-node=64
+    #SBATCH --mem-per-cpu=1000M
+
+    module purge
+    module load gcc/15.2.0 openmpi/5.0.10
+    module load lammps/20260211
+
+    srun lmp -in in.script
+    ```
+
+=== "Roihu (hybrid MPI/OpenMP, full node)"
+    ```bash
+    #!/bin/bash
+    #SBATCH --account=<project>
+    #SBATCH --partition=medium
+    #SBATCH --time=01:00:00
+    #SBATCH --nodes=1
+    #SBATCH --ntasks-per-node=64
+    #SBATCH --cpus-per-task=6
+
+    export OMP_NUM_THREADS=${SLURM_CPUS_PER_TASK}
+    export OMP_PLACES=cores
+
+    module purge
+    module load gcc/15.2.0 openmpi/5.0.10
+    module load lammps/20260211
+
+    srun lmp -in in.script -sf omp
+    ```
+
+=== "LUMI-C (hybrid MPI/OpenMP)"
+    ```bash
+    #!/bin/bash
+    #SBATCH --account=<project>
+    #SBATCH --partition=standard
+    #SBATCH --time=01:00:00
+    #SBATCH --nodes=4
+    #SBATCH --ntasks-per-node=64
+    #SBATCH --cpus-per-task=2
+
+    export OMP_NUM_THREADS=${SLURM_CPUS_PER_TASK}
+
+    module use /appl/local/csc/modulefiles
+    module load lammps/29Aug2024-cpu
+
+    srun lmp -in in.script -sf omp
+    ```
+
+=== "LUMI-G (GPU)"
+    ```bash
+    #!/bin/bash
+    #SBATCH --account=<project>
+    #SBATCH --partition=standard-g
+    #SBATCH --time=01:00:00
+    #SBATCH --nodes=1
+    #SBATCH --ntasks-per-node=8
+    #SBATCH --gpus-per-node=8
+
+    export OMP_NUM_THREADS=1
+    export OMP_PROC_BIND=spread
+    export OMP_PLACES=threads
+    export MPICH_GPU_SUPPORT_ENABLED=1
+
+    module use /appl/local/csc/modulefiles
+    module load lammps/29Aug2024-gpu
+
+    srun lmp -in in.script -k on g ${SLURM_GPUS_ON_NODE} -sf kk -pk kokkos
+    ```
 
 ### Performance notes
 
-The following diagram compares the performance and scaling of LAMMPS on
-CPUs and GPUs on Mahti and LUMI. The system contains 16M atoms.
-
-![LAMMPS performance](../img/lammps-bench.png 'LAMMPS performance')
-
-* LAMMPS peformance is measured here in Gatom-steps/s, i.e. how many billion
+* LAMMPS performance is typically measured in atom-steps/s, i.e. how many
   atoms can be propagated one time step each second.
-* Large systems (millions of atoms) are able to utilize multiple GPUs
-  efficiently. The example system of 16M atoms scales well to several GPU nodes
-  and is about 10 times faster compared to running on an equal amount of CPU
-  nodes.
+* Only large systems (millions of atoms) are able to utilize multiple GPUs
+  efficiently.
 * Smaller systems are best run on CPUs or a single GPU (or by sharing one GPU
   among multiple independent trajectories using multi-replica simulations,
   [see below](#high-throughput-computing-with-lammps)).
+* Launching multiple OpenMP threads per MPI task may boost CPU performance. Use
+  `-sf omp` command-line switch and set `OMP_NUM_THREADS` environment variable
+  to activate OpenMP threading for all styles that support it. Note that the
+  product of MPI tasks (`--ntasks-per-node`) and threads/task
+  (`--cpus-per-task`) should not exceed the physical number of cores on a node,
+  otherwise performance will suffer. See e.g.
+  [the Roihu example above](#batch-script-examples).
 
 ### High-throughput computing with LAMMPS
 
@@ -96,35 +220,34 @@ command-line switch enables running these concurrently within a
 single Slurm job step, thus accelerating the computations while keeping the
 load on the batch queue system minimal as excessive calls of `srun` or `sbatch`
 are avoided. An example batch script using the `-partition` option is provided
-for Puhti below.
+for Roihu below.
 
 ```bash
 #!/bin/bash
 #SBATCH --account=<project>
-#SBATCH --partition=large
+#SBATCH --partition=medium
 #SBATCH --time=00:15:00
-#SBATCH --nodes=3
-#SBATCH --ntasks-per-node=40
-#SBATCH --mem-per-cpu=100
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=384
 
 module purge
-module load gcc/11.3.0 openmpi/4.1.4 fftw/3.3.10-mpi-omp
+module load gcc/15.2.0 openmpi/5.0.10
+module load lammps/20260211
 
-export PATH="/path/to/your/lammps/installation/bin:${PATH}"
 export OMP_NUM_THREADS=1
 
-srun lmp -in loop.lammps -partition 24x5
+srun lmp -in loop.lammps -partition 24x16
 ```
 
 The above example runs an umbrella sampling simulation of ethanol adsorption on
 a NaCl surface. The simulation consists of 24 iterations where the ethanol
 molecule is gradually pulled closer to the surface. These 24 iterations are all
-run concurrently using 5 MPI tasks each, which is specified in the batch script
-as `-partition 24x5`. The number of processors must add up to the amount
-requested, in this case 3 full Puhti nodes (120 cores). In general, the
+run concurrently using 16 MPI tasks each, which is specified in the batch script
+as `-partition 24x16`. The number of processors must add up to the amount
+requested, in this case 1 full Roihu node (384 cores). In general, the
 partitions do not have to be of equal size, but one could for example specify
-`-partition 3x30 20 10` for 3 partitions of 30 cores, one of 20 cores and one
-of 10 cores (3 Puhti nodes). This does of course not make sense for jobs where
+`-partition 3x100 50 34` for 3 partitions of 100 cores, one of 50 cores and one
+of 34 cores (384 cores total, i.e. 1 Roihu node). This does of course not make sense for jobs where
 the subtasks are virtually identical, such as here.
 
 If the `-partition` switch is used one needs to replace the usual `index` and
@@ -147,9 +270,9 @@ a GPU) among all 24 replicas could look like:
 #SBATCH --ntasks-per-node=24
 #SBATCH --gpus-per-node=1
 
-module load PrgEnv-amd craype-x86-trento craype-accel-amd-gfx90a rocm cray-fftw
+module use /appl/local/csc/modulefiles
+module load lammps/29Aug2024-gpu
 
-export PATH="/path/to/your/lammps/installation/bin:${PATH}"
 export MPICH_GPU_SUPPORT_ENABLED=1
 export OMP_NUM_THREADS=1
 export OMP_PROC_BIND=spread

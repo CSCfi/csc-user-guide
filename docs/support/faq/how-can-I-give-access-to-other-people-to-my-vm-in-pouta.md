@@ -8,10 +8,10 @@ It is a common use case (and a good practice for production services) that more 
 
 1. [Connect to the VM](../../cloud/pouta/connecting-to-vm.md) as the default user. This user has superuser privileges (`sudo`).
 
-1. Create the new user, see the [adduser](https://linux.die.net/man/8/adduser) manual for more information.
+1. Create the new user, see the [useradd](https://linux.die.net/man/8/useradd) manual for more information.
 
 	```sh
-	sudo adduser -m <user>
+	sudo useradd -m <user>
 	```
 
 !!! info "Substitute `<user>` by the username you want to create"
@@ -20,11 +20,11 @@ The user has been created in the VM, but nobody has access to it. To give access
 
 ## Configure Authorized keys
 
-Before you start, you will need a **public** ssh key. This public key must have been created by the new person that will be given access to this VM. When an SSH key pair is created, two keys are created, the **public** SSH key and the **private** key. The public one can be publicly published to the whole world, for example, GitHub publishes the keys of all its users. On the other hand, the **private** key must never be shared with anyone, and should not leave the computer where it was created.
+Before you start, you will need a **public** SSH key. This public key must have been created by the new person that will be given access to this VM. When an SSH key pair is created, two keys are created, the **public** SSH key and the **private** key. The public one can be publicly published to the whole world, for example, GitHub publishes the keys of all its users. On the other hand, the **private** key must never be shared with anyone, and should not leave the computer where it was created.
 
 ### Create SSH key pair
 
-It is recommended to create a new ssh key pair per user and service, this way if the **private** key is leaked, the damage is limited to that user in that service. If you use the same key for every VM, every one of them will be potentially compromised and will have to be recreated. In Linux and Mac you can create a new private/public key pair by doing:
+It is recommended to create a new SSH key pair per user and service, this way if the **private** key is leaked, the damage is limited to that user in that service. If you use the same key for every VM, every one of them will be potentially compromised and will have to be recreated. In Linux and Mac you can create a new private/public key pair by doing:
 
 ```sh
 $ ssh-keygen 
@@ -50,20 +50,20 @@ The key's randomart image is:
 +----[SHA256]-----+
 ```
 
-The example above created two files: `id_rsa` the **private** key, and `id_rsa.pub` the **public** key. For reference, a **public** ssh key looks like this:
+The example above created two files: `id_rsa` the **private** key, and `id_rsa.pub` the **public** key. For reference, a **public** SSH key looks like this:
 
 
 ```
 ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCoQ9S7V+CufAgwoehnf2TqsJ9LTsu8pUA3FgpS2mdVwcMcTs++8P5sQcXHLtDmNLpWN4k7NQgxaY1oXy5e25x/4VhXaJXWEt3luSw+Phv/PB2+aGLvqCUirsLTAD2r7ieMhd/pcVf/HlhNUQgnO1mupdbDyqZoGD/uCcJiYav8i/V7nJWJouHA8yq31XS2yqXp9m3VC7UZZHzUsVJA9Us5YqF0hKYeaGruIHR2bwoDF9ZFMss5t6/pzxMljU/ccYwvvRDdI7WX4o4+zLuZ6RWvsU6LGbbb0pQdB72tlV41fSefwFsk4JRdKbyV3Xjf25pV4IXOTcqhy+4JTB/jXxrF
 ```
 
-!!! info "The key above is [Linus Torvarld](https://github.com/torvalds.keys)'s public ssh key in github"
+!!! info "The key above is [Linus Torvalds' public SSH key in GitHub](https://github.com/torvalds.keys)."
 
 ### Adding keys to `authorized_keys`
 
 Once the new person has sent you the public key, you need to copy it to the server and add it to the `authorized_keys` "database" file:
 
-1. Upload the public key file to the server, from a Linux or Mac machine you can use `SCP` (Secure copy protocol):
+1. Upload the public key file to the server, from a Linux or Mac machine you can use SCP:
 
        ```sh
        scp id_rsa.pub <default_user>@<floating_ip>:

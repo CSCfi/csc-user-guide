@@ -1,7 +1,14 @@
 ---
-title: PyTorch
 tags:
   - Free
+catalog:
+  name: PyTorch
+  description: Machine learning framework for Python
+  license_type: Free
+  disciplines:
+    - Data Analytics and Machine Learning
+  available_on:
+    - Roihu
 ---
 
 # PyTorch
@@ -10,6 +17,41 @@ Machine learning framework for Python.
 
 !!! info "News" 
 
+    **1.9.2026** PyTorch is now available on Roihu-CPU, both versions 2.10 
+    and 2.13 (the same as on Roihu-GPU). Naturally this version does not 
+    support GPU acceleration. 
+
+    **31.8.2026** PyTorch 2.13 installed to Roihu-GPU, and is now the default
+    version.
+
+    **7.4.2026** PyTorch is now available on Roihu-GPU, the module has been 
+    renamed `python-pytorch`.
+
+??? info "Older news (click to show)"
+
+    **23.1.2026** Since the LUMI service break 21.1.2026, the CSC PyTorch
+    installations no longer work with the fast Slingshot network due to
+    binary incompatibilities with the new drivers. This means that
+    multi-node jobs are expected to be 10-20% slower than before. 
+    See further [LUMI installation notes below](#lumi-note).
+    
+    **9.1.2026** PyTorch 2.9.1 installed to Puhti and Mahti, and made the
+    default version. Apex was removed, since the library has been
+    deprecated for a long time already. SGLang is also not included in
+    this version due to incompatibilities with libraries required by
+    vLLM. Added litgpt, ultralytics, sahi and torchgeo.
+    
+    New PyTorch versions for LUMI are being prepared by the [new LUMI AI
+    Factory](https://lumi-ai-factory.eu/) and are expected to be released
+    during the early spring.
+
+    **8.7.2025** PyTorch 2.7.1 installed to Puhti and Mahti, and made the
+    default version. This version includes
+    [SGLang](https://docs.sglang.ai/), note however that SGLang only
+    supports Mahti due to the older GPU architecture on Puhti.
+    
+    **26.6.2025** PyTorch 2.7.1 installed to LUMI, and made the default version. 
+
     **10.4.2025** PyTorch 2.6.0 installed to Puhti and Mahti, and made the
     default version. Includes the most recent versions of popular packages
     such as Hugging Face transformers, vLLM and FAISS. PyTorch geometric
@@ -17,7 +59,7 @@ Machine learning framework for Python.
     newer versions of PyTorch.
 
     **20.1.2025** PyTorch 2.5.1 set as the default version on all supercomputers.
-
+    
     **20.12.2024** PyTorch 2.5.1 with ROCm 6.2 added to LUMI. Includes all
     the usual packages plus experimental support for FAISS.
     
@@ -54,7 +96,7 @@ Machine learning framework for Python.
     to all three systems.
 
     **17.11.2023** PyTorch 2.1 added to Puhti, Mahti and LUMI. Horovod has
-    been removed, we recommend using [PyTorch DDP](../support/tutorials/ml-multi.md) 
+    been removed, we recommend using [PyTorch DDP](../support/tutorials/ml-guide/multi.md) 
     instead. [PyTorch Geometric](https://pytorch-geometric.readthedocs.io/) 
     was added to the Puhti and Mahti version.
     
@@ -77,36 +119,25 @@ Machine learning framework for Python.
 
 Currently supported PyTorch versions:
 
-| Version | Module         | Puhti | Mahti | LUMI | Notes                      |
-|:--------|----------------|:-----:|:-----:|------|:---------------------------|
-| 2.6.0   | `pytorch/2.6`  | X     | X     | -    | Default on Puhti, Mahti    |
-| 2.5.1   | `pytorch/2.5`  | X     | X     | X    | Default on LUMI            |
-| 2.4.1   | `pytorch/2.4`  | -     | -     | X    |                            |
-| 2.4.0   | `pytorch/2.4`  | X     | X     | -    | New tykky-based wrappers   |
-| 2.3.1   | `pytorch/2.3`  | X     | X     | -    | New tykky-based wrappers   |
-| 2.2.2   | `pytorch/2.2`  | -     | -     | X    |                            |
-| 2.2.1   | `pytorch/2.2`  | X     | X     | -    |                            |
-| 2.1.2   | `pytorch/2.1`  | -     | -     | X    |                            |
-| 2.1.0   | `pytorch/2.1`  | X     | X     | -    |                            |
-| 2.0.1   | `pytorch/2.0`  | -     | -     | X    |                            |
-| 2.0.0   | `pytorch/2.0`  | X     | X     | -    |                            |
-| 1.13.1  | `pytorch/1.13` | -     | -     | X    | limited multi-node support |
-| 1.13.0  | `pytorch/1.13` | X     | X     | -    |                            |
-| 1.12.0  | `pytorch/1.12` | X     | X     | -    |                            |
-| 1.11.0  | `pytorch/1.11` | X     | X     | -    |                            |
-| 1.10.0  | `pytorch/1.10` | (x)   | (x)   | -    |                            |
-| 1.9.0   | `pytorch/1.9`  | (x)   | (x)   | -    |                            |
-| 1.8.1   | `pytorch/1.8`  | (x)   | (x)   | -    |                            |
-| 1.7.1   | `pytorch/1.7`  | (x)   | -     | -    |                            |
+| Version | Module                | Roihu-GPU | Roihu-CPU | Notes   |
+|:--------|-----------------------|-----------|-----------|:--------|
+| 2.13.0  | `python-pytorch/2.13` | X         | X         | Default |
+| 2.10.0  | `python-pytorch/2.10` | X         | X         |         |
 
 Includes [PyTorch](https://pytorch.org/) and related libraries with
-GPU support via CUDA/ROCm.
+GPU support via CUDA/ROCm. The version on Roihu-CPU naturally does not
+support GPUs, but has been made available for light workloads and
+workloads that need x86_64 CPU architecture.
 
-Versions marked with "(x)" are based on old Red Hat Enterprise Linux 7
-(RHEL7) images, and are no longer fully supported. In particular MPI
-and Horovod are not expected to work anymore with these modules. If
-you still wish to access these versions, you need to enable old RHEL7
-modules by `module use /appl/soft/ai/rhel7/modulefiles/`.
+!!! info "<span id="roihu-vllm">vLLM on Roihu</span>"
+    On Roihu we have moved vLLM to a separate module `python-vllm`.
+    The [vLLM module has its own documentation page](vllm.md).
+
+!!! warning "<span id="lumi-note">PyTorch for LUMI</span>"
+
+    CSC does not provide this module for LUMI anymore, we
+    recommend using the [LUMI AI Factory-provided containers
+    instead](https://docs.lumi-supercomputer.eu/laif/software/ai-environment/).
 
 If you find that some package is missing, you can often install it
 yourself using `pip install`. It is recommended to use Python virtual
@@ -117,32 +148,21 @@ If you think that some important package should be included in the
 module provided by CSC, please [contact our
 servicedesk](../support/contact.md).
 
+If adding a few packages with `pip` is not enough, you can also build
+your own containers, for example by [extending CSC's machine learning
+containers](../supercomputing/containers/index.md#ml-containers).
+
 All modules are based on containers using Apptainer (previously known
 as Singularity). Wrapper scripts have been provided so that common
 commands such as `python`, `python3`, `pip` and `pip3` should work as
 normal. 
 
-For **PyTorch version 2.2 and earlier**, other commands need to be
-prefixed with `apptainer_wrapper exec`, for example `apptainer_wrapper
-exec huggingface-cli`. For more information, see [CSC's general
-instructions on how to run Apptainer
-containers](../computing/containers/run-existing.md). 
-
-For **PyTorch version 2.3 and later on Puhti or Mahti**, we have used
-wrappers created with [the tykky
-tool](../computing/containers/tykky.md), and all commands provided by
-pre-installed Python packages are wrapped and can be used directly. In
-case you really need to run something inside the container you can
-prefix with `_debug_exec` or run `_debug_shell` to open a shell
-session.
-
-
 !!! info "New users"
 
     If you are new to using machine learning on CSC's supercomputers,
     please read our new tutorial [Getting started with machine learning
-    at CSC](../support/tutorials/ml-starting.md), which covers how to run
-    a simple PyTorch project on Puhti using the web user interface.
+    at CSC](../support/tutorials/ml-guide/starting.md), which covers how to run
+    a simple PyTorch project on Roihu using the web user interface.
 
 
 ## License
@@ -152,41 +172,35 @@ file](https://github.com/pytorch/pytorch/blob/master/LICENSE).
 
 ## Usage
 
-To use the default version of PyTorch on Puhti or Mahti, initialize it
-with:
+To use the default version of PyTorch on Roihu-GPU or Roihu-CPU,
+initialize it with:
 
 ```text
-module load pytorch
-```
-
-To access PyTorch on LUMI:
-
-```text
-module use /appl/local/csc/modulefiles/
-module load pytorch
+module load python-pytorch
 ```
 
 If you wish to have a specific version ([see above for available
 versions](#available)), use:
 
 ```text
-module load pytorch/2.4
+module load python-pytorch/2.10
 ```
 
-Please note that the module already includes CUDA and cuDNN libraries,
-so **there is no need to load cuda and cudnn modules separately!**
+Please note that the Roihu-GPU module already includes CUDA and cuDNN
+libraries, so **there is no need to load cuda and cudnn modules
+separately!**
 
 This command will also show all available versions:
 
 ```text
-module avail pytorch
+module avail python-pytorch
 ```
 
 To check the exact packages and versions included in the loaded module you can
 run:
 
 ```text
-list-packages
+pip list
 ```
 
 
@@ -194,60 +208,44 @@ list-packages
 
     Note that login nodes are not intended for heavy computing, please use slurm
     batch jobs instead. See our [instructions on how to use the batch job
-    system](../computing/running/getting-started.md).
+    system](../supercomputing/running/index.md).
 
 ### Example batch script
 
 Example batch script for reserving one GPU and a corresponding
 proportion of the available CPU cores in a single node:
 
-=== "Puhti"
+=== "Roihu-GPU"
     ```bash
     #!/bin/bash
     #SBATCH --account=<project>
-    #SBATCH --partition=gpu
+    #SBATCH --partition=gpumedium
     #SBATCH --ntasks=1
-    #SBATCH --cpus-per-task=10
-    #SBATCH --mem=80G
+    #SBATCH --cpus-per-task=72
+    #SBATCH --gres=gpu:gh200:1
     #SBATCH --time=1:00:00
-    #SBATCH --gres=gpu:v100:1
-        
-    module load pytorch/2.4
-    srun python3 myprog.py <options>
-    ```
-
-=== "Mahti"
-    ```bash
-    #!/bin/bash
-    #SBATCH --account=<project>
-    #SBATCH --partition=gpusmall
-    #SBATCH --ntasks=1
-    #SBATCH --cpus-per-task=32
-    #SBATCH --time=1:00:00
-    #SBATCH --gres=gpu:a100:1
     
-    module load pytorch/2.4
+    module load python-pytorch/2.13
     srun python3 myprog.py <options>
     ```
 
-=== "LUMI"
+=== "Roihu-CPU"
     ```bash
     #!/bin/bash
     #SBATCH --account=<project>
-    #SBATCH --partition=small-g
+    #SBATCH --partition=small
     #SBATCH --ntasks=1
     #SBATCH --cpus-per-task=7
-    #SBATCH --gpus-per-node=1
-    #SBATCH --mem=60G
+    #SBATCH --mem=15G
     #SBATCH --time=1:00:00
     
-    module use /appl/local/csc/modulefiles/
-    module load pytorch/2.4
+    module load python-pytorch/2.13
     srun python3 myprog.py <options>
     ```
 
+
 Please read the section on [Efficient GPU utilization in our Machine
-learning guide](../support/tutorials/gpu-ml.md) to learn how to use
+learning guide](../support/tutorials/ml-guide/gpu.md) to learn how to use
 the GPU efficiently.
 
 
@@ -255,7 +253,7 @@ the GPU efficiently.
 
 If you are working with big datasets, or datasets that contain a lot
 of files, please read [the data section of our Machine learning
-guide](../support/tutorials/ml-data.md). In particular, please **do
+guide](../support/tutorials/ml-guide/data.md). In particular, please **do
 not read a huge number of files from the shared file system**, use
 fast local disk or package your data into larger files instead!
 
@@ -263,15 +261,15 @@ For multi-GPU and multi-node jobs we recommend using the PyTorch
 Distributed Data-Parallel framework. You can read more about this and
 find examples of how to use PyTorch DDP on CSC's supercomputers in the
 [Multi-GPU and multi-node section of our Machine learning
-guide](../support/tutorials/ml-multi.md)
+guide](../support/tutorials/ml-guide/multi.md)
 
 
 ### PyTorch profiler
 
 If your PyTorch program is slow, or you notice that it has a [low GPU
-utilization](../support/tutorials/gpu-ml.md#gpu-utilization) you can
+utilization](../support/tutorials/ml-guide/gpu.md#gpu-utilization) you can
 use the [PyTorch
-profiler](https://pytorch.org/tutorials/intermediate/tensorboard_profiler_tutorial.html)
+profiler](https://docs.pytorch.org/tutorials/recipes/recipes/profiler_recipe.html)
 to analyze the time and memory consumption of your program.
 
 The PyTorch profiler can be taken into use by adding a few lines of
@@ -324,7 +322,7 @@ script](https://github.com/CSCfi/pytorch-ddp-examples/blob/master/run-ddp-gpu1-p
 
 After running the job you can view the output of the profiler using
 TensorBoard.  Start a TensorBoard session in the [web interface of the
-supercomputer](../computing/webinterface/apps.md) you are using. If
+supercomputer](../supercomputing/webinterface/apps.md) you are using. If
 the PyTorch profiler isn't opened automatically you may be able to
 find it as *PYTORCH_PROFILER* in the tab bar. If the tab isn't visible
 by default, it can be found at the pull-down menu on the right-hand
@@ -357,12 +355,9 @@ the batch size to increase the GPU processing load.  In this
 particular case, however, the problem is that the network is so small
 that it cannot really utilize the GPU fully.
 
-More hints on how to view and interpret the output of the profiler can
-be found in the [PyTorch profiler with TensorBoard
-tutorial](https://pytorch.org/tutorials/intermediate/tensorboard_profiler_tutorial.html#use-tensorboard-to-view-results-and-analyze-model-performance).
-
 
 ## More information
 
-- [CSC's Machine learning guide](../support/tutorials/ml-guide.md)
+- [CSC's Machine learning guide](../support/tutorials/ml-guide/index.md)
 - [PyTorch documentation](https://pytorch.org/docs/stable/index.html)
+- [LUMI AI Guide](https://github.com/Lumi-supercomputer/LUMI-AI-Guide)

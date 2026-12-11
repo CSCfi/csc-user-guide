@@ -1,5 +1,11 @@
 # Geocomputing seminars
 
+
+## LUMI supercomputer for geospatial companies (2025)
+
+* Kylli Ek, Jyrki Savolainen, Katri Tegel, CSC: [slides](https://webinars.a3s.fi/2025-09-04-lumi-supercomputer-for-geospatial-companies.pdf), [video](https://video.csc.fi/media/t/0_91jtaebg)
+   * From 2023 similar seminar: Tapio Friberg, ICEYE, [ICEYE LUMI usecase](https://gis-seminars.a3s.fi/2023-06-08-lumi-for-gis-iceye-use-case.pdf)
+
 ## Machine Learning with spatial data seminar (2024)
 
 * Samantha Wittke, CSC: [Intro & Welcome](https://gis-seminars.a3s.fi/2024-02-27/GeoML_seminar_intro.pdf)
@@ -15,11 +21,6 @@
 * Emilia Hattula, FGI: [How the diversity of training data improves the 2D UNet building detection](https://gis-seminars.a3s.fi/2024-02-27/EmiliaHattula_NLS.pdf)
 * [Questions and discussion](https://gis-seminars.a3s.fi/2024-02-27/GeoML_seminar_2024_questions_discussion.pdf)
 
-## LUMI supercomputer for geospatial companies (2023)
-
-* Samantha Wittke, Markus Koskela, Juhani Huttunune, CSC, [Geocomputing in LUMI and access options for companies](https://gis-seminars.a3s.fi/2023-06-08-lumi-for-gis.pdf)
-* Tapio Friberg, ICEYE, [ICEYE LUMI usecase](https://gis-seminars.a3s.fi/2023-06-08-lumi-for-gis-iceye-use-case.pdf)
-
 ## CSC and GeoPortti services for research using spatial data (2022)
 
 * Samantha Wittke, CSC: [CSC services introduction for new users](http://a3s.fi/gis-workshops/spatial_puhti_2022/Viikki_22.html).
@@ -30,13 +31,13 @@
 * Hands-on/demo Puhti web interface
     * What is the [Puhti web interface](https://www.puhti.csc.fi/) and what can I use it for?
     * R usecase: RStudio
-        * [Using Paituli data and a basic batch job](https://github.com/csc-training/geocomputing/tree/master/R/puhti).
+        * [Using Paituli data and a basic batch job ](https://github.com/csc-training/geocomputing/tree/master/R/roihu).
         * [Using virtual rasters with R](https://github.com/csc-training/geocomputing/blob/master/R/virtual_rasters.R)
     * Python usecase: Jupyter
         * [Using data from STAC with Python](https://github.com/csc-training/geocomputing/tree/master/python/STAC)
 * [Archived questions and answers from the workshop](https://a3s.fi/gis-workshops/spatial_puhti_2022/HedgeDoc_spatialCSC22.html)
 
-## Earth observationin CSC computing environment (2022)
+## Earth observation in CSC computing environment (2022)
 
 * Eetu Jutila, SYKE: Samantha Wittke (CSC: [Getting started using EO data](https://a3s.fi/gis-workshops/22_EO_workshop/eo_workshop_intro.pdf)
 * Mwaba Hiltunen, FMI: [Access to Copernicus data from the Finnish Data Hub](https://a3s.fi/gis-workshops/22_EO_workshop/hiltunen_finhub.pdf)
@@ -54,6 +55,6 @@
 * Tuomas Yrttimaa, UEF: [Matlab and Puhti as tools for processing terrestrial laser scanning data](https://a3s.fi/gis-workshops/2022_point_cloud_workshop/yrttimaa_tls_matlab.pdf)
 * Jon Atherton, University of Helsinki: [Optical sensing and 4D modelling of plant ecophysiological traits](https://a3s.fi/gis-workshops/2022_point_cloud_workshop/atherton_4d_modeling_odm.pdf)
 * Jiri Pyörälä, University of Helsinki, NLS/FGI: [Experiences with PCLpy on Puhti](https://a3s.fi/gis-workshops/2022_point_cloud_workshop/pyorala_pclpy.pdf)
-* Timo Pitkänen, LUKE: [Constructing forest trees from laser scanning points - automatized analyses using Matlab and R](https://a3s.fi/gis-workshops/2022_point_cloud_workshop/pitkanen_r_matlab.pdf)
+* Timo Pitkänen, LUKE: [Constructing forest trees from laser scanning points - automatized analyses using Matlab and R](https://a3s.fi/gis-workshops/2022_point_cloud_workshop/pitkanen_r_matlab.pdf)<!-- codespell:ignore automatized -->
 * Ville Tuominen, LUKE: [Using Agisoft Metashape in cPouta virtual machine](https://a3s.fi/gis-workshops/2022_point_cloud_workshop/tuominen_agisoft_metashape_in_cpouta.pdf)
 * [Discussion notes](https://hackmd.io/@GeospatialCSC/pointcloud_workshop)

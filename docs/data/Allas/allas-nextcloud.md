@@ -2,7 +2,7 @@
 
 Motivation: Allas is a general purpose storage system for research data. 
 It can be used with tools based on Swift and S3 protocols. However, in many cases, 
-using Allas directly trough S3 or Swift is limited by the rather plain structure 
+using Allas directly through S3 or Swift is limited by the rather plain structure 
 of user management and by the fact that the access is based on personal CSC user accounts.
 
 Using Nextcloud server as a front end allows you to create and manage your own user 
@@ -63,7 +63,7 @@ For example the case of IP:86.50.252.77 the definition could be done with comman
 sudo nextcloud.occ config:system:set trusted_domains 1 --value=86.50.252.77
 ```
 
-Now you should be able to connect your Nextcoud server running in _https://ip-of-your-VM_
+Now you should be able to connect your Nextcloud server running in _https://ip-of-your-VM_
 
 So in this example: _https://86.50.252.77_
 
@@ -94,13 +94,13 @@ chmod +x clean_nextcloud_snap
 
 To be able to link Allas to your Nextcloud server, you must have a valid S3 key pair and a ready made data bucket in Allas. The bucket can be empty or it can already contain some data objects.
 
-You can do this things for example in puhti.csc.fi with commands:
+You can do this things for example in roihu.csc.fi with commands:
 
 ### a. Setting up the connection:
 
 ```bash
 module load allas
-allas-conf --mode s3cmd
+allas-conf
 ```
 
 ### b. Creating a new empty bucket
@@ -182,12 +182,12 @@ Once a new nextcloud account is created, you can send the account information to
 to upload and download data to the data bucket that was linked to the Nextcloud server. Note, that this 
 user doesn't need to have CSC account, a Nextcloud account is enough. In addition to the web interfaces, Nextcloud can be used by [desktop tools](https://nextcloud.com/install/) and [phone apps](https://apps.nextcloud.com/). 
 
-Common line usage is possible too. This can be utilized for example in cases your data download or upload needs to be automatized. Below is a sample where data is uploaded and download using `curl` command and _application password_. In this case the NextCloud admin has created a user named as _ncuser1_ for this purpose. First the _ncuser1_ logs is to the next cloud server. The user opens *Settings* menu and there moves to *Security* settings.
+Command line usage is possible too. This can be utilized for example in cases your data download or upload needs to be automated. Below is a sample where data is uploaded and download using `curl` command and _application password_. In this case the NextCloud admin has created a user named as _ncuser1_ for this purpose. First the _ncuser1_ logs is to the next cloud server. The user opens *Settings* menu and there moves to *Security* settings.
 
 In security section section *Devices & Sessions*, an application password is created by clicking button: *Create a new app password*. Note that you have to copy and save the application password, that was just generated, as you can't check it later on. 
 
 In addition to user name and application password, the user needs to know the IP address or server name to access the service. 
-With this information available, data can be downloaded from Nextcould using curl command syntax:
+With this information available, data can be downloaded from Nextcloud using curl command syntax:
 ```bash
 curl -k -u username:app-password "https://server-ip/remote.php/webdav/nextcloudirectiory/file-name"
 ```
@@ -200,7 +200,7 @@ curl -k -u username:app-password -T file-to-upload "https://server-ip/remote.php
 In the commands above option `-k` is needed when the Nextcould server uses self signed certificates.
 
 In this example the app password that user _ncuser1_  generated is: _Q34EN-Ni7pH-9oSes-ZQsF7-NdkYi_
-and the IP address of the NectCloud server is 123.456.768.910. Earlier the the Nextcloud admin had linked Allas bucket _2001234-nextcloud_
+and the IP address of the NextCloud server is 123.456.768.910. Earlier the Nextcloud admin had linked Allas bucket _2001234-nextcloud_
 to the next cloud service.
 
 Now the _ncuser1_ is able to upload a file _image1.jpg_ to Allas bucket _2001234-nextcloud_ with command:

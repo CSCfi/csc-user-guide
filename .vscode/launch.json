@@ -1,0 +1,31 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "ProperDocs",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "properdocs",
+      "args": [
+        "serve"
+      ],
+      "env": {
+        "PROPERDOCS_ENV": "preview"
+      },
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "ProperDocs with testing-hook",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "properdocs",
+      "args": [
+        "serve"
+      ],
+      "env": {
+        "PROPERDOCS_ENV": "test"
+      },
+      "console": "integratedTerminal"
+    }
+  ]
+}

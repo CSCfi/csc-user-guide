@@ -162,7 +162,7 @@ is to use _virt-sysprep_.
 
 When partitioning a Linux image, you should make sure the root
 partition is the first and only partition. During the virtual machine
-bootup process, OpenStack inserts SSH keys on the first partition
+boot-up process, OpenStack inserts SSH keys on the first partition
 under the /root/.ssh directory, which means this partition must be the
 root partition and not e.g. /boot. Logging in is not be possible
 without the root password unless the keys are correctly inserted.
@@ -208,7 +208,7 @@ procedure using a temporary virtual machine.
    the size of myVmSnapshot. For example, if myVmSnapshot has a size of 
    80GB, a suitable flavor for the auxiliary virtual machine is io.160GB 
    because it has 160 GB of ephemeral storage. The operating system can be 
-   CentOS-7, for example.
+  `AlmaLinux-9`, for example.
    ```bash
    openstack server create --flavor <flavor> \
    --image <image uuid> \
