@@ -11,29 +11,30 @@
 - [5. Important considerations](#5-important-considerations)
 ___
 
-!!! Note
+
+<div class="grid cards" markdown>
+
+- :material-alert:{ .lg .middle } **Note**
+  { .warning-card }
+  
     If you are new to SD services or unsure which virtual desktop or volume to choose, please contact [CSC Service Desk](../../support/contact.md) with the subject "SD Services". **We can provide general introduction to the service, guidance and, if needed, arrange an online support session**.
 
+</div>
 
 ___
 
-In this section, you will start preparing your secure working environment by creating a volume to store a working copy of your data and a virtual desktop where you will analyse it. You will then connect them so your environment is ready for data import form SC Connect.
-
-
 ![Virtual desktop and volume](https://a3s.fi/docs-files/sensitive-data/SD_Desktop/VM_and_volume.png){ style="float: right; margin: 0 3em 3em 3em; width: 45%;" }
 
+In this section, you will start preparing your secure working environment by creating a volume to store a working copy of your data and a virtual desktop where you will analyse it. You will then connect them so your environment is ready for data import from SD Connect.
 
-
-
-## Step by step
 
 ## 1. Create volume
 
-**A storage volume is a secure storage space where you import and store a working copy of the data you want to analyse**. Think of a volume as a virtual USB stick: you can attach it to one virtual desktop at a time and move it between virtual desktops within the same CSC project. You can create up to five volumes per CSC project. 
+**A storage volume is a secure storage space where you import and store a working copy of the data you want to analyse**. Think of a volume as a virtual USB stick: you can attach it to one virtual desktop at a time and move it between virtual desktops within the same CSC project. You can create **up to five volumes** per CSC project. 
 
 - Your data remains stored on the volume if the virtual desktop becomes unresponsive.
   
--  If you delete the virtual desktop, the volume is automatically detached and remains available for you to attach to another virtual desktop (**notice: this feature is available only for virtual desktops created after 28 September 2028**) or for permanently deleting it in a separate step.
+-  If you delete the virtual desktop, the volume is automatically detached and remains available for you to attach to another virtual desktop (**Notice: this feature is available only for virtual desktops created after 28 September 2028**) or for permanently deleting it in a separate step.
 
 In the next steps, you will be guided to **choose a volume size that matches the total amount of storage you expect to need for your data, scripts, and analysis results**: 200 GB, 500 GB, or 1 TB. 
 
@@ -62,7 +63,9 @@ In the next steps, you will be guided to **choose a volume size that matches the
 
 3. In the top-right corner, click **Create volume**. This opens a new Create volume window.
 
-Here:
+![Create volume.](https://a3s.fi/docs-files/sensitive-data/SD_Desktop/SD-DesktopNew_CreateVolume.png)
+
+#### In Create volume window:
 
 1. **Select a name** for your volume. Choose a clear and descriptive name - especially if you're working on multiple projects - and make sure it only contains letters or numbers, with no special characters or spaces.
 
@@ -79,19 +82,15 @@ Here:
 
 - :material-alert:{ .lg .middle } **Note**
   { .warning-card }
-    
-     A volume **can only be extended** with additional storage before any data or files are saved on it. To request a storage extension, contact CSC Service Desk (subject: SD Desktop).
+  
+    A volume **can only be extended** with additional storage before any data or files are saved on it. To request a storage extension, contact CSC Service Desk (subject: SD Desktop).
 
 </div>
 
 
-![Create volume.](https://a3s.fi/docs-files/sensitive-data/SD_Desktop/SD-DesktopNew_CreateVolume.png)
-
 ![Create volume window.](https://a3s.fi/docs-files/sensitive-data/SD_Desktop/SD-DesktopNew_CreateVolume2.png)
 
 ![Volumes.](https://a3s.fi/docs-files/sensitive-data/SD_Desktop/SD-DesktopNew_Volumes.png)
-
-
 
 
 
@@ -102,15 +101,15 @@ data in a secure environment.
 
 - Desktops have only 80 GB of storage by default. If you save more than 80 GB of data directly to your desktop, it becomes unresponsive and you may lose your data. To avoid this, please **create and attach a volume to your desktop and save your data there**, do not skip the last step. 
 
-- You can create up to three desktops within a single CSC project, with up to 10 project members allowed to connect simultaneously to each desktop. As the storage volume, your virtual desktop is accessible to all project members upon creation.
+- You can create **up to three desktops** within a single CSC project, with **up to 10 project members** allowed to connect simultaneously to each desktop. As the storage volume, your virtual desktop is accessible to all project members upon creation.
 
 - You can choose between different virtual desktops options based on your needs. 
 
-- Before starting a virtual desktop, ensure that your CSC project has sufficient Cloud Billing Units available to cover the expected usage (see more information below). To avoid unnecessary usage, [pause](./sd-desktop-manage.md#pausing-or-unpausing-a-virtual-desktop) or [delete](./sd-desktop-manage.md#deleting-a-virtual-desktop) desktops when not in use. Desktops that remain inactive trigger email notifications after 14 days of inactivity.
+- Before starting a virtual desktop, ensure that your CSC project has sufficient Cloud Billing Units available to cover the expected usage (see more information below). To avoid unnecessary usage, [pause](./sd-desktop-manage.md#2-pausing-or-unpausing-a-virtual-desktop) or [delete](./sd-desktop-manage.md#4-deleting-a-virtual-desktop) desktops when not in use. Desktops that remain inactive trigger email notifications after 14 days of inactivity.
 
 
 
-#### Virtual desktop options
+### Virtual desktop options
 
 | Computation option | Use  | Technical specifications | Corresponding Pouta Flavor | Cloud Billing Units consumption |
 |-|-|-|-|-|
@@ -121,9 +120,14 @@ data in a secure environment.
 | **GPU**| **This option is available only upon request providing [required information](#requesting-big-memory-or-gpu-virtual-desktops)** |  Cores 12; GPU 1; Memory 219, Root disk 80, Ephemeral disk 3000 GB.  | gpu4.1gpu Redundant power: yes; GPU: NVIDIA L40S (48 GB);CPU: Intel(R) Xeon(R) Gold 6542Y Network: Redundant 100 Gb/s; Disk flavor: Local NVMe disks, RAID-1; Stored in the central storage; Notes: Instance can be lost due to a single-node or disk failure.| 195 Cloud Billing Units/h |
 | **Big Picture project**| This option is limited only to Big Picture project members upon request. Please contact servicedesk@csc.fi  (subject 'SD Desktop') before creation to confirm availability and receive further details |  | |  195 Cloud Billing Units/h |
 
-!!! note
+<div class="grid cards" markdown>
+
+- :material-alert:{ .lg .middle } **Note**
+  { .warning-card } 
+ 
     All virtual Big Memory or GPU desktops created **without prior approval** will be deleted to ensure optimal use of limited resources. Please contact servicedesk@csc.fi (subject "Sensitive Data") for more information and planning. 
 
+</div>
 
 ### Requesting Big Memory or GPU virtual desktops
 
@@ -150,18 +154,26 @@ If GPU resources are only occasionally needed, consider keeping a Heavy Computat
 
 As GPU resources are among the most heavily utilized resources in CSC's cloud environment, please stop, shelve, or delete GPU desktops when they are no longer actively needed so that resources remain available for other workloads.
 
-!!! Note
-    Please note: only storage volumes created separately through the SD Desktop user interface can be moved between supported virtual desktops. The 3 TB local ephemeral disk included with GPU desktops is instance-specific and cannot be transferred between desktop types. When a GPU virtual desktop is deleted, the ephemeral disk and all data stored on it are permanently deleted.
+<div class="grid cards" markdown>
+
+- :material-alert:{ .lg .middle } **Ephemeral local disk in GPU virtual desktops**
+  { .warning-card } 
+
+    Please note that only storage volumes created separately through the SD Desktop user interface can be moved between supported virtual desktops. The 3 TB local ephemeral disk included with GPU desktops is instance-specific and cannot be transferred between desktop types. When a GPU virtual desktop is deleted, the ephemeral disk and all data stored on it are permanently deleted.
+
+</div>
 
 
-
-## Step by step
+### Step by step
 
 1. In the main Select correct CSC project from dropdown on the left side.
 
 2. On the top right corner, Click **Create desktop**. This will open a new window.
 
-Here: 
+![Create desktop.](https://a3s.fi/docs-files/sensitive-data/SD_Desktop/SD-DesktopNew_CreateDesktop.png)
+
+
+#### In Create desktop window: 
 
 1. **Select a name** for your desktop. Choose a clear and descriptive name - especially if you're working on multiple projects - and make sure it only contains letters or numbers, with no special characters or spaces.
    
@@ -176,9 +188,6 @@ Here:
 After returning to the main page, you’ll see a list of your desktops in **Desktops tab**. Creating a desktop can take up to 15 minutes, during which the status label **Creating** will appear next to its name. If you try to open it too soon, you’ll get an error message. Once the status changes to **Running**, the desktop is ready for the next step and for being accessed. 
 
 
-
-![Create desktop.](https://a3s.fi/docs-files/sensitive-data/SD_Desktop/SD-DesktopNew_CreateDesktop.png)
-
 ![Create desktop window.](https://a3s.fi/docs-files/sensitive-data/SD_Desktop/SD-DesktopNew_CreateDesktop2.png)
 
 ![Access desktop.](https://a3s.fi/docs-files/sensitive-data/SD_Desktop/SD-DesktopNew_AccessVM.png)
@@ -188,7 +197,9 @@ After returning to the main page, you’ll see a list of your desktops in **Desk
 
 - :material-close-circle:{ .lg .middle } **Desktop storage limit**
   { .error-card }
-    
+
+    ___
+
     Desktops have 80 GB of storage by default. **If you save more than 80 GB of data to your desktop, it becomes unresponsive and you may lose your data**. To avoid this, please create and attach a **volume** to your desktop and save your data there.
 
 </div>
@@ -196,8 +207,14 @@ After returning to the main page, you’ll see a list of your desktops in **Desk
 
 ## 3. Attach the volume to the virtual desktop
 
-!!! Note
+<div class="grid cards" markdown>
+
+- :material-alert:{ .lg .middle } **Note**
+  { .warning-card } 
+ 
     **This option is only available for virtual desktops created after 25 September 2026.**
+
+</div>
 
 Once you have created a virtual desktop and a volume, you can connect them. Each volume can be attached to only one desktop at a time but you can attach multiple volumes to the same virtual desktop when needed. 
 
@@ -206,40 +223,41 @@ Once you have created a virtual desktop and a volume, you can connect them. Each
 
 2. On the right side of the virtual desktop, click **Manage volumes**. The **Manage volumes window opens**.
 
+![Manage volumes.](https://a3s.fi/docs-files/sensitive-data/SD_Desktop/SD-DesktopNew_ManageVolumes.png)
+
+
 3. Here, locate the volume you want to attach.
 
 4. Click **Attach** on the right side of the volume.
 
 5. Once the volume is attached, close the Manage volumes window.
 
- 
-![Manage volumes.](https://a3s.fi/docs-files/sensitive-data/SD_Desktop/SD-DesktopNew_ManageVolumes.png)
 
 ![Attach volume.](https://a3s.fi/docs-files/sensitive-data/SD_Desktop/SD-DesktopNew_AttachVolume.png)
 
 ___
 
-### 4. Make sure your CSC project has sufficient Billing Units (BU).
+## 4. Make sure your CSC project has sufficient Billing Units (BU)
 
 Once created, your virtual desktop and any associated storage volumes begin consuming resources, measured in Cloud Billing Units (BU), from your project allocation.
 
 **Please review the following important information:**
 
-1. Ensure sufficient Billing Units (BU) are available in your project before creating a virtual desktop. If necessary, [apply for additional BU by following the step-by-step guide, which includes example estimates to help you determine your requirements.](sd-billing-units.md). 
+* Ensure sufficient Billing Units (BU) are available in your project before creating a virtual desktop. If necessary, [apply for additional BU by following the step-by-step guide, which includes example estimates to help you determine your requirements.](sd-billing-units.md). 
 
-2. Virtual desktops consume Billing Units based on the selected option. When a virtual desktop is [paused](./sd-desktop-manage.md#pausing-or-unpausing-a-virtual-desktop), consumption is significantly reduced; however, approximately 3,200 BU per year will still be charged until the virtual desktop is deleted [deleted](./sd-desktop-manage.md#deleting-a-virtual-desktop).
+* Virtual desktops consume Billing Units based on the selected option. When a virtual desktop is [paused](./sd-desktop-manage.md#2-pausing-or-unpausing-a-virtual-desktop), consumption is significantly reduced; however, approximately 3,200 BU per year will still be charged until the virtual desktop is deleted [deleted](./sd-desktop-manage.md#4-deleting-a-virtual-desktop).
 
-3. External volumes consume Billing Units continuously based on their allocated size. Charges apply regardless of whether the volume is attached to a virtual desktop or whether the desktop is running or paused. Billing continues until the volume is deleted.
+* External volumes consume Billing Units continuously based on their allocated size. Charges apply regardless of whether the volume is attached to a virtual desktop or whether the desktop is running or paused. Billing continues until the volume is deleted.
 
-4. If your project's BU balance becomes negative:
+* If your project's BU balance becomes negative:
 
-* All virtual desktops in the project will be automatically paused.
+    * All virtual desktops in the project will be automatically paused.
 
-* You will not be able to create new virtual desktops.
+    * You will not be able to create new virtual desktops.
 
-* The CSC project will be scheduled for closure after 60 days. After approximately 90 days, the project and all associated content will be permanently deleted.
+    * The CSC project will be scheduled for closure after 60 days. After approximately 90 days, the project and all associated content will be permanently deleted.
 
-You will receive automated email notifications throughout the process, including warnings, status updates, and instructions on any actions that may be required.
+* You will receive automated email notifications throughout the process, including warnings, status updates, and instructions on any actions that may be required.
 
 
 ## 5. Important considerations
@@ -250,11 +268,20 @@ You will receive automated email notifications throughout the process, including
 
 * All desktops come with a set of pre-installed open-source software managed by CSC. Read more about [pre-installed software and customization.](./sd-desktop-software.md).
 
-* **Delete or pause unused desktops**: Ensure to [delete](./sd-desktop-manage.md#deleting-a-virtual-desktop) or [pause](./sd-desktop-manage.md#pausing-or-unpausing-a-virtual-desktop) your desktop when not in use. You will receive email notifications after 14 days of inactivity.
-  
+* **Delete or pause unused desktops**: Ensure to [delete](./sd-desktop-manage.md#4-deleting-a-virtual-desktop) or [pause](./sd-desktop-manage.md#2-pausing-or-unpausing-a-virtual-desktop) your desktop when not in use. You will receive email notifications after 14 days of inactivity.
 
-!!! info "Need assistance?"
+
+
+
+<div class="grid cards" markdown>
+
+- :material-alert:{ .lg .middle } **Need assistance?**
+  { .warning-card } 
+  
     If you're uncertain about which desktop to choose or need support for your research, contact [CSC Service Desk](../../support/contact.md) with the subject "SD Services".
+
+</div>
+  
 
 
 ## Your next steps in this guide

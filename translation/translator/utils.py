@@ -4,7 +4,6 @@ import os
 import pathlib
 import logging
 import itertools
-import functools
 
 import yaml
 
@@ -27,10 +26,6 @@ def _get_attrs(obj, attr_names):
             for attr
             in dir(obj)
             if attr in attr_names}
-
-
-def _commit_reducer(hashes, commit):
-    return hashes + list(commit)
 
 
 def check_environment(*env_var_names):
@@ -93,41 +88,67 @@ def get_excluded_filepaths(src_prefix):
         return []
 
 
-def get_forced_filepaths(commit_sha: str,
-                         k: int,
-                         lang_code: str) -> list[pathlib.Path]:
-    """Returns a list of file paths to include in the translation if 'k' is
-    less than or equal to the number of appearences of 'commit_sha'.
+def _read_force_yaml(repo, commit_sha: str) -> dict[str, dict]:
+    """Returns the contents of force.yml at 'commit_sha' normalised into a
+    dict of {label: {path: [lang_code, ...]}}. A missing or malformed file is
+    treated as empty.
     """
-    force_path = _get_config_filepath(DEFAULTS.force_filename)
+    blob_path = f"{DEFAULTS.repo_config_dir}/{DEFAULTS.force_filename}"
     try:
-        with force_path.open(mode="rt", encoding="utf-8") as force_yaml:
-            force = yaml.safe_load(force_yaml) or []
-            commit_list = functools.reduce(_commit_reducer, force, [])
-            count = commit_list.count(commit_sha)
-            forced_paths = []
+        blob = repo.commit(commit_sha).tree / blob_path
+        force = yaml.safe_load(blob.data_stream.read()) or []
+    except KeyError:
+        logger.info("No '%s' at %s.", blob_path, commit_sha)
+        return {}
+    except yaml.YAMLError as e:
+        logger.warning("Failed to parse '%s' at %s: '%s'",
+                       blob_path, commit_sha, str(e))
+        return {}
 
-            if k <= count:
-                for commit in force:
-                    paths = commit.get(commit_sha)
-                    if paths is not None:
-                        forced_paths = \
-                            [pathlib.Path(path)
-                             for path, languages
-                             in paths.items()
-                             if (len(languages) == 0 or
-                                 lang_code in languages)]
-                        break
+    batches = {}
+    if not isinstance(force, list):
+        logger.warning("'%s' at %s is not a list, ignoring.",
+                       blob_path, commit_sha)
+        return batches
 
-            n_forced_paths = len(forced_paths)
-            if n_forced_paths > 0:
-                logger.info("Forcing %i re-translations.", n_forced_paths)
+    for entry in force:
+        if not isinstance(entry, dict):
+            continue
+        for label, paths in entry.items():
+            if isinstance(paths, dict):
+                batches[str(label)] = {str(path): list(langs or [])
+                                       for path, langs in paths.items()}
+    return batches
 
-            return forced_paths
-    except (FileNotFoundError, AttributeError) as e:
-        logger.warning("Failed to read list of forced files: '%s'", str(e))
 
-        return []
+def get_forced_filepaths(repo,
+                         latest_sha: str,
+                         head_sha: str,
+                         lang_code: str) -> list[pathlib.Path]:
+    """Returns a list of file paths to re-translate into 'lang_code'.
+
+    A batch in force.yml is forced if its label is present at 'head_sha' but
+    not at 'latest_sha' (the commit of the previous translation run), or if
+    its contents differ between the two. Since every successful translation
+    run advances 'latest_sha', each batch is applied exactly once.
+    """
+    latest = _read_force_yaml(repo, latest_sha)
+    head = _read_force_yaml(repo, head_sha)
+
+    forced_paths = {}
+    for label, paths in head.items():
+        if latest.get(label) == paths:
+            continue
+        logger.info("Applying forced re-translation batch '%s'.", label)
+        for path, languages in paths.items():
+            if len(languages) == 0 or lang_code in languages:
+                forced_paths[path] = pathlib.Path(path)
+
+    n_forced_paths = len(forced_paths)
+    if n_forced_paths > 0:
+        logger.info("Forcing %i re-translations.", n_forced_paths)
+
+    return list(forced_paths.values())
 
 
 def get_dictionary(lang_code):
