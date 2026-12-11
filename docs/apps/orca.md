@@ -145,7 +145,9 @@ Set `storagesize` large enough for ORCA's scratch files. For a quick alternative
 DLPNO-CCSD(T)/aug-cc-pVTZ single-point energy of naphthalene with TightPNO,
 ORCA 7.0.0, files on Lustre. Each job had a full Roihu-CPU node reserved, with all its
 memory available, so the `%maxcore` × tasks column is the ORCA setting, not the Slurm
-reservation.
+reservation. The input file,
+[naphthalene_dlpno.inp](https://a3s.fi/project_2001659-orca/naphthalene_dlpno.inp),
+is for 12 tasks. Only `%pal nprocs` and `%maxcore` were changed for the other runs.
 
 | MPI tasks | Run time (min) | `%maxcore` × tasks (GiB) | Peak memory used (GiB) | Peak disk use (GiB) |
 |-----------|----------------|--------------------------|------------------------|---------------------|
