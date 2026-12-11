@@ -74,7 +74,7 @@ A basic parallel job on one node. For all partitions, see
 #SBATCH --partition=small
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=12
-#SBATCH --mem-per-cpu=2667        # MB, same as %maxcore
+#SBATCH --mem-per-cpu=3334        # MB, %maxcore / 0.8
 #SBATCH --account=<project>
 #SBATCH --time=01:00:00
 
@@ -100,7 +100,7 @@ back before the script ends.
 #SBATCH --partition=small
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=12
-#SBATCH --mem-per-cpu=2667        # MB, same as %maxcore
+#SBATCH --mem-per-cpu=3334        # MB, %maxcore / 0.8
 #SBATCH --account=<project>
 #SBATCH --time=01:00:00
 #SBATCH --bb="#BB_LUA SBF storagesize=100GB path=/sbf/data"
@@ -124,9 +124,10 @@ Set `storagesize` large enough for ORCA's scratch files. For a quick alternative
 
 !!! note "Parallel processes and memory"
     Set `%pal nprocs` in your input to the total number of MPI tasks
-    (`--nodes` × `--ntasks-per-node`). `%maxcore` sets memory per process in MB, so set
-    `--mem-per-cpu` to the same value, for example `%maxcore 2667` and
-    `--mem-per-cpu=2667` for 12 tasks and 32 GB in total.
+    (`--nodes` × `--ntasks-per-node`). `%maxcore` sets the memory per process
+    in MB, but ORCA can use more than this value. Set `%maxcore` to about 80%
+    of `--mem-per-cpu`, for example `%maxcore 2667` and `--mem-per-cpu=3334`
+    for 12 tasks and 40 GB in total.
 
     After a run, you can check the memory usage:
 
@@ -135,15 +136,16 @@ Set `storagesize` large enough for ORCA's scratch files. For a quick alternative
     ```
 
     `MaxRSS` includes file cache, so it can be higher than the memory ORCA
-    actually needs. A memory use of 80% or more of the reserved memory is good.
-    If it is much lower, try a smaller `%maxcore` in small steps. With fewer
-    processes, ORCA may need more memory per process, so increase `%maxcore`
-    proportionally.
+    actually needs. If it is much lower than the reserved memory, try
+    smaller `--mem-per-cpu` in small steps. With fewer processes, ORCA may
+    need more memory per process, so increase `%maxcore` proportionally.
 
 ### Performance example
 
 DLPNO-CCSD(T)/aug-cc-pVTZ single-point energy of naphthalene with TightPNO,
-ORCA 7.0.0, files on Lustre. Each job had a full Roihu-CPU node reserved.
+ORCA 7.0.0, files on Lustre. Each job had a full Roihu-CPU node reserved, with all its
+memory available, so the `%maxcore` × tasks column is the ORCA setting, not the Slurm
+reservation.
 
 | MPI tasks | Run time (min) | `%maxcore` × tasks (GiB) | Peak memory used (GiB) | Peak disk use (GiB) |
 |-----------|----------------|--------------------------|------------------------|---------------------|
