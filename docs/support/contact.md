@@ -41,6 +41,7 @@ Having trouble finding an email or a newsletter sent to you by CSC? Browse the a
 * [puhti-users](archives/puhti-users.md)
 * [mahti-users](archives/mahti-users.md)
 * [lumi-users](archives/lumi-users.md)
+* [cloud-users](archives/cloud-users.md)
 * [pouta-users](archives/pouta-users.md)
 * [rahti-users](archives/rahti-users.md)
 * [sd-desktop-users](archives/sd-desktop-users.md)

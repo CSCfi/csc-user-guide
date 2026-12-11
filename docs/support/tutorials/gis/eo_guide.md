@@ -26,7 +26,7 @@ For working with EO data in general, there are three main options:
 
 CSC services do not fit well in this categorization, as they provide some features from all of these. **CSC computing services provide a lot of computing power and storage space, and they are free of charge** for Finnish researchers for academic or educational use. 
 
-At CSC, EO data can be processed and analyzed using a supercomputer, for example [supercomputer Roihu](../../../computing/systems-roihu.md), or a virtual machine in the [cPouta cloud service](../../../cloud/pouta/index.md). Roihu    's computing capacity can hardly be compared to any other EO service, in both available processing power and amount of memory. Both Roihu     and cPouta have also GPU resources, which are especially useful for large simulations and deep learning use cases. 
+At CSC, EO data can be processed and analyzed using a supercomputer, for example [supercomputer Roihu](../../../supercomputing/systems-roihu.md), or a virtual machine in the [cPouta cloud service](../../../cloud/pouta/index.md). Roihu    's computing capacity can hardly be compared to any other EO service, in both available processing power and amount of memory. Both Roihu     and cPouta have also GPU resources, which are especially useful for large simulations and deep learning use cases. 
 
 Roihu has a lot of [pre-installed applications](#what-applications-are-available-on-roihu), so it is a ready-to-use environment. cPouta virtual machines are similar to commercial cloud services, where all set-up and installations are done by the end-user. In general, both services only support Linux software.
 
@@ -123,7 +123,7 @@ Some Finnish EO datasets are available locally at CSC. [Paituli STAC](https://pa
     
 [**NASA Earthdata**](https://search.earthdata.nasa.gov) provides among many others [harmonized Landsat 8 and Sentinel-2 dataset](https://hls.gsfc.nasa.gov/). [NASA STAC](https://cmr.earthdata.nasa.gov/search/site/docs/search/stac)
 
-**[Amazon Web Service (AWS) open EO data](https://registry.opendata.aws/?search=tags:gis,earth%20observation,events,mapping,meteorological,environmental,transportation)** is a collection of worldwide EO datasets provided by different organizations, including Landsat and Sentinel. Some of the data can be downloaded only on "requestor pays" basis. Currently, [Sentinel-2 L2A Cloud-optimized Geotiffs](https://registry.opendata.aws/sentinel-2-l2a-cogs/) by Element 84 are available for free, inc. STAC.
+**[Amazon Web Service (AWS) open EO data](https://registry.opendata.aws/?search=tags:gis,earth%20observation,events,mapping,meteorological,environmental,transportation)** is a collection of worldwide EO datasets provided by different organizations, including Landsat and Sentinel. Some of the data can be downloaded only on "requester pays" basis. Currently, [Sentinel-2 L2A Cloud-optimized Geotiffs](https://registry.opendata.aws/sentinel-2-l2a-cogs/) by Element 84 are available for free, inc. STAC.
 
 **[Microsoft planetary computer](https://planetarycomputer.microsoft.com)** provides a STAC of all available data, which includes Sentinel, Landsat, MODIS. 
 
@@ -177,7 +177,7 @@ There is no single software perfect for every task and taste. The right software
 * Technical aspects:
     * Reproducibility: Does the tool provide the possibility to record work steps?
     * Supported operating systems: Can the tool be installed to the operating system available to you?
-    * Automation possibility: Can the tool execution be automatized for big data processing, if needed?
+    * Automation possibility: Can the tool execution be automatized for big data processing, if needed?<!-- codespell:ignore automatized -->
     * Combination possibility: Can you combine the tool with other tools?
     * Computational efficiency: Does the tool make good use of the available computational resources (especially GPUs)?
     * Support for parallel computing or batch processing
@@ -212,7 +212,7 @@ If you need further applications, you can ask CSC to install them for you.
  
 ### Machine Learning with EO data
 
-One example of the advanced usage of EO data is for machine learning. If you are interested in the topic, you can find a lot of examples from [CSC machine learning with spatial data course materials]( https://github.com/csc-training/GeoML). For practical guidelines, see also [CSC machine learning guide](../ml-guide.md)
+One example of the advanced usage of EO data is for machine learning. If you are interested in the topic, you can find a lot of examples from [CSC machine learning with spatial data course materials]( https://github.com/csc-training/GeoML). For practical guidelines, see also [CSC machine learning guide](../ml-guide/index.md)
 
 ## Alternative processing services
 

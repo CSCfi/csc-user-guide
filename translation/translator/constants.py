@@ -8,6 +8,7 @@ DEFAULTS = SimpleNamespace(
     excludes_filename="exclude.txt",
     dictionary_filename="dictionary.yml",
     force_filename="force.yml",
+    repo_config_dir="translation", # config file directory in the repository
     batch_size=4, # not used, batching has issues
     source_lang_code="en",
     source_language="English",

@@ -3,7 +3,7 @@
 ## General
 
 * [Getting started with supercomputing at CSC](hpc-quick.md)
-* [Getting started with Quantum computers](../../computing/quantum-computing/overview.md)
+* [Getting started with Quantum computers](../../quantum-computing/index.md)
 * [Managing data on supercomputer scratch disks](clean-up-data.md)
 * [CSC Quick reference (pdf)](../../img/csc-quick-reference/csc-quick-reference.pdf)
 * [Linux basics for CSC](env-guide/index.md)
@@ -11,12 +11,13 @@
 * [Using csc-env command](using_csc_env.md)
 * [Developing scripts remotely](remote-dev.md)
 * [Using CSC HPC environment efficiently](https://csc-training.github.io/csc-env-eff/)
-* [How to run existing containers](../../computing/containers/overview.md#running-containers)
+* [How to run existing containers](../../supercomputing/containers/index.md#running-containers)
 * [Getting disk usage using Lue](lue.md)
 * [Running Julia batch jobs on CSC clusters](../../apps/julia.md#running-julia-batch-jobs-on-csc-clusters)
 * [Using Python on CSC supercomputers](python-usage-guide.md)
 * [Setting up SSH keys at CSC](https://csc-training.github.io/csc-env-eff/hands-on/connecting/ssh-keys.html)
-* [Using the CSC computing environment with LLM coding agents](../../computing/ai-tools/csc-skills.md)
+* [Using the CSC computing environment with LLM coding agents](../../supercomputing/ai-tools/csc-skills.md)
+* [Moving data between your own CSC projects](moving-data-between-projects.md)
 
 ## Roihu
 
@@ -32,7 +33,7 @@
 
 ## Performance and high-throughput workflows
 
-* [General high-throughput guidelines](../../computing/running/throughput.md)
+* [General high-throughput guidelines](../../supercomputing/running/throughput.md)
 * [Inspecting and controlling CPU affinity](affinity.md)
 * [Optimising parallel I/O](lustre_performance.md)
 * [Dask & parallel Python](dask-python.md)
@@ -67,6 +68,7 @@
 * [Farming Gaussian jobs with HyperQueue](https://csc-training.github.io/csc-env-eff/hands-on/throughput/gaussian_hq.html)
 * [High-throughput computing with GROMACS](gromacs-throughput.md)
 * [Spring School on Computational Chemistry](https://zenodo.org/records/11172973)
+* [Using Avogadro2 with Gaussian and ORCA](avogadro2-gaussian-orca.md)
 
 ## Data analysis
 
@@ -85,15 +87,15 @@
 
 ## Machine learning and AI
 
-* [Machine learning guide, what CSC service to use for machine learning](ml-guide.md)
-* [Getting started with machine learning at CSC](ml-starting.md)
-* [GPU-accelerated machine learning](gpu-ml.md)
-* [Data storage for machine learning](ml-data.md)
-* [Multi-GPU and multi-node machine learning](ml-multi.md)
-* [Hyperparameter search](hyperparameter_search.md)
-* [Managing machine learning workflows on CSC's supercomputers](ml-workflows.md)
-* [Working with large language models on supercomputers](ml-llm.md)
-* [Extend CSC-based ML containers using sandbox](ml-container-extend.md)
+* [Machine learning guide, what CSC service to use for machine learning](ml-guide/index.md)
+* [Getting started with machine learning at CSC](ml-guide/starting.md)
+* [GPU-accelerated machine learning](ml-guide/gpu.md)
+* [Data storage for machine learning](ml-guide/data.md)
+* [Multi-GPU and multi-node machine learning](ml-guide/multi.md)
+* [Hyperparameter search](ml-guide/hyperparameter_search.md)
+* [Managing machine learning workflows on CSC's supercomputers](ml-guide/workflows.md)
+* [Working with large language models on supercomputers](ml-guide/llm.md)
+* [Extend CSC-based ML containers using sandbox](ml-guide/container-extend.md)
 
 ## Pouta - cloud
 

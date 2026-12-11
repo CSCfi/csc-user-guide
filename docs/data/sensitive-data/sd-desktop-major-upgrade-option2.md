@@ -55,7 +55,7 @@ After saving files to volume, adjust permissions for folders and files to enable
 
 ??? default "Method 1: Use CSC Tools to set access permissions"
 
-    1. If you haven't **SD Tools installer** already installed on your virtual desktop, follow these [instructions (Steps 1-2)](./sd-desktop-software.md#step-1-send-a-request).
+    1. If you haven't **SD Tools installer** already installed on your virtual desktop, follow these [instructions (Steps 1-2)](./sd-desktop-software.md#step-1-send-a-request-to-csc-service-desk).
     2. Launch **SD Tools installer**. Remember that you've to have **Data Gateway** application open for it to work.
     3. Install **CSC Tools** by clicking corresponding button. Wait for confirmation.
     ![Gateway copy to volume](https://a3s.fi/docs-files/sensitive-data/SD_Desktop/Desktop_CSCTools_1.png)
@@ -81,7 +81,7 @@ After saving files to volume, adjust permissions for folders and files to enable
             
         ![Set folder permissions](https://a3s.fi/docs-files/sensitive-data/SD_Desktop/Desktop_FolderPermissions2.png)
 
-    * Next select **Change Permissions for Enclosed Files** button to adjust file permisssions inside the folder.
+    * Next select **Change Permissions for Enclosed Files** button to adjust file permissions inside the folder.
     * Set permissions to **Create and Delete files**:
 
         * Owner -> Files -> Select “Read and write”. Folders -> Select “Create and delete files”.

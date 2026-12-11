@@ -41,7 +41,7 @@ def _main(dest_dir: str,
 
     head_commit_sha = repo.head.commit.hexsha
     head_tree = repo.head.commit.tree[DOCS_DIR]
-    latest_commit_sha, k = read_commit_sha()
+    latest_commit_sha = read_commit_sha()
     latest_tree = repo.commit(latest_commit_sha).tree[DOCS_DIR]
 
     logger.info("Handling diff %s...%s.",
@@ -52,7 +52,10 @@ def _main(dest_dir: str,
                                 pathlib.Path(dest_dir),
                                 TranslationCache(repo_path))
 
-    forced = get_forced_filepaths(latest_commit_sha, k, LANG_CODE)
+    forced = get_forced_filepaths(repo,
+                                  latest_commit_sha,
+                                  head_commit_sha,
+                                  LANG_CODE)
     diff_index = filter(md_filter, latest_tree.diff(head_tree))
 
     translations.include(*chain(forced, diff_index))

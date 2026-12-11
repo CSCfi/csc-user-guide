@@ -42,10 +42,11 @@ To see the available versions:
 module spider mothur
 ```
 
-To run Mothur in interactive mode, use [sinteractive](../computing/running/interactive-usage.md). On the Roihu `interactive` partition each reserved core provides 1.875 GB of memory (up to 32 cores / 60 GB / 36 hours):
+To run Mothur in interactive mode, use [sinteractive](../supercomputing/running/interactive-usage.md).
+On the Roihu `interactive` partition you get 1 GiB of memory per reserved core by default; add `--mem` if you need more (up to 32 cores / 64 GiB / 36 hours):
 
 ```bash
-sinteractive --account <project> --cores 5
+sinteractive --account <project> --cores 4 --mem 8G
 module load bio-apps/v202603
 module load mothur/1.48.0
 mothur
@@ -90,7 +91,7 @@ with the command:
 sbatch mothur_batch_job.sh
 ```
 
-See [creating a batch job script for Roihu](../computing/running/creating-job-scripts-roihu.md) for more information about running batch jobs.
+See [creating a batch job script for Roihu](../supercomputing/running/creating-job-scripts-roihu.md) for more information about running batch jobs.
 
 ## Support
 

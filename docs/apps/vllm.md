@@ -50,7 +50,7 @@ servicedesk](../support/contact.md).
 
 If adding a few packages with `pip` is not enough, you can also build
 your own containers, for example by [extending CSC's machine learning
-containers](../computing/containers/overview.md#ml-containers).
+containers](../supercomputing/containers/index.md#ml-containers).
 
 All modules are based on containers using Apptainer (previously known
 as Singularity). Wrapper scripts have been provided so that common
@@ -87,10 +87,10 @@ pip list
 ### Example script for usage
 
 See the [vLLM section in CSC's Machine learning
-guide](../support/tutorials/ml-llm.md#inference-with-vllm), which has
+guide](../support/tutorials/ml-guide/llm.md#inference-with-vllm), which has
 links to example script for using vLLM on Roihu.
 
-The full [Machine learning guide](../support/tutorials/ml-guide.md)
+The full [Machine learning guide](../support/tutorials/ml-guide/index.md)
 might also be of use.
 
 [vLLM]: https://docs.vllm.ai/en/latest/

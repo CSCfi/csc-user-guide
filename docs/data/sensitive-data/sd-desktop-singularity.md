@@ -36,9 +36,9 @@ This tool is available as a ready-made Apptainer container in [Biocontainers](ht
 you can see that the Singularity module can be downloaded from URL: <https://depot.galaxyproject.org/singularity/cistrome_beta:1.0.7--py27heb79e2c_4>
 
 #### Download the container
-As we don't need to build the container from scratch, we can use [Roihu](../../computing/index.md) to download the container image and push it to Allas.
+As we don't need to build the container from scratch, we can use [Roihu](../../supercomputing/index.md) to download the container image and push it to Allas.
 
-First log in to the [Roihu web interface](https://www.roihu.csc.fi/public/){ target="_blank" } and open a [Compute node shell](../../computing/webinterface/shell.md) in Roihu CPU.
+First log in to the [Roihu web interface](https://www.roihu.csc.fi/public/){ target="_blank" } and open a [Compute node shell](../../supercomputing/webinterface/shell.md) in Roihu CPU.
 
 In the shell session move to `TMPDIR` directory and set some Singularity related environment variables:
 
@@ -63,13 +63,13 @@ wget http://cistrome.org/BETA/src/BETA_test_data.zip
 
 #### Upload the container to Allas / SD Connect
 
-Then we upload these two files to Allas/SD Connect. In this example we use project _2012345_.
+Then we upload these two files to SD Connect. In this example we use project _2012345_.
 
 ```text
 module load allas
-allas-conf project_2012345
-a-put --sdx beta.sif -b 2012345_beta
-a-put --sdx BETA_test_data.zip -b 2012345_beta
+allas-conf project_2012345 --sdc
+a-put --sdc beta.sif -b 2012345_beta
+a-put --sdc BETA_test_data.zip -b 2012345_beta
 ```
 
 The commands above store the files into bucket `2012345_beta` in Allas. `a-put` is used with option `--sdx` in order to encrypt the uploaded data with SD Desktop compatible encryption. 

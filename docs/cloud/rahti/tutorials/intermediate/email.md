@@ -63,6 +63,6 @@ Here is some recommendations to follow before deploying your email server on Rah
 
 If your sender address doesn't accept replied, and your recipient address is wrong, the bounce has nowhere to go and the failure will never surface on its own. Our admins will eventually flag persistent delivery failures from your workload.
 
-If you got a message from CSC about failed email delivery, search for hardcoded/default email adresses in env vars, app settings, and re-verify
+If you got a message from CSC about failed email delivery, search for hardcoded/default email addresses in env vars, app settings, and re-verify
 
 We recommend that you set up a minimal delivery monitoring on your side or use a sender address that actually forwards bounces to someone who'll look at them.

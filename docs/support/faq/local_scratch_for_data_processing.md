@@ -1,10 +1,10 @@
 # Which directory should I use to analyze many small files?
 
-An [interactive batch job](../../computing/running/interactive-usage.md) on
+An [interactive batch job](../../supercomputing/running/interactive-usage.md) on
 Roihu allows you to start a shell session on a CPU node with up to:
 
 * 32 cores
-* 64 GB of memory
+* 64 GiB of memory
 * 36 hours of run time
 
 To launch an interactive session on Roihu, execute the command:
@@ -16,12 +16,12 @@ sinteractive -i
 The "normal" Lustre-based project-specific directories *scratch* and *projappl*
 can store large amounts of data and are accessible to all nodes of Roihu.
 However, these directories are
-[inefficient for managing thousands of files](../../computing/running/performance-checklist.md#mind-your-io-it-can-make-a-big-difference).
+[inefficient for managing thousands of files](../../supercomputing/running/performance-checklist.md#mind-your-io-it-can-make-a-big-difference).
 
 Generally, you should avoid workflows that require creating large amounts of
 small files. If you anyhow need to work with thousands of files, you should
 consider using the
-[NVMe-based temporary local disk areas](../../computing/disk.md#temporary-local-disk-areas),
+[NVMe-based temporary local disk areas](../../supercomputing/disk.md#temporary-local-disk-areas),
 either through normal or interactive batch jobs. These areas are node-specific
 and visible only to the batch job that requests them. After the job ends, the
 data is purged. Because of this, you need to always first import your dataset
@@ -30,23 +30,22 @@ to some more permanent storage place such as scratch or Allas.
 
 Interactive CPU batch jobs launched with `sinteractive` on Roihu automatically
 provide access to 20 GiB of
-[fast local disk](../../computing/disk.md#temporary-local-disk-areas)
+[fast local disk](../../supercomputing/disk.md#temporary-local-disk-areas)
 (`$TMPDIR`), which is suitable for processing small files efficiently. For
-larger needs, users should instead request
-[disaggregated storage](../../computing/disk.md#disaggregated-storage) using
-`srun` directly, as shown further below.
+larger needs, add
+[disaggregated storage](../../supercomputing/disk.md#disaggregated-storage) to the
+session with the `-d` option of `sinteractive`, as shown further below.
 
 To demonstrate the use of the disaggregated storage, let's study a sample
 directory called `big_data`. The directory contains about 100 GB of data in
 120 000 files. Initially, the data is packaged as a single tar archive in the
 scratch directory of project 2001234 (`/scratch/project_2001234/big_data.tar`)
 
-First, we launch an interactive batch job with 2 cores, 4000 MB of memory and
-250 GB of disaggregated storage.
+First, we launch an interactive batch job with 2 cores, 4 GiB of memory and
+250 GiB of disaggregated storage.
 
 ```bash
-srun --partition=interactive --account=<project> --cpus-per-task=2 --mem=4000 --time=02:00:00 \
-  --bb="#BB_LUA SBF storagesize=250G path=/sbf/data" --pty bash -i
+sinteractive --account <project> --cores 2 --mem 4G --time 02:00:00 -d 250G
 ```
 
 The analysis is then done in three steps:
@@ -86,4 +85,4 @@ scratch directory gives much more stable response times, since scratch
 execution times will vary a lot based on the current total load on the Lustre
 file system.
 
-[More information about temporary local disk areas](../../computing/disk.md#temporary-local-disk-areas).
+[More information about temporary local disk areas](../../supercomputing/disk.md#temporary-local-disk-areas).

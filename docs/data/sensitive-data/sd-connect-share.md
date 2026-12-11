@@ -26,7 +26,7 @@ SD Connect provides three permission levels for shared buckets. **Before sharing
 - **Share for Read-only access**: Allow another CSC project to access data via SD Desktop only. Members of the another project can only access data in a secure and isolated computing environment for analysis. Use this when you need maximum certainty that your files are not distributed further. **Note that you also have to be the project manager of the recipient project**. [**Read more about the use case**](./sd-connect-share-read-to-sd-desktop.md)
 
 
-!!! warning "Assigning the wrong sharing option may grant unintended access to your data. If you are new to SD services, contact [contact CSC Service Desk](../../support/contact.md) to discuss different sharing options before proceeding."
+!!! warning "Assigning the wrong sharing option may grant unintended access to your data. If you are new to SD services, contact [contact CSC Service Desk](../../support/contact.md) to discuss different sharing options before proceeding. When transferring health and social data for secondary use, please follow [separate instructions](sd-connect-secondary-use-transfer.md) on data sharing."
 
 
 ____
@@ -59,7 +59,7 @@ ____
 ![Change permissions](https://a3s.fi/docs-files/sensitive-data/SD_Connect/SD-ConnectNew_ShareChangePermission1.png)
 
 
-3. A notification will open above the project list. **You may have to scroll up to see it.** Confirm your choise by clicking **Change Permissions** button.
+3. A notification will open above the project list. **You may have to scroll up to see it.** Confirm your choice by clicking **Change Permissions** button.
 ![Accept](https://a3s.fi/docs-files/sensitive-data/SD_Connect/SD-ConnectNew_ShareChangePermission2.png)
 
 ____
@@ -73,7 +73,7 @@ ____
 2. In the Share window **scroll down to This project is shared to title**. Delete permission by clicking **Delete** button on the right side of the project.
 ![Change permissions](https://a3s.fi/docs-files/sensitive-data/SD_Connect/SD-ConnectNew_ShareDeletePermission1.png)
 
-3. A notification will open above the project list. **You may have to scroll up to see it.** Confirm your choise by clicking **Delete Permissions** button.
+3. A notification will open above the project list. **You may have to scroll up to see it.** Confirm your choice by clicking **Delete Permissions** button.
 ![Accept](https://a3s.fi/docs-files/sensitive-data/SD_Connect/SD-ConnectNew_ShareDeletePermission2.png)
 
 

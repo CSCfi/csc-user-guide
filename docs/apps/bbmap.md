@@ -22,7 +22,7 @@ conversion), `bbmerge.sh` (read merging) and many others.
 
 ## License
 
-Free to use and open source under the [BSD 3-Clause (LBNL) license](https://bitbucket.org/berkeleylab/jgi-bbtools/src/master/license.txt).
+Free to use and open source under the [BSD 3-Clause (LBNL) license](https://github.com/bbushnell/BBTools/blob/master/license.txt).
 
 ## Available
 
@@ -79,7 +79,7 @@ bbduk.sh -Xmx15g threads=$SLURM_CPUS_PER_TASK \
 
 Replace `<project>` with your CSC project (for example `project_2001234`).
 
-See [creating a batch job script for Roihu](../computing/running/creating-job-scripts-roihu.md) for more information about running batch jobs.
+See [creating a batch job script for Roihu](../supercomputing/running/creating-job-scripts-roihu.md) for more information about running batch jobs.
 
 ## Support
 

@@ -21,7 +21,7 @@ Before you begin, make sure you read the instructions carefully and agree on the
 
 1. [Login](./sd-desktop-login.md) to SD Desktop. Select the correct CSC project in the top left corner. Now you can see all desktops in this project.
 
-2. Make sure the virtual desktop you want to access is running. If it is paused, you need to [unpause](sd-desktop-manage.md#unpausing-a-virtual-desktop) it before you can access it.
+2. Make sure the virtual desktop you want to access is running. If it is paused, you need to [unpause](sd-desktop-manage.md#2-pausing-or-unpausing-a-virtual-desktop) it before you can access it.
   
 3. Access virtual desktop by clicking **Access desktop** on right side of the desktop name.
 
@@ -46,7 +46,7 @@ When you open the connection, a virtual desktop will open in your browser in a n
 
 *  Move your mouse over the black bar in the bottom of the screen.
     * Right-click and **Paste** the command you copied. 
-    * Command will appear in the terminal. Presss **Enter**. Update will start.
+    * Command will appear in the terminal. Press **Enter**. Update will start.
 
 ![Use Clipboardß](https://a3s.fi/docs-files/sensitive-data/SD_Desktop/SD-Desktop_Clipboard3.png)
 
@@ -135,7 +135,7 @@ After returning to the main page, you’ll see a list of your desktops in **Desk
 
 4. Click **Create**. The window will now close and volume creation will start.
 
-Back on the main page, you will see a list of your volumes in **Volumes tab**. You can now proceed to [attach](sd-desktop-manage.md#attaching-or-detaching-a-volume) it to your desktop.
+Back on the main page, you will see a list of your volumes in **Volumes tab**. You can now proceed to [attach](sd-desktop-manage.md#1-attaching-or-detaching-a-volume) it to your desktop.
 
 
 <div class="grid cards" markdown>

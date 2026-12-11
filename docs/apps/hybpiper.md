@@ -44,6 +44,8 @@ For a single sample, assemble the target loci from paired-end reads:
 hybpiper assemble -t_dna target_file.fasta -r sample_R1.fastq sample_R2.fastq --prefix sample --cpu 8
 ```
 
+To detect and phase hybrids in the HybPiper results, see [HybPhaser](hybphaser.md).
+
 ### Example batch script
 
 ```bash
@@ -68,7 +70,7 @@ hybpiper assemble -t_dna target_file.fasta -r sample_R1.fastq sample_R2.fastq \
 
 Replace `<project>` with your CSC project (for example `project_2001234`).
 
-See [creating a batch job script for Roihu](../computing/running/creating-job-scripts-roihu.md) for more information about running batch jobs.
+See [creating a batch job script for Roihu](../supercomputing/running/creating-job-scripts-roihu.md) for more information about running batch jobs.
 
 ## Support
 

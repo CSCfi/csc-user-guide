@@ -56,10 +56,6 @@ Dataset projects are used to share data between CSC projects in Roihu. A dataset
 
 Use a dataset project when you need to maintain one shared copy of data that several projects can read.
 
-!!! note "Dataset project access begins in early August" 
-     You can already apply for a dataset project in MyCSC.
-     Based on the applications, the first dataset projects will be approved and granted access in early August 2026.
-
 Each dataset directory has one owning project with write access. Other projects (or even all projects on the system) can be granted read access to the same dataset directory.
 
 A dataset project is valid for one year. After that, you need to apply for an extension if you want to keep using it.
@@ -113,7 +109,7 @@ LUMI services are free of charge for academic research for members of Finnish hi
 
 Once you have created the project, [invite the project members](how-to-add-members-to-project.md). Your LUMI project application will be sent to the CSC Resource allocation administration to be processed. The CSC Resource allocation group has meetings [every two weeks](https://research.csc.fi/applying-for-computing-resources).
 
-Please note that LUMI access is provided only with SSH keys, not with passwords. After you have received an acceptance confirmation email for your LUMI project request, please [upload your public SSH key to MyCSC according to the instructions](../computing/connecting/ssh-keys.md).
+Please note that LUMI access is provided only with SSH keys, not with passwords. After you have received an acceptance confirmation email for your LUMI project request, please [upload your public SSH key to MyCSC according to the instructions](../supercomputing/connecting/ssh-keys.md).
 
 For further information on LUMI projects please visit [Users in Finland](https://www.lumi-supercomputer.eu/get-started-2021/users-in-finland/){:target="_blank"}
 

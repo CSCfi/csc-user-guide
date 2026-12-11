@@ -1,8 +1,7 @@
 /* Museo Sans font */
 @import url("https://use.typekit.net/csv4mjm.css");
 
-/* CSC Design System custom properties */
-@import url(https://cdn.jsdelivr.net/npm/@cscfi/csc-ui@3.0.19/dist/styles/css/theme.css);
+@import url(./props.css);
 
 
 :root {
@@ -84,6 +83,10 @@
     h1, h2 { color: var(--md-primary-fg-color); }
     a { text-decoration: underline; }
     blockquote { border-radius: .2rem; }
+
+    h1, h2, h3, h4, h5, h6 {
+      a.headerlink { text-decoration: none; }
+    }
 
     .md-button {
       text-decoration: none;
@@ -305,7 +308,7 @@
     .twemoji { color: var(--grid-card-color); }
   }
 
-    .grid.docs-quick-links {
+  .grid.docs-quick-links {
     text-wrap: balance;
 
     :is(h1,h2,h3,h4,h5,h6) {

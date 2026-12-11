@@ -3,11 +3,17 @@
 # Exporting data from virtual desktop via user interface
 
 
-## Only project managers can export data
+## On this page: 
+
+- [1. Export files to a bucket via Data Gateway application](#1-export-files-to-a-bucket-via-data-gateway-application)
+- [2. Advanced option: export files to a specific folder inside a bucket via Data Gateway application](#2-advanced-option-export-files-to-a-specific-folder-inside-a-bucket-via-data-gateway-application)
+
+
+## Overview
 
 The virtual desktop is isolated from the internet. To export your analysis results, use the Data Gateway application or its command-line version.
 
-Only the CSC project manager can export data. Exported files are automatically encrypted and transferred to SD Connect, where any project members can download them.
+**Only the CSC project manager can export data.** Exported files are automatically encrypted and transferred to SD Connect, where any project members can download them.
 
 When exporting files with Data Gateway, you can:
 
@@ -16,12 +22,20 @@ When exporting files with Data Gateway, you can:
 - As an advanced option, you can also export files to a specific folder inside the selected bucket.
 
 
+<div class="grid cards" markdown>
+  
+- :material-alert:{ .lg .middle } **Note**
+  { .warning-card }
+
+    If you are processing data under the Act on the Secondary Use of Health and Social Data, please follow the [specific guidance](sd-desktop-secondary-export.md) concerning the anonymity of your results before the export.
+
+</div>
 
 ### 1. Export files to a bucket via Data Gateway application
 
 1. **Any project member**: Open your **volume** and move all data you want to export to it. In this way the files will be accessible to all the project members, including the CSC project manager that will do the export.
    
-2. **CSC Project manager**: Launch **Data Gateway** by clicking icon on the left side of desktop.
+2. **Only CSC Project manager**: Launch **Data Gateway** by clicking icon on the left side of desktop.
     * Select SD Connect and click **Continue**. 
     * In the next view you are asked to choose a folder for accessible files. Check that **Projects** folder is selected and click **Continue**.
     * In the next view click on **Export** tab. **It is available only to the project manager.**
@@ -58,22 +72,19 @@ When exporting files with Data Gateway, you can:
 6. You can see files to be exported from the list and remove them if needed.
 7. Finally click **Export**. Files will be encrypted and exported to the bucket you selected in SD Connect. Please note that files can now be downloaded by all project members via SD Connect. 
 
-
     ![Open export tab](https://a3s.fi/docs-files/sensitive-data/SD_Desktop/SD-DesktopNew_Export4.png)
 
 
 
 ### 2. Advanced option: export files to a specific folder inside a bucket via Data Gateway application
 
-??? default "Step by step"
+You can also create folders inside a bucket you create or an existing bucket. 
 
-    You can also create folders inside a bucket you create or an existing bucket. 
+1. When you are in **Export files to SD Connect** window, create a new bucket or select and existing one via **Bucket name** field.
+2. Then click open **Export into a folder** from bottom of the window. Type for example **"folder1/folder2"** in **Folder names** field. Your files will be exported to **"the bucket you created or selected/folder1/folder2"**.
+3. Finally click **Export**. Files will be encrypted and exported to SD Connect. Please note that files can now be downloaded by all project members via SD Connect. 
 
-    1. When you are in **Export files to SD Connect** window, create a new bucket or select and existing one via **Bucket name** field.
-    2. Then click open **Export into a folder** from bottom of the window. Type for example **"folder1/folder2"** in **Folder names** field. Your files will be exported to **"the bucket you created or selected/folder1/folder2"**.
-    3. Finally click **Export**. Files will be encrypted and exported to SD Connect. Please note that files can now be downloaded by all project members via SD Connect. 
-
-    ![Export to a folder inside a bucket](https://a3s.fi/docs-files/sensitive-data/SD_Desktop/SD-DesktopNew_Export_to_folder.png)
+![Export to a folder inside a bucket](https://a3s.fi/docs-files/sensitive-data/SD_Desktop/SD-DesktopNew_Export_to_folder.png)
 
 
 
