@@ -23,9 +23,9 @@ for academic use at academic institutions.
 
 ## Available
 
-- Roihu-CPU: 6.1.1
+- Roihu-CPU: 6.1.1, 7.0.0
 
-Note that due to licensing issues every user has to install their own copy of the program.
+Due to licensing, every user has to install their own copy of the program.
 
 ## License
 
@@ -35,121 +35,137 @@ free version is available only for academic use at academic institutions.
 
 ## Usage
 
-- Download ORCA 6.1.1, Linux, x86-64, shared-version,
-  `orca_6_1_1_linux_x86-64_shared_openmpi418_avx2.tar.xz`
-- Move the downloaded file to your computing project's application area
-  (`/projappl/<proj>/<user>/orca/`)
-- Unpack the package:
+Download the Linux x86-64 shared version of ORCA 7.0.0,
+`orca_7_0_0_linux_x86-64_shared_openmpi418_avx2.tar.xz`, and upload it to `$TMPDIR`
+(`/tmp/<username>`) on a Roihu-CPU login node. The installation needs about 4 GiB, and
+the default `/projappl` quota is 15 GiB, so a second ORCA version or other software may
+need more. Unpacking from `$TMPDIR` keeps the 0.5 GiB archive out of your quota.
+`$TMPDIR` is local to each login node, so unpack on the same node you uploaded to.
+
+Check that `/projappl` has room with `csc-workspaces`, then unpack and delete the archive:
 
 ```bash
 mkdir -p /projappl/<project>/<user>/orca
-cd /projappl/<project>/<user>/orca
-tar xf orca_6_1_1_linux_x86-64_shared_openmpi418_avx2.tar.xz
+tar xf $TMPDIR/orca_7_0_0_linux_x86-64_shared_openmpi418_avx2.tar.xz \
+    -C /projappl/<project>/<user>/orca
+rm $TMPDIR/orca_7_0_0_linux_x86-64_shared_openmpi418_avx2.tar.xz
 ```
 
-On Roihu, set `ORCADIR` **before** loading the module. The module then
-loads the required MPI libraries (`gcc/15.2.0`, `openmpi/5.0.10`)
-automatically — no manual module loads are needed.
+If the quota is too small, [apply for more](../accounts/how-to-increase-disk-quotas.md)
+in MyCSC.
 
-Jobs must be submitted from the **CPU login node** (`roihu-cpu`).
+ORCA 6.1.1 is installed the same way from
+`orca_6_1_1_linux_x86-64_shared_openmpi418_avx2.tar.xz` and used with `module load orca/6.1.1`.
+
+Set `ORCADIR` to your installation **before** loading the module. The module loads
+`gcc/15.2.0` and `openmpi/5.0.10` for you, and ORCA starts its MPI processes itself, so no
+`mpirun` or `srun` is needed. Single-node parallel runs have been tested with ORCA 7.0.0,
+on both Lustre and SBF fast disk. A two-node run was also tested, on Lustre.
+
+Submit jobs from the **CPU login node** (`roihu-cpu`).
 
 ### Example batch scripts
 
-!!! note
-    Wave function-based correlation methods, both single and multireference,
-    often create a substantial amount of disk I/O. In order to achieve maximal
-    performance for the job and to avoid excess load on the Lustre parallel
-    file system it is advisable to use the local disk where available.
-
-On Roihu, the module loads MPI automatically. No `mpirun` wrapper
-script is needed. Set `ORCADIR` before loading the module. For a
-full list of available partitions see the
-[Roihu batch job partitions](../supercomputing/running/batch-job-partitions.md)
-page.
-
-!!! note
-    Local NVMe disks on the compute nodes can be accessed through $TMPDIR.
-    Jobs in the "small" partition have 20 GiB quota available, while "medium"
-    nodes have 600 GiB available.
-    $TMPDIR storage does not need to be separately reserved in Slurm to be accessible.
+A basic parallel job on one node. For all partitions, see
+[Roihu batch job partitions](../supercomputing/running/batch-job-partitions.md).
 
 ```bash
 #!/bin/bash
-#SBATCH --partition=small         # see batch-job-partitions for all options
+#SBATCH --partition=small
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=12
-#SBATCH --mem-per-cpu=2667        # MB; total memory = nprocs * maxcore
-#SBATCH --account=yourproject
+#SBATCH --mem-per-cpu=3334        # MB, %maxcore / 0.8
+#SBATCH --account=<project>
 #SBATCH --time=01:00:00
 
-export ORCADIR=/projappl/<project>/<user>/orca/orca_6_1_1_linux_x86-64_shared_openmpi418_avx2
+export ORCADIR=/projappl/<project>/<user>/orca/orca_7_0_0_linux_x86-64_shared_openmpi418_avx2
 module purge
-module load orca/6.1.1
+module load orca/7.0.0
 
-${ORCADIR}/orca orca6.inp > orca6.out
+${ORCADIR}/orca orca.inp > orca.out
 ```
 
-**Memory** — ORCA's `%maxcore` directive sets memory per MPI process in
-MB. The corresponding `--mem-per-cpu` value should match:
+#### Fast disk (SBF)
 
-```
---mem-per-cpu (MB) = %maxcore
-```
-
-For example, with 12 MPI processes and 32 GB total memory:
-`%maxcore 2667` and `--mem-per-cpu=2667`.
-
-After the job completes, check actual memory usage with:
+Wave function-based correlation methods, both single and multireference, often
+do a lot of disk I/O. Large DFT calculations, especially property calculations,
+can also benefit. ORCA creates temporary files for each MPI process, so
+running on fast [disaggregated NVMe storage](../supercomputing/disk.md#disaggregated-storage)
+(SBF) is recommended for most parallel jobs. It speeds them up and keeps the
+load off Lustre. The storage exists only during the job, so copy your results
+back before the script ends.
 
 ```bash
-sacct -j <jobid> --format=JobID,MaxRSS,Elapsed,State
+#!/bin/bash
+#SBATCH --partition=small
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=12
+#SBATCH --mem-per-cpu=3334        # MB, %maxcore / 0.8
+#SBATCH --account=<project>
+#SBATCH --time=01:00:00
+#SBATCH --bb="#BB_LUA SBF storagesize=100GB path=/sbf/data"
+
+export ORCADIR=/projappl/<project>/<user>/orca/orca_7_0_0_linux_x86-64_shared_openmpi418_avx2
+module purge
+module load orca/7.0.0
+
+mountpoint -q /sbf/data || { echo "SBF not mounted"; exit 1; }
+workdir=/sbf/data/$SLURM_JOB_ID
+mkdir -p $workdir
+cp orca.inp $workdir/            # also copy any files the input reads, e.g. .xyz
+cd $workdir
+
+${ORCADIR}/orca orca.inp > ${SLURM_SUBMIT_DIR}/orca.out
+cp orca.gbw ${SLURM_SUBMIT_DIR}/  # copy back any other files you need
 ```
 
-!!! note
-    Please remember to adjust `%pal nprocs` in your input file according to
-    the total number of requested MPI tasks (`--nodes` × `--ntasks-per-node`).
+Set `storagesize` large enough for ORCA's scratch files. For a quick alternative, node-local
+`$TMPDIR` gives 20 GiB on `small` and 600 GiB on `medium` without a separate reservation.
 
-### Example of scalability
+!!! note "Parallel processes and memory"
+    Set `%pal nprocs` in your input to the total number of MPI tasks
+    (`--nodes` × `--ntasks-per-node`). `%maxcore` sets the memory per process
+    in MB, but ORCA can use more than this value. Set `%maxcore` to about 80%
+    of `--mem-per-cpu`, for example `%maxcore 2667` and `--mem-per-cpu=3334`
+    for 12 tasks and 40 GB in total.
 
-The following results were obtained on Roihu for a naphthalene
-DLPNO-CCSD(T)/aug-cc-pVTZ single-point energy calculation using
-`%maxcore 5000` (6 tasks: `%maxcore 8000`) on an M-node with Lustre scratch.
-Jobs were run sequentially. Wall times on shared nodes may vary due to
-I/O and memory bandwidth contention from co-located jobs.
-
-| MPI tasks | Wall time | Peak scratch | MaxRSS total | `%maxcore` |
-|-----------|-----------|--------------|--------------|------------|
-| 6         | 56 min    | ~32 GB       | 47 GiB       | 8000 MB    |
-| 12        | 48 min    | ~34 GB       | 59 GiB       | 5000 MB    |
-| 24        | 38 min    | ~34 GB       | 117 GiB      | 5000 MB    |
-| 48        | 31 min    | ~34 GB       | 231 GiB      | 5000 MB    |
-
-The input file is available at
-[naphthalene_dlpno.inp](https://a3s.fi/project_2001659-orca/naphthalene_dlpno.inp).
-
-DLPNO-CCSD(T) shows good parallel scaling for this system. Peak scratch disk
-(~34 GB) is essentially independent of core count — the total integral work
-is determined by the system size, not the number of processes. Memory per
-task decreases with more processes, reflecting DLPNO's domain decomposition.
-
-!!! note "Estimating memory requirements"
-    ORCA's `%maxcore` sets memory per MPI process in MB. Set
-    `--mem-per-cpu` to match:
-
-    ```
-    --mem-per-cpu (MB) = %maxcore
-    ```
-
-    After a completed run, check actual memory usage with:
+    After a run, you can check the memory usage:
 
     ```bash
     sacct -j <jobid> --format=JobID,MaxRSS,Elapsed,State
     ```
 
-    Divide `MaxRSS` by the number of MPI tasks to get actual peak
-    per process and adjust `%maxcore` and `--mem-per-cpu` accordingly.
-    Note that ORCA may require more memory per process with fewer tasks
-    — if you reduce `%pal nprocs`, increase `%maxcore` proportionally.
+    `MaxRSS` includes file cache, so it can be higher than the memory ORCA
+    actually needs. If it is much lower than the reserved memory, try
+    smaller `--mem-per-cpu` in small steps. With fewer processes, ORCA may
+    need more memory per process, so increase `%maxcore` proportionally.
+
+### Performance example
+
+DLPNO-CCSD(T)/aug-cc-pVTZ single-point energy of naphthalene with TightPNO,
+ORCA 7.0.0, files on Lustre. Each job had a full Roihu-CPU node reserved, with all its
+memory available, so the `%maxcore` × tasks column is the ORCA setting, not the Slurm
+reservation. The input file,
+[naphthalene_dlpno.inp](https://a3s.fi/project_2001659-orca/naphthalene_dlpno.inp),
+is for 12 tasks. Only `%pal nprocs` and `%maxcore` were changed for the other runs.
+
+| MPI tasks | Run time (min) | `%maxcore` × tasks (GiB) | Peak memory used (GiB) | Peak disk use (GiB) |
+|-----------|----------------|--------------------------|------------------------|---------------------|
+| 6         | 61             | 47                       | 47                     | 33                  |
+| 12        | 46             | 59                       | 53                     | 34                  |
+| 24        | 37             | 117                      | 101                    | 34                  |
+| 48        | 29             | 234                      | 201                    | 34                  |
+
+`%maxcore` was 8000 MB for 6 tasks and 5000 MB for the others. Peak memory
+excludes file cache. It stayed below `%maxcore` × tasks in all runs, but reached
+99% of it with 6 tasks. Peak disk use hardly depends on the number of tasks.
+
+Doubling the number of tasks shortens this job by only 20–25%, so check the
+scaling before using many tasks.
+
+On shared nodes, run times can vary considerably (we saw 48 to 62 min for the
+same 12-task job), depending on other jobs on the node and on where the
+processes are placed. For benchmarking, reserve a full node and repeat the runs.
 
 ## References
 
@@ -172,9 +188,10 @@ used in your studies!
 ## More information
 
 - [ORCA Forum (login with the same credentials as you used for downloading)](https://orcaforum.kofo.mpg.de/)
+- [ORCA 7 Manual](https://orca-manual.mpi-muelheim.mpg.de/)
 - [ORCA 6 Changes](https://www.faccts.de/docs/orca/6.0/manual/contents/changes.html)
 - [ORCA 6 Manual](https://www.faccts.de/docs/orca/6.0/manual/)
 - [ORCA 6 Tutorials](https://www.faccts.de/docs/orca/6.0/tutorials/)
-- [ORCA YouTube channel](https://www.youtube.com/@orcaquantumchemistry)
+- [ORCA YouTube channel, including ORCA 7 tutorials](https://www.youtube.com/@orcaquantumchemistry)
 - [ORCA Input Library, containing example inputs](https://sites.google.com/site/orcainputlibrary/home)
 - [Tutorial: Using Avogadro2 with Gaussian and ORCA](../support/tutorials/avogadro2-gaussian-orca.md)
