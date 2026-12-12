@@ -192,6 +192,6 @@ used in your studies!
 - [ORCA 6 Changes](https://www.faccts.de/docs/orca/6.0/manual/contents/changes.html)
 - [ORCA 6 Manual](https://www.faccts.de/docs/orca/6.0/manual/)
 - [ORCA 6 Tutorials](https://www.faccts.de/docs/orca/6.0/tutorials/)
-- [ORCA YouTube channel](https://www.youtube.com/@orcaquantumchemistry)
+- [ORCA YouTube channel, including ORCA 7 tutorials](https://www.youtube.com/@orcaquantumchemistry)
 - [ORCA Input Library, containing example inputs](https://sites.google.com/site/orcainputlibrary/home)
 - [Tutorial: Using Avogadro2 with Gaussian and ORCA](../support/tutorials/avogadro2-gaussian-orca.md)
