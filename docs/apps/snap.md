@@ -21,7 +21,7 @@ catalog:
 
 __SNAP__ is available in Roihu with following versions:
 
-* SNAP `13.0` + Python 3.12.3 including esa_snappy and pyroSAR + JupyterLab
+* SNAP `13.0` + Python 3.12.3 including, SARP, esa_snappy and pyroSAR + JupyterLab
 
 The versions including JupyterLab can be used in the Jupyter application in the Roihu webinterface via the **custom module** option.
 
@@ -109,10 +109,8 @@ gpt <snap-operator> -h
 ### Using SNAP with the Python interfaces
 
 It is also possible to access SNAP functionalities from Python.
-
-__SNAP 9.0 and 13.0__
-
 Running Python scripts with batch jobs:
+
 ```
 python3 <YOUR-PYTHON-SCRIPT>
 ```
@@ -133,29 +131,6 @@ Please see our
 [Python usage guide](../support/tutorials/python-usage-guide.md#installing-python-packages-to-existing-modules)
 for instructions.
 
-__SNAP 8.0__
-
-Running snappy scripts with batch jobs:
-```
-apptainer_wrapper exec python3 <YOUR-PYTHON-SCRIPT>
-```
-
-See available packages:
-```
-apptainer_wrapper exec pip list
-```
-
-Installing new packages to your `$HOME` directory:
-
-```
-apptainer_wrapper exec pip <NEW-PACKAGE-NAME> --user
-```
-
-It is also possible to install packages to directories other than `$HOME`.
-Please see our
-[Python usage guide](../support/tutorials/python-usage-guide.md#installing-python-packages-to-existing-modules)
-for instructions.
-
 ### Using the Python package with JupyterLab
 
 1. Log in to web interface: [Roihu](https://roihu.csc.fi)
@@ -163,6 +138,28 @@ for instructions.
 3. Select **custom module** and write `snap` as module.
 
 In Jupyter remember to set the temporary directories. Follow the [SNAP set up Notebook](https://github.com/csc-training/geocomputing/blob/master/snap/SNAP_set_up.ipynb) to get started.
+
+
+## SARP
+
+[SARP](https://sarp-fgi.readthedocs.io/en/latest/) (Sentinel-1 Automated Retrieval and Processing) is an automated Sentinel-1 SAR image download, process, and analysis pipeline for SAR images in Finland. It can download and process both Ground Range Detected (GRD) and Single-look Complex (SLC) images. Additionally, polSAR image processing is possible. SARP is developed by NLS/FGI.
+
+SARP is dependendent on SNAP and therefore has been installed to the same container, but it has to be used with apptainer commands (not SNAP module).
+
+1. [Set up your Eathdata account](https://sarp-fgi.readthedocs.io/en/latest/setup.html#create-and-verify-eathdata-account)
+2. [Configure arguments](https://sarp-fgi.readthedocs.io/en/latest/setup.html#configure-arguments)
+3. [Create AOI-file](https://sarp-fgi.readthedocs.io/en/latest/setup.html#set-up-input-aoi-file)
+4. Run SARP workflow
+
+```
+apptainer run \
+    --bind="$(csc-common-bind)" \
+    /appl/soft/manual/geo/x86_64/snap/13.0/container.sif /app/scripts/sarp_workflow.sh \
+    -s "$AOI_PATH" \
+    -r "$RESULT_PATH" \
+    -c /scratch/project_200xxx/xx/arguments.yml \
+    -b
+```
 
 ## Updating SNAP
 
