@@ -15,7 +15,7 @@ keys. On macOS and Linux, you can use the `ssh-keygen` command-line utility for
 generating SSH keys:
 
 ```bash
-ssh-keygen -a 100 -t ed25519
+ssh-keygen -a 100 -t rsa -b 4096
 ```
 
 If you have not set up SSH keys before, feel free to accept the default
@@ -24,7 +24,7 @@ default file name would overwrite an existing key, you will receive a
 warning that looks like this:
 
 ```text
-/home/<username>/.ssh/id_ed25519 already exists.
+/home/<username>/.ssh/id_rsa already exists.
 Overwrite (y/n)?
 ```
 
@@ -139,14 +139,14 @@ in memory. The program's behavior depends on your system:
     ```
 
 - Assuming your SSH private key and certificate (required for Roihu only) are
-  stored in `~/.ssh/id_ed25519` and `~/.ssh/id_ed25519-cert.pub`, add them to
+  stored in `~/.ssh/id_rsa` and `~/.ssh/id_rsa-cert.pub`, add them to
   the authentication agent by running:
 
     ```bash
-    $ ssh-add ~/.ssh/id_ed25519
-    Enter passphrase for ~/.ssh/id_ed25519: # enter key passphrase here
-    Identity added: ~/.ssh/id_ed25519
-    Certificate added: ~/.ssh/id_ed25519-cert.pub
+    $ ssh-add ~/.ssh/id_rsa
+    Enter passphrase for ~/.ssh/id_rsa: # enter key passphrase here
+    Identity added: ~/.ssh/id_rsa
+    Certificate added: ~/.ssh/id_rsa-cert.pub
     ```
 
     **This step is done automatically if you use the
@@ -161,7 +161,7 @@ in memory. The program's behavior depends on your system:
     `ssh-add` command. If successful, `ssh-add` outputs:
 
     ```bash
-    Certificate added: ~/.ssh/id_ed25519-cert.pub
+    Certificate added: ~/.ssh/id_rsa-cert.pub
     ```
 
     **If the certificate is stored and/or named in any other way, it cannot be
@@ -209,8 +209,8 @@ authentication agent have the same fingerprints and are annotated with
 `<ALGORITHM>` and `<ALGORITHM>-CERT`, respectively. For example:
 
 ```text
-256 SHA256:ZXG7TvhDAWOv8VveFAlt/UYarsO9Nx5md4owX+FE5/M optional_comment (ED25519)
-256 SHA256:ZXG7TvhDAWOv8VveFAlt/UYarsO9Nx5md4owX+FE5/M optional_comment (ED25519-CERT)
+4096 SHA256:ZXG7TvhDAWOv8VveFAlt/UYarsO9Nx5md4owX+FE5/M optional_comment (RSA)
+4096 SHA256:ZXG7TvhDAWOv8VveFAlt/UYarsO9Nx5md4owX+FE5/M optional_comment (RSA-CERT)
 ```
 
 ## Configuring SSH client
