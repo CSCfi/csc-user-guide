@@ -88,7 +88,7 @@ Note that the list does not contain information about which buckets need to be c
 
 Conversion of terabyte level datasets can take long time, even several hours. You should keep the connection to Roihu active during all this time. However, if the connection breaks, just start the same conversion process again. In that case the conversion process will continue from the point where the previous process stopped.
 
-You could consider running the conversion process in a [tmux](../../tutorials/tmux.md) virtual session, that allows you to leave the conversion process running in the background.
+You could consider running the conversion process in a [tmux](../../support/tutorials/tmux.md) virtual session, that allows you to leave the conversion process running in the background.
 
 
 
