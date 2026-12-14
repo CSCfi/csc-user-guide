@@ -1424,6 +1424,37 @@ would produce
 More examples (untested in Docs CSC) can be found in [PyMdown Extensions Documentation](https://facelessuser.github.io/pymdown-extensions/extensions/snippets/).
 
 
+## Example/result
+
+To attach a result box to an example like you've seen above, you can use the `result` classname in a `div` element with the `markdown` attribute like so: `<div class="result" markdown>` ... `</div>`.
+
+````markdown
+```markdown title="Markdown example"
+This is the example.
+```
+
+<div class="result" markdown>
+
+And here is the result.
+
+</div>
+````
+
+<div class="result" markdown>
+
+```markdown title="Markdown example"
+This is the example.
+```
+
+<div class="result" markdown style="margin-bottom: 1em;">
+
+And here is the result.
+
+</div>
+
+</div>
+
+
 ## Hiding the sidebars
 
 The sidebars on a particular page can be hidden by adding a `hide` property to the YAML front matter in the page Markdown source.
