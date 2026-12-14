@@ -14,8 +14,11 @@ Edit profile information:
     
 ### When you change your organisation
 
-If you are changing to another organisation, most importantly, make sure the project data is saved and other project members have access to the data. After the data is safely stored
-[contact us](../support/contact.md) and provide a full description of your situation including a list of required changes.
+If you are changing to another organisation, you need to
+[create a new CSC user account](how-to-create-new-user-account.md#getting-an-account-with-haka-or-virtu)
+using your new organisation's Haka or Virtu credentials. Before you stop using your old account,
+make sure the project data is saved and other project members have access to the data. See also the
+[FAQ on changing organisation](../support/faq/how-to-change-organization.md).
 
 
 ## How to link your CSC user account to external authentication sources
