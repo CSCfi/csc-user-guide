@@ -1,0 +1,108 @@
+# Preparing for service breaks
+
+
+## Background
+
+Interruptions to HPC system availability have become more frequent in 2026 due
+to urgent security updates. The rapid adoption of AI for discovering
+vulnerabilities across system software and applications has significantly
+increased the rate at which critical patches are released. Applying these
+patches cannot be delayed. A root-privilege breach could compromise the
+confidentiality, integrity, and availability of all user data, potentially
+leading to unauthorized data leaks or complete system loss. This guide outlines
+best practices to minimize the impact of these unscheduled interruptions on your
+research.
+
+
+## Local development and data management
+
+Developing and testing your code locally on smaller test datasets is an
+effective way to minimize disruptions:
+
+* Faster development cycles: Local testing reduces your reliance on remote HPC
+  availability and speeds up debugging.
+
+* Improved portability: Writing code that runs on both your local workstation
+  and the HPC cluster naturally enforces better software design and portability.
+
+* Version control: Treat all critical files—including workflow scripts,
+  visualization code, and manuscripts—as source code. Use a version control
+  platform like GitHub to track changes and maintain off-site backups.
+
+* Data redundancy: Always store important research data in at least two separate
+  locations. Never rely on scratch directories for long-term storage or backups.
+
+
+## Batch jobs, requeueing, and internet connectivity
+
+### Handling job requeueing
+
+If a compute node fails or a system error occurs, Roihu's SLURM workload manager
+automatically resubmits affected batch jobs to the queue by default.
+
+* Billing: Jobs that fail due to system errors do not consume billing units.
+
+* Checkpointing: Whenever possible, design and test your batch scripts to be
+  fault-tolerant (e.g., by implementing checkpointing) so they can cleanly
+  resume upon resubmission.
+
+* Dependencies: Requeued jobs retain their original Job ID, meaning job
+  dependency chains will generally recover automatically, though edge cases may
+  occur.
+
+If you do not want SLURM to automatically resubmit a specific job, add the
+following directive to your batch script:
+
+```bash
+#SBATCH --no-requeue
+```
+
+You can review your job history—including requeued jobs—using the sacct command. For example, to list all of your jobs from the past four weeks:
+
+```bash
+sacct -X -D -u $USER -S now-4weeks
+```
+
+### Managing internet access
+
+During urgent security mitigations, external network access from compute nodes
+may be disabled alongside login access. Batch jobs attempting to reach the
+internet during these windows may fail or hang indefinitely.
+
+* Design batch jobs to run completely offline whenever possible (e.g., by
+  pre-downloading datasets and dependencies on login nodes beforehand).
+
+* If external connections are unavoidable, implement strict connection timeouts
+  and error recovery in your scripts.
+
+
+## Maintenance and system status
+
+HPC maintenance is typically performed during standard office hours. We notify
+users about scheduled and urgent service breaks via email as early as possible.
+If you suddenly lose access to the login nodes, external connections have likely
+been temporarily restricted to mitigate an active security vulnerability.
+
+Once login nodes are accessible again, you can check cluster availability using
+the sinfo command:
+
+*  View partition overview: See which nodes are assigned to each partition (note
+   that nodes may be shared across multiple partitions):
+
+```bash
+sinfo -s
+```
+
+* Check specific partitions: View the status of individual nodes within a
+  specific partition:
+
+```bash
+sinfo -p <partition_name>
+```
+
+* Identify unavailable nodes: List nodes that are currently offline along with
+  the reason for their unavailability:
+
+```bash
+sinfo -R
+```
