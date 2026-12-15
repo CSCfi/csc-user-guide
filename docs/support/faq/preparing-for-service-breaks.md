@@ -25,8 +25,8 @@ effective way to minimize disruptions:
 * Improved portability: Writing code that runs on both your local workstation
   and the HPC cluster naturally enforces better software design and portability.
 
-* Version control: Treat all critical files—including workflow scripts,
-  visualization code, and manuscripts—as source code. Use a version control
+* Version control: Treat all critical files, including workflow scripts,
+  visualization code, and manuscripts, as source code. Use a version control
   platform like GitHub to track changes and maintain off-site backups.
 
 * Data redundancy: Always store important research data in at least two separate
@@ -40,7 +40,8 @@ effective way to minimize disruptions:
 If a compute node fails or a system error occurs, Roihu's SLURM workload manager
 automatically resubmits affected batch jobs to the queue by default.
 
-* Billing: Jobs that fail due to system errors do not consume billing units.
+* Billing: Jobs that failed due to system errors and were automatically requeued
+  do not consume billing units.
 
 * Checkpointing: Whenever possible, design and test your batch scripts to be
   fault-tolerant (e.g., by implementing checkpointing) so they can cleanly
@@ -57,7 +58,8 @@ following directive to your batch script:
 #SBATCH --no-requeue
 ```
 
-You can review your job history—including requeued jobs—using the sacct command. For example, to list all of your jobs from the past four weeks:
+You can review your job history, including requeued job, using the `sacct` command.
+For example, to list all of your jobs from the past four weeks:
 
 ```bash
 sacct -X -D -u $USER -S now-4weeks
