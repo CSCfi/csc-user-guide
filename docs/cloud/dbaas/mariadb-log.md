@@ -15,11 +15,11 @@ Server log in MariaDB should be quite quiet, having  `note` and some `warning` l
 
 MariaDB does not by default log anything performance related unlike PostgreSQL.
 
-### Most important log entries
+## Most important log entries
 
 User authentication, idle connections and networking issues are what should be kept eye on.
 
-#### Incorrect password or user does not exists
+### Incorrect password or user does not exists
 
 In this example the first attempt did not specify password when connecting and the second one used incorrect password;
 
@@ -32,7 +32,7 @@ The log line looks same in case of incorrect password or trying to connect with 
 
 These might be someone authorized trying manually connecting to the database server or maybe it is some background job failing to connect, which effects is not directly visible. Consider these also to be possible break-in attempts.
 
-#### Idle connections
+### Idle connections
 
 Session's `net_read_timeout` or `wait_timeout` or/and `interactive_timeout` is exceeded;
 
@@ -42,7 +42,7 @@ Session's `net_read_timeout` or `wait_timeout` or/and `interactive_timeout` is e
 
 Usually these are connections timing out due to inactivity, but there is a possibility of having an open transaction and exceeding timeout(s) which will cause resource intesive rollback, so these cannot be completely ignored either.
 
-#### Connection was not closed properly from the client side
+### Connection was not closed properly from the client side
 
 The session was actively terminated without the client sending proper protocol level quit command;
 
@@ -54,11 +54,27 @@ This is caused either by the client or network device between the client and the
 
 Usually these are just improperly closed idle connections, but there is a possibility that network connection between the application and the server has been interrupted during transaction, causing resource intesive rollback, so these cannot be completely ignored either.
 
-### Other common messages
+## Other common messages
 
 These are something you don't have to watch for. Examples here only exists if you want to verify that specific operation you did in Pukki finished properly and in those cases last few lines are really the interesting ones.
 
-#### Database server shutdown messages
+### SQL level errors
+
+For instance, typos entered in command-line interface (CLI), in MariaDB's case nothing will be logged in database server log.
+
+Committing or rolling back a transaction when transaction was not explicitly started does not cause an error and transaction control language (TCL) is just performed.
+
+MariaDB's behaviour differs from for example PostgreSQL in these cases.
+
+### Database server deletion
+
+The database server is [shutdown](postgres-log.md#database-server-shutdown-messages) and user looses access to instance's logs.
+
+### Volume & instance resize and instance rebuild
+
+These are from Pukki's logging point of view just a [shutdown](postgres-log.md#database-server-shutdown-messages) and [startup](postgres-log.md#database-server-startup-messages). 
+
+### Database server shutdown messages
 
 ```
 2026-07-31 11:24:40 0 [Note] mariadbd (initiated by: unknown): Normal shutdown
@@ -73,11 +89,7 @@ These are something you don't have to watch for. Examples here only exists if yo
 
 `mariadbd: Shutdown complete` means that the database was shutdown properly and any open transaction was rolled back.
 
-#### Database server deletion
-
-The database server is shutdown and user looses access to instance's logs.
-
-#### Database server startup messages
+### Database server startup messages
 
 ```
 2026-07-31 11:25:03+00:00 [Note] [Entrypoint]: Entrypoint script for MariaDB Server 1:12.3.2+maria~ubu2404 started.
@@ -114,11 +126,7 @@ The second line from below (`mariadbd: ready for connections`) says it all -- th
 
 The above all clear message might be delayed for example if a batch job was interrupted by instance's unexpected crash and now the database server has to rollback the interrupted transaction first. This rollback might take minutes or hours depending how large was the batch.
 
-#### Volume & instance resize and instance rebuild
-
-These are from Pukki's logging point of view just a shutdown and startup. 
-
-#### Database server creation
+### Database server creation
 
 In reality it is a startup and shutdown of a temporary database server, ending up to normal startup sequence;
 
@@ -197,7 +205,7 @@ create_uring failed: falling back to libaio
 Version: '12.3.2-MariaDB-ubu2404'  socket: '/var/run/mysqld/mysqld.sock'  port: 3306  mariadb.org binary distribution
 ```
 
-#### Database server upgrade and restore
+### Database server upgrade and restore
 
 The restore process does not have MariaDB's previous version information available and therefore upgrade process is forced during the restore.
 
@@ -316,11 +324,3 @@ The restore process also prints following which is not an issue;
 ```
 2026-07-31 11:36:35 0 [Note] InnoDB: Cannot open '/var/lib/mysql/data/ib_buffer_pool' for reading: No such file or directory
 ```
-
-#### SQL level errors
-
-For instance, typos entered in command-line interface (CLI), in MariaDB's case nothing will be logged in database server log.
-
-Committing or rolling back a transaction when transaction was not explicitly started does not cause an error and transaction control language (TCL) is just performed.
-
-MariaDB's behaviour differs from for example PostgreSQL in these cases.
