@@ -22,7 +22,7 @@ effective way to minimize disruptions:
 * **Faster development cycles**: Local testing reduces your reliance on remote HPC
   availability and speeds up debugging.
 
-* Improved portability: Writing code that runs on both your local workstation
+* **Improved portability**: Writing code that runs on both your local workstation
   and the HPC cluster naturally enforces better software design and portability.
 
 * Version control: Treat all critical files, including workflow scripts,
