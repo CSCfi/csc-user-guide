@@ -2,7 +2,7 @@
 
 MariaDB server log gives important information from database server's current health and operation.
 
-You can access database server logs via [Web UI](web-interface.md#how-to-access-database-server-logs) for easy access and just use browser's search function if needed, instead of accessing logs via [CLI](advanced.md#how-to-access-database-server-logs) using OpenStack setup and more advanced command-line search and filtering possibilities.
+You can access database server logs via [Web UI](web-interface.md#how-to-access-database-server-logs) for easy access and just use browser's search function if needed, instead of accessing logs via [CLI](advanced.md#how-to-access-database-server-logs) using OpenStack setup with more advanced command-line search and filtering possibilities.
 
 Server log in MariaDB should be quite quiet, having  `note` and some `warning` level messages related to database's startup, shutdown, creation, upgrade or restore related operations.
 
@@ -123,7 +123,7 @@ The above all clear message might be delayed for example if a batch job was inte
 
 ### Database server creation
 
-In reality it is a startup and shutdown of a temporary database server, ending up to normal startup sequence;
+In reality it is a startup and shutdown of a temporary database server, ending up to normal [startup](mariadb-log.md#database-server-startup-messages) sequence;
 
 ```
 2026-07-31 11:13:27+00:00 [Note] [Entrypoint]: Entrypoint script for MariaDB Server 1:12.3.2+maria~ubu2404 started.
@@ -202,9 +202,11 @@ Version: '12.3.2-MariaDB-ubu2404'  socket: '/var/run/mysqld/mysqld.sock'  port: 
 
 ### Database server upgrade and restore
 
+Database server upgrade performs first normal [shutdown](mariadb-log.md#database-server-shutdown-messages) which is not shown on below. 
+
 The restore process does not have MariaDB's previous version information available and therefore upgrade process is forced during the restore.
 
-Database server upgrade performs first normal shutdown which is not shown on below.
+Finally the upgrade/restore process end up in normal [startup](mariadb-log.md#database-server-startup-messages) sequence;
 
 
 ```

@@ -2,21 +2,13 @@
  
 PostgreSQL server log gives important information from the database server's current health and operation.
 
-## How to access database server logs
-
-[Via CLI](advanced.md#how-to-access-database-server-logs)
-
-[Via Web UI](web-interface.md#how-to-access-database-server-logs)
+You can access database server logs via [Web UI](web-interface.md#how-to-access-database-server-logs) for easy access and just use browser's search function if needed, instead of accessing logs via [CLI](advanced.md#how-to-access-database-server-logs) using OpenStack setup with more advanced command-line search and filtering possibilities.
 
 If you think there are missing log lines, please [contact CSC Service Desk](/support/contact.md) for assistance.
 
-## What to look for
-
 PostgreSQL server log is more chatty than for example MariaDB. 
 
-On idle database server there will be always information about checkpoints (forced buffer writes), see `log format` section below.
-
-### Log format
+On idle database server there will be always information about checkpoints (forced buffer writes).
 
 Example snipped from log;
 
@@ -42,11 +34,11 @@ Possible severities from lowest to highest level and their description;
 
 By default only `WARNING` and higher level messages appear in the database server log.
 
-### Common messages
+## Common messages
 
 These are common messages, but not an exhaustive list.
 
-#### Checkpoints are happening continuously on background
+### Checkpoints are happening continuously on background
 
 Checkpoints are targeted to happen every five minutes by default;
 ```
@@ -69,7 +61,7 @@ In Pukki `max_wal_size` is tied to instance's flavor size.
 
 This can also happen under heavy load caused by upgrade process or when manually reindexing. Occasional `HINT` about `max_wal_size` is still okay, but it means there is more than optimal amount of disk IO happening.
 
-#### Database server shutdown messages
+### Database server shutdown messages
 
 ```
 2026-01-30 14:51:39.364 UTC [1] LOG:  received fast shutdown request
@@ -95,11 +87,11 @@ Checkpoint message can also possible during shutdown;
 2026-01-30 14:51:39.558 UTC [43] LOG:  checkpoint complete: wrote 0 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.163 s; sync files=0, longest=0.000 s, average=0.000 s; distance=0 kB, estimate=14745 kB; lsn=0/E7000168, redo lsn=0/E7000168
 ```
 
-#### Database server deletion
+### Database server deletion
 
 The database server is shutdown and user looses access to instance's logs.
 
-#### Database server startup messages
+### Database server startup messages
 
 ```
 
@@ -123,7 +115,7 @@ If the database server is not ready to accept connections and there is an incomi
 
 Above `FATAL` error could be also caused by Pukki trying to ping the database server.
 
-#### Volume & instance resize, instance rebuild and upgrade
+### Volume & instance resize, instance rebuild and upgrade
 
 These are from Pukki's logging point of view just a shutdown and startup. Upgrade does other actions on background but logs of these are not shown to the user.
 
@@ -140,11 +132,11 @@ The database server upgrade might complain about discrepancy of default collatio
 
 On above both PostgreSQL internal (`postgres` and `template1`) databases are shown. The upgrade will give a warning about all the databases multiple times, but corrective actions are handled automatically by Pukki.
 
-#### Database server creation and restore
+### Database server creation and restore
 
 Database server restore is essentially just a new database server creation from the Pukki's logging stand point. Creating a database server generates about 50 to 60 one-off log lines and it will end to same `database system is ready to accept connections` message like startup does.
 
-#### When attaching configuration group
+### When attaching configuration group
 
 Changing `work_mem` parameter here as an example;
 ```
@@ -152,7 +144,7 @@ Changing `work_mem` parameter here as an example;
 2026-06-12 14:06:19.491 UTC [1] LOG:  parameter "work_mem" changed to "8MB"
 ```
 
-#### Error in configuration group
+### Error in configuration group
 
 
 For example for `work_mem` the correct value would be `8MB` not `8M`;
@@ -175,7 +167,7 @@ PostgreSQL Database directory appears to contain a database; Skipping initializa
 Above error will be looped until the parameter is changed to use valid value.
 
 
-#### Trying to create a database with non-existing encoding or/and collation
+### Trying to create a database with non-existing encoding or/and collation
 
 Currently Pukki allows to create database using incorrect encoding and collation, but these do end up in error like we can see below. See PostgreSQL manual for correct encoding and collation if not using defaults.
 
@@ -208,7 +200,7 @@ Just collation is incorrect;
 2026-07-30 13:40:12.169 UTC [77] STATEMENT:  CREATE DATABASE "test3" LC_COLLATE = 'foobar'
 ```
 
-#### Incorrect password
+### Incorrect password
 
 ```
 2026-02-13 15:36:07.576 UTC [80166] DETAIL:  Connection matched file "/etc/postgresql/pg_hba.conf" line 9: "host all all 0.0.0.0/0 md5"
@@ -217,7 +209,7 @@ Just collation is incorrect;
 
 These might be someone authorized trying manually connecting to the database server or maybe it is some background job failing to connect, which effects is not directly visible. Consider these also to be possible break-in attempts.
 
-#### User does not exists
+### User does not exists
 
 ```
 2026-02-13 15:49:25.063 UTC [80256] DETAIL:  Role "test" does not exist.
@@ -227,7 +219,7 @@ These might be someone authorized trying manually connecting to the database ser
 
 These might be someone authorized trying manually connecting to the database server or maybe it is some background job failing to connect, which effects is not directly visible. Consider these also to be possible break-in attempts.
 
-#### Transaction was committed or rollbacked and there was no transaction started in the first place
+### Transaction was committed or rollbacked and there was no transaction started in the first place
 
 ```
 2026-02-13 16:00:16.900 UTC [35] WARNING:  there is no transaction in progress
@@ -235,7 +227,7 @@ These might be someone authorized trying manually connecting to the database ser
 
 Usually frameworks which applications are using should handle the start of transaction, but if the application does not use any framework, it is a simple batch job, or you typed the SQL manually then make sure that there is a `START TRANSACTION` commanced if you plan to use transactional `COMMIT` or `ROLLBACK` commands.
 
-#### Typos when running SQLs manually
+### Typos when running SQLs manually
 
 ```
 2026-01-30 14:58:32.882 UTC [64] ERROR:  syntax error at or near "test" at character 8
@@ -244,7 +236,7 @@ Usually frameworks which applications are using should handle the start of trans
 
 Check the PostgreSQL manual for correct syntaxes, obviously in this example the command should been `CREATE TABLE test...`.
 
-#### Connection was not closed properly from the client side
+### Connection was not closed properly from the client side
 
 ```
 2026-02-13 16:32:56.591 UTC [60] LOG:  could not receive data from client: Connection reset by peer
