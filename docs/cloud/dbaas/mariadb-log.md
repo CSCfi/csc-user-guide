@@ -2,18 +2,13 @@
 
 MariaDB server log gives important information from database server's current health and operation.
 
-## How to access database server logs
+You can access database server logs via [Web UI](web-interface.md#how-to-access-database-server-logs) for easy access and just use browser's search function if needed, instead of accessing logs via [CLI](advanced.md#how-to-access-database-server-logs) using OpenStack setup and more advanced command-line search and filtering possibilities.
 
-[Via CLI](advanced.md#how-to-access-database-server-logs)
-
-[Via Web UI](web-interface.md#how-to-access-database-server-logs)
-
-If the system does not return any log lines, then that means there are no log entries within the 1 month retention period, which is common to MariaDBs. If you think there are missing log lines, please [contact CSC Service Desk](/support/contact.md) for assistance.
-
-## What to look for
-Server log in MariaDB should be quite quiet, having  `note` and some `warning` level messages related to DB's startup, shutdown, creation, upgrade or restore related operations.
+Server log in MariaDB should be quite quiet, having  `note` and some `warning` level messages related to database's startup, shutdown, creation, upgrade or restore related operations.
 
 MariaDB does not by default log anything performance related unlike PostgreSQL.
+
+If the system does not return any log lines, then that means there are no log entries within the 1 month retention period, which is common to MariaDBs. If you think there are missing log lines, please [contact CSC Service Desk](/support/contact.md) for assistance.
 
 ## Most important log entries
 
@@ -68,11 +63,11 @@ MariaDB's behaviour differs from for example PostgreSQL in these cases.
 
 ### Database server deletion
 
-The database server is [shutdown](postgres-log.md#database-server-shutdown-messages) and user looses access to instance's logs.
+The database server is [shutdown](mariadb-log.md#database-server-shutdown-messages) and user looses access to instance's logs.
 
 ### Volume & instance resize and instance rebuild
 
-These are from Pukki's logging point of view just a [shutdown](postgres-log.md#database-server-shutdown-messages) and [startup](postgres-log.md#database-server-startup-messages). 
+These are from Pukki's logging point of view just a [shutdown](mariadb-log.md#database-server-shutdown-messages) and [startup](mariadb-log.md#database-server-startup-messages). 
 
 ### Database server shutdown messages
 
