@@ -1,6 +1,5 @@
 # Preparing for service breaks
 
-
 ## Background
 
 Interruptions to HPC system availability have become more frequent recently due
@@ -12,7 +11,6 @@ confidentiality, integrity, and availability of all user data, potentially
 leading to unauthorized data leaks or complete system loss. This guide outlines
 best practices to minimize the impact of these unscheduled interruptions on your
 research.
-
 
 ## Local development and data management
 
@@ -31,7 +29,6 @@ effective way to minimize disruptions:
 
 * **Data redundancy**: Always store important research data in at least two separate
   locations. Never rely on scratch directories for long-term storage or backups.
-
 
 ## Batch jobs, requeueing, and internet connectivity
 
@@ -79,12 +76,11 @@ internet during these windows may fail or hang indefinitely.
 * If external connections are unavoidable, implement strict connection timeouts
   and error recovery in your scripts.
 
-
 ## Maintenance and system status
 
 HPC maintenance is typically performed during standard office hours.
-Scheduled service breaks are announced well in advance in
-[https://research.csc.fi/service-break/](https://research.csc.fi/service-break/).
+Scheduled service breaks are announced well in advance by email and in
+[research.csc.fi](https://research.csc.fi/service-break/).
 Urgent unscheduled service breaks are notified to users via email as early
 as possible.
 
@@ -96,22 +92,22 @@ Once login nodes are accessible again, you can check cluster availability using
 the `sinfo` command:
 
 * **View partition overview**: See which nodes are assigned to each partition (note
-   that nodes may be shared across multiple partitions):
+  that nodes may be shared across multiple partitions):
 
-```bash
-sinfo -s
-```
+    ```bash
+    sinfo -s
+    ```
 
 * **Check specific partitions**: View the status of individual nodes within a
   specific partition:
 
-```bash
-sinfo -p <partition_name>
-```
+    ```bash
+    sinfo -p <partition_name>
+    ```
 
 * **Identify unavailable nodes**: List nodes that are currently offline along with
   the reason for their unavailability:
 
-```bash
-sinfo -R
-```
+    ```bash
+    sinfo -R
+    ```
