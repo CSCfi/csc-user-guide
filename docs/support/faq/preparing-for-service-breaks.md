@@ -88,7 +88,7 @@ If you suddenly lose access to the login nodes, external connections have likely
 been temporarily restricted to mitigate an active security vulnerability.
 
 Once login nodes are accessible again, you can check cluster availability using
-the sinfo command:
+the `sinfo` command:
 
 *  View partition overview: See which nodes are assigned to each partition (note
    that nodes may be shared across multiple partitions):
