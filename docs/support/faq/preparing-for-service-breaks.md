@@ -91,7 +91,7 @@ restricted to mitigate an active security vulnerability.
 Once login nodes are accessible again, you can check cluster availability using
 the `sinfo` command:
 
-*  View partition overview: See which nodes are assigned to each partition (note
+* **View partition overview**: See which nodes are assigned to each partition (note
    that nodes may be shared across multiple partitions):
 
 ```bash
