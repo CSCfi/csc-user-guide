@@ -98,7 +98,7 @@ the `sinfo` command:
 sinfo -s
 ```
 
-* Check specific partitions: View the status of individual nodes within a
+* **Check specific partitions**: View the status of individual nodes within a
   specific partition:
 
 ```bash
