@@ -29,7 +29,7 @@ effective way to minimize disruptions:
   visualization code, and manuscripts, as source code. Use a version control
   platform like GitHub to track changes and maintain off-site backups.
 
-* Data redundancy: Always store important research data in at least two separate
+* **Data redundancy**: Always store important research data in at least two separate
   locations. Never rely on scratch directories for long-term storage or backups.
 
 
