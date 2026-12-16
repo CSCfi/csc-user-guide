@@ -82,8 +82,12 @@ internet during these windows may fail or hang indefinitely.
 
 ## Maintenance and system status
 
-HPC maintenance is typically performed during standard office hours. We notify
-users about scheduled and urgent service breaks via email as early as possible.
+HPC maintenance is typically performed during standard office hours.
+Scheduled service breaks are announced well in advance in
+[https://research.csc.fi/service-break/](https://research.csc.fi/service-break/).
+Urgent unscheduled service breaks are notified to users via email as early
+as possible.
+
 If no service break has been announced, and you suddenly lose access
 to the login nodes, external connections have likely been temporarily
 restricted to mitigate an active security vulnerability.
