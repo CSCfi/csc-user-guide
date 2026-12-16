@@ -37,7 +37,7 @@ effective way to minimize disruptions:
 
 ### Handling job requeueing
 
-If a compute node fails or a system error occurs, Roihu's SLURM workload manager
+If a compute node fails or a system error occurs, the Slurm workload manager
 automatically resubmits affected batch jobs to the queue by default.
 
 * Billing: Jobs that failed due to system errors and were automatically requeued
