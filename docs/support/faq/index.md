@@ -42,6 +42,7 @@
 * [A foreign researcher is joining our research group as a visiting scientist. Can they receive an academic CSC user account?](can-visitors-get-user-accounts.md)
 
 ## Supercomputing
+* [How to minimise the effect of service break interruptions?](preparing-for-service-breaks.md)
 * [How is the computing time calculated?](how-is-the-computing-time-calculated.md)
 * [Where should I put my data?](where-should-i-put-my-data.md)
 * [How can I share my data with other users?](how-can-i-share-my-data-with-others.md)
