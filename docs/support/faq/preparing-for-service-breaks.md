@@ -40,7 +40,7 @@ effective way to minimize disruptions:
 If a compute node fails or a system error occurs, the Slurm workload manager
 automatically resubmits affected batch jobs to the queue by default.
 
-* Billing: Jobs that failed due to system errors and were automatically requeued
+* **Billing**: Jobs that failed due to system errors and were automatically requeued
   do not consume billing units.
 
 * **Checkpointing**: Whenever possible, design and test your batch scripts to be
