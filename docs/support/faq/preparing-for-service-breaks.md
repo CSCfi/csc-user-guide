@@ -3,7 +3,7 @@
 
 ## Background
 
-Interruptions to HPC system availability have become more frequent in 2026 due
+Interruptions to HPC system availability have become more frequent recently due
 to urgent security updates. The rapid adoption of AI for discovering
 vulnerabilities across system software and applications has significantly
 increased the rate at which critical patches are released. Applying these
