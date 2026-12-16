@@ -58,7 +58,7 @@ following directive to your batch script:
 #SBATCH --no-requeue
 ```
 
-You can review your job history, including requeued job, using the `sacct` command.
+You can review your job history, including requeued jobs, using the `sacct` command.
 For example, to list all of your jobs from the past four weeks:
 
 ```bash
