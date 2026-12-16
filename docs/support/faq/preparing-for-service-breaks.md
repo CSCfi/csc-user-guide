@@ -43,7 +43,7 @@ automatically resubmits affected batch jobs to the queue by default.
 * Billing: Jobs that failed due to system errors and were automatically requeued
   do not consume billing units.
 
-* Checkpointing: Whenever possible, design and test your batch scripts to be
+* **Checkpointing**: Whenever possible, design and test your batch scripts to be
   fault-tolerant (e.g., by implementing checkpointing) so they can cleanly
   resume upon resubmission. Otherwise, a requeued job will start from the
   beginning, and a script that can't safely run twice may e.g. overwrite or
