@@ -53,7 +53,7 @@ automatically resubmits affected batch jobs to the queue by default.
   dependency chains will generally recover automatically, though edge cases may
   occur.
 
-If you do not want SLURM to automatically resubmit a specific job, add the
+If you do not want Slurm to automatically resubmit a specific job, add the
 following directive to your batch script:
 
 ```bash
