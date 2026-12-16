@@ -25,7 +25,7 @@ effective way to minimize disruptions:
 * **Improved portability**: Writing code that runs on both your local workstation
   and the HPC cluster naturally enforces better software design and portability.
 
-* Version control: Treat all critical files, including workflow scripts,
+* **Version control**: Treat all critical files, including workflow scripts,
   visualization code, and manuscripts, as source code. Use a version control
   platform like GitHub to track changes and maintain off-site backups.
 
