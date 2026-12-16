@@ -432,13 +432,24 @@
     border: none;
 
     .md-footer-meta {
-      background-color: var(--md-default-fg-color--lighter);
-    }
+      --md-default-fg-color: var(--md-typeset-color);
 
-    .md-copyright {
-      color: var(--md-default-fg-color);
+      background-color: var(--c-tertiary-200);
 
-      a:not(:focus, :hover) { color: var(--c-black); }
+      .md-copyright {
+        --md-default-fg-color: var(--c-tertiary-700);
+
+        a[rel=license] {
+          color: var(--md-primary-fg-color);
+          text-decoration: none;
+        }
+        a[rel=license]:is(:focus, :hover) {
+          color: var(--md-accent-fg-color);
+        }
+        img[alt="Creative Commons License"] {
+          vertical-align: sub;
+        }
+      }
     }
   }
 }
