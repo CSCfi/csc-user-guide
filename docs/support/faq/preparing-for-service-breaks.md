@@ -105,7 +105,7 @@ sinfo -s
 sinfo -p <partition_name>
 ```
 
-* Identify unavailable nodes: List nodes that are currently offline along with
+* **Identify unavailable nodes**: List nodes that are currently offline along with
   the reason for their unavailability:
 
 ```bash
