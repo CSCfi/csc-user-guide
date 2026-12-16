@@ -6,9 +6,7 @@ You can access database server logs via [Web UI](web-interface.md#how-to-access-
 
 If you think there are missing log lines, please [contact CSC Service Desk](/support/contact.md) for assistance.
 
-PostgreSQL server log is more chatty than for example MariaDB. 
-
-On idle database server there will be always information about checkpoints (forced buffer writes).
+PostgreSQL server log is more chatty than for example MariaDB. On idle database server there will be always information about checkpoints (forced buffer writes).
 
 Example snipped from log;
 
@@ -34,9 +32,83 @@ Possible severities from lowest to highest level and their description;
 
 By default only `WARNING` and higher level messages appear in the database server log.
 
-## Common messages
+## Most important log entries
 
-These are common messages, but not an exhaustive list.
+Performance related hints, configurations errors preventing the database from starting up, user authentication and networking issues are what should be kept eye on.
+
+### Too frequent checkpoints
+
+If there is too much write load, then checkpoints will happen more requently than default five minutes objective -- the special `HINT` level message will be shown;
+```
+2026-03-06 15:07:27.231 UTC [10] HINT:  Consider increasing the configuration parameter "max_wal_size".
+2026-03-06 15:07:27.231 UTC [10] LOG:  checkpoint starting: wal
+2026-03-06 15:07:27.231 UTC [10] LOG:  checkpoints are occurring too frequently (18 seconds apart)
+```
+
+In Pukki `max_wal_size` is tied to instance's flavor size. 
+
+This can also happen under heavy load caused by upgrade process or when manually reindexing. Occasional `HINT` about `max_wal_size` is still okay, but it means there is more than optimal amount of disk IO happening.
+
+### When attaching configuration group
+
+Changing `work_mem` parameter here as an example;
+```
+2026-06-12 14:06:19.490 UTC [1] LOG:  received SIGHUP, reloading configuration files
+2026-06-12 14:06:19.491 UTC [1] LOG:  parameter "work_mem" changed to "8MB"
+```
+
+### Error in configuration group
+
+For example for `work_mem` the correct value would be `8MB` not `8M`;
+```
+2026-06-12 14:03:18.923 UTC [1] LOG:  received SIGHUP, reloading configuration files
+2026-06-12 14:03:18.924 UTC [1] HINT:  Valid units for this parameter are "B", "kB", "MB", "GB", and "TB".
+2026-06-12 14:03:18.924 UTC [1] LOG:  configuration file "/etc/postgresql/conf.d/20-user-001-common.conf" contains errors; unaffected changes were applied
+2026-06-12 14:03:18.924 UTC [1] LOG:  invalid value for parameter "work_mem": "8M"
+```
+
+Note worthy here is that if database server has incorrect configurations during any startup then it will end in to restart loop without never successfully starting to serve connections;
+```
+PostgreSQL Database directory appears to contain a database; Skipping initialization
+
+2026-06-12 14:29:30.314 UTC [1] FATAL:  configuration file "/etc/postgresql/conf.d/20-user-001-common.conf" contains errors
+2026-06-12 14:29:30.314 UTC [1] HINT:  Valid units for this parameter are "B", "kB", "MB", "GB", and "TB".
+2026-06-12 14:29:30.314 UTC [1] LOG:  invalid value for parameter "work_mem": "8M"
+```
+
+Above error will be looped until the parameter is changed to use valid value.
+
+### Incorrect password
+
+```
+2026-02-13 15:36:07.576 UTC [80166] DETAIL:  Connection matched file "/etc/postgresql/pg_hba.conf" line 9: "host all all 0.0.0.0/0 md5"
+2026-02-13 15:36:07.576 UTC [80166] FATAL:  password authentication failed for user "user"
+```
+
+These might be someone authorized trying manually connecting to the database server or maybe it is some background job failing to connect, which effects is not directly visible. Consider these also to be possible break-in attempts.
+
+### User does not exists
+
+```
+2026-02-13 15:49:25.063 UTC [80256] DETAIL:  Role "test" does not exist.
+2026-02-13 15:49:25.063 UTC [80256] FATAL:  password authentication failed for user "test"
+	Connection matched file "/etc/postgresql/pg_hba.conf" line 9: "host all all 0.0.0.0/0 md5"
+```
+
+These might be someone authorized trying manually connecting to the database server or maybe it is some background job failing to connect, which effects is not directly visible. Consider these also to be possible break-in attempts.
+
+
+### Connection was not closed properly from the client side
+
+```
+2026-02-13 16:32:56.591 UTC [60] LOG:  could not receive data from client: Connection reset by peer
+```
+
+Usually these are improperly closed connections. There is a possibility that network connection between the application and the server has been interrupted during transaction, causing resource intesive rollback, so these cannot be completely ignored either.
+
+## Other common messages
+
+These are common messages, but not an exhaustive list and something you don't have to watch for. Examples here only exists if you want to verify that specific operation you did in Pukki finished properly and in those cases last few lines are really the interesting ones.
 
 ### Checkpoints are happening continuously on background
 
@@ -48,18 +120,19 @@ Checkpoints are targeted to happen every five minutes by default;
 2026-01-30 15:14:16.288 UTC [10] LOG:  checkpoint complete: wrote 0 buffers (0.0%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.001 s, sync=0.001 s, total=0.054 s; sync files=0, longest=0.000 s, average=0.000 s; distance=1697 kB, estimate=42878 kB; lsn=0/EA000080, redo lsn=0/EA000028
 ```
 
+Only thing insteresting here is the `sync`time, under 200 ms is good, 200 ms - 1 second is still acceptable and anything over 1 seconds is indication of performance issues. Also over 1 second `longest` value indicates hot table or index bottleneck.
+
+High `write` or `total` time is not an issue since writes are supposed to be shattered within 300 second duration.
+
 On idling database server the checkpoints can happen less frequently than every five minutes.
 
-If there is too much write load, then checkpoints will happen more requently and the special `HINT` level message will be shown;
-```
-2026-03-06 15:07:27.231 UTC [10] HINT:  Consider increasing the configuration parameter "max_wal_size".
-2026-03-06 15:07:27.231 UTC [10] LOG:  checkpoint starting: wal
-2026-03-06 15:07:27.231 UTC [10] LOG:  checkpoints are occurring too frequently (18 seconds apart)
-```
+### Database server deletion
 
-In Pukki `max_wal_size` is tied to instance's flavor size. 
+The database server is [shutdown](postgres-log.md#database-server-shutdown-messages) and user looses access to instance's logs.
 
-This can also happen under heavy load caused by upgrade process or when manually reindexing. Occasional `HINT` about `max_wal_size` is still okay, but it means there is more than optimal amount of disk IO happening.
+### Database server creation and restore
+
+Database server restore is essentially just a new database server creation from the Pukki's logging stand point. Creating a database server generates about 50 to 60 one-off log lines and it will end to same `database system is ready to accept connections` message like [startup](postgres-log.md#database-server-startup-messages) does.
 
 ### Database server shutdown messages
 
@@ -87,10 +160,6 @@ Checkpoint message can also possible during shutdown;
 2026-01-30 14:51:39.558 UTC [43] LOG:  checkpoint complete: wrote 0 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.163 s; sync files=0, longest=0.000 s, average=0.000 s; distance=0 kB, estimate=14745 kB; lsn=0/E7000168, redo lsn=0/E7000168
 ```
 
-### Database server deletion
-
-The database server is shutdown and user looses access to instance's logs.
-
 ### Database server startup messages
 
 ```
@@ -117,7 +186,7 @@ Above `FATAL` error could be also caused by Pukki trying to ping the database se
 
 ### Volume & instance resize, instance rebuild and upgrade
 
-These are from Pukki's logging point of view just a shutdown and startup. Upgrade does other actions on background but logs of these are not shown to the user.
+These are from Pukki's logging point of view just a [shutdown](postgres-log.md#database-server-shutdown-messages) and [startup](postgres-log.md#database-server-startup-messages). Upgrade does other actions on background but logs of these are not shown to the user.
 
 The database server upgrade might complain about discrepancy of default collation version and databases' actual collation version on disk;
 
@@ -131,41 +200,6 @@ The database server upgrade might complain about discrepancy of default collatio
 ```
 
 On above both PostgreSQL internal (`postgres` and `template1`) databases are shown. The upgrade will give a warning about all the databases multiple times, but corrective actions are handled automatically by Pukki.
-
-### Database server creation and restore
-
-Database server restore is essentially just a new database server creation from the Pukki's logging stand point. Creating a database server generates about 50 to 60 one-off log lines and it will end to same `database system is ready to accept connections` message like startup does.
-
-### When attaching configuration group
-
-Changing `work_mem` parameter here as an example;
-```
-2026-06-12 14:06:19.490 UTC [1] LOG:  received SIGHUP, reloading configuration files
-2026-06-12 14:06:19.491 UTC [1] LOG:  parameter "work_mem" changed to "8MB"
-```
-
-### Error in configuration group
-
-
-For example for `work_mem` the correct value would be `8MB` not `8M`;
-```
-2026-06-12 14:03:18.923 UTC [1] LOG:  received SIGHUP, reloading configuration files
-2026-06-12 14:03:18.924 UTC [1] HINT:  Valid units for this parameter are "B", "kB", "MB", "GB", and "TB".
-2026-06-12 14:03:18.924 UTC [1] LOG:  configuration file "/etc/postgresql/conf.d/20-user-001-common.conf" contains errors; unaffected changes were applied
-2026-06-12 14:03:18.924 UTC [1] LOG:  invalid value for parameter "work_mem": "8M"
-```
-
-Note worthy here is that if database server has incorrect configurations during any startup then it will end in to restart loop without never successfully starting to serve connections;
-```
-PostgreSQL Database directory appears to contain a database; Skipping initialization
-
-2026-06-12 14:29:30.314 UTC [1] FATAL:  configuration file "/etc/postgresql/conf.d/20-user-001-common.conf" contains errors
-2026-06-12 14:29:30.314 UTC [1] HINT:  Valid units for this parameter are "B", "kB", "MB", "GB", and "TB".
-2026-06-12 14:29:30.314 UTC [1] LOG:  invalid value for parameter "work_mem": "8M"
-```
-
-Above error will be looped until the parameter is changed to use valid value.
-
 
 ### Trying to create a database with non-existing encoding or/and collation
 
@@ -200,25 +234,6 @@ Just collation is incorrect;
 2026-07-30 13:40:12.169 UTC [77] STATEMENT:  CREATE DATABASE "test3" LC_COLLATE = 'foobar'
 ```
 
-### Incorrect password
-
-```
-2026-02-13 15:36:07.576 UTC [80166] DETAIL:  Connection matched file "/etc/postgresql/pg_hba.conf" line 9: "host all all 0.0.0.0/0 md5"
-2026-02-13 15:36:07.576 UTC [80166] FATAL:  password authentication failed for user "user"
-```
-
-These might be someone authorized trying manually connecting to the database server or maybe it is some background job failing to connect, which effects is not directly visible. Consider these also to be possible break-in attempts.
-
-### User does not exists
-
-```
-2026-02-13 15:49:25.063 UTC [80256] DETAIL:  Role "test" does not exist.
-2026-02-13 15:49:25.063 UTC [80256] FATAL:  password authentication failed for user "test"
-	Connection matched file "/etc/postgresql/pg_hba.conf" line 9: "host all all 0.0.0.0/0 md5"
-```
-
-These might be someone authorized trying manually connecting to the database server or maybe it is some background job failing to connect, which effects is not directly visible. Consider these also to be possible break-in attempts.
-
 ### Transaction was committed or rollbacked and there was no transaction started in the first place
 
 ```
@@ -235,11 +250,3 @@ Usually frameworks which applications are using should handle the start of trans
 ```
 
 Check the PostgreSQL manual for correct syntaxes, obviously in this example the command should been `CREATE TABLE test...`.
-
-### Connection was not closed properly from the client side
-
-```
-2026-02-13 16:32:56.591 UTC [60] LOG:  could not receive data from client: Connection reset by peer
-```
-
-Usually these are improperly closed connections. There is a possibility that network connection between the application and the server has been interrupted during transaction, causing resource intesive rollback, so these cannot be completely ignored either.
