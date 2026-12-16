@@ -19,7 +19,7 @@ research.
 Developing and testing your code locally on smaller test datasets is an
 effective way to minimize disruptions:
 
-* Faster development cycles: Local testing reduces your reliance on remote HPC
+* **Faster development cycles**: Local testing reduces your reliance on remote HPC
   availability and speeds up debugging.
 
 * Improved portability: Writing code that runs on both your local workstation
