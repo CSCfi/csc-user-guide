@@ -84,8 +84,9 @@ internet during these windows may fail or hang indefinitely.
 
 HPC maintenance is typically performed during standard office hours. We notify
 users about scheduled and urgent service breaks via email as early as possible.
-If you suddenly lose access to the login nodes, external connections have likely
-been temporarily restricted to mitigate an active security vulnerability.
+If no service break has been announced, and you suddenly lose access
+to the login nodes, external connections have likely been temporarily
+restricted to mitigate an active security vulnerability.
 
 Once login nodes are accessible again, you can check cluster availability using
 the `sinfo` command:
