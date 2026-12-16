@@ -49,7 +49,7 @@ automatically resubmits affected batch jobs to the queue by default.
   beginning, and a script that can't safely run twice may e.g. overwrite or
   duplicate its results or output files.
 
-* Dependencies: Requeued jobs retain their original Job ID, meaning job
+* **Dependencies**: Requeued jobs retain their original Job ID, meaning job
   dependency chains will generally recover automatically, though edge cases may
   occur.
 
