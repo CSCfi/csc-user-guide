@@ -6,13 +6,13 @@ These instructions are intended to help users select an appropriate Whisper mode
 
 Whisper is available in several model sizes: Tiny, Base, Small, Medium, Large-v2 and Large-v3. Some Whisper implementations may also provide Turbo, a speed-optimized variant of Large-v3. These models differ in their computational requirements, processing speed and transcription performance. In general, smaller models require fewer resources and process recordings more quickly, while larger models typically provide higher transcription accuracy. Whisper's model families differ substantially in size, ranging from Tiny (39 million parameters) to Large-v3 (approximately 1.55 billion parameters). These differences affect both resource requirements and transcription output quality.
 
-### Why should you take model size into consideration?
+??? info "Why should you take model size into consideration? (click to reveal content)"
 
-Model selection affects more than transcription accuracy alone. Different Whisper models can produce noticeably different transcripts from the same recording. Smaller models are generally more prone to recognition errors, whereas larger models tend to generate more readable and standardized output. Linguistic evaluation of Whisper transcription output has shown that larger models may also omit repetitions, hesitations, filler words and other features characteristic of spoken language. As a result, the most accurate transcript is not always the most suitable transcript for a given task.
-
-The most suitable model depends on the intended use of the transcript. A model that performs well for captioning, accessibility purposes or meeting notes may not be the best choice for linguistic research, where preserving features of spoken language may be important. Similarly, a model that provides the highest transcription quality may require substantially more computational resources than a smaller model.
-
-This guide introduces the characteristics of each Whisper model size and provides recommendations for selecting a model based on different use cases. The recommendations are based on OpenAI's Whisper documentation, previous research, and linguistic evaluation of Whisper transcription output conducted in CSC's operating environment as part of a master's thesis.
+  Model selection affects more than transcription accuracy alone. Different Whisper models can produce noticeably different transcripts from the same recording. Smaller models are generally more prone to recognition errors, whereas larger models tend to generate more readable and standardized output. Linguistic evaluation of Whisper transcription output has shown that larger models may also omit repetitions, hesitations, filler words and other features characteristic of spoken language. As a result, the most accurate transcript is not always the most suitable transcript for a given task.
+  
+  The most suitable model depends on the intended use of the transcript. A model that performs well for captioning, accessibility purposes or meeting notes may not be the best choice for linguistic research, where preserving features of spoken language may be important. Similarly, a model that provides the highest transcription quality may require substantially more computational resources than a smaller model.
+  
+  This guide introduces the characteristics of each Whisper model size and provides recommendations for selecting a model based on different use cases. The recommendations are based on OpenAI's Whisper documentation, previous research, and linguistic evaluation of Whisper transcription output conducted in CSC's operating environment as part of a master's thesis.
 
 ## Quick model comparison
 
