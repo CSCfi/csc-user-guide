@@ -26,36 +26,37 @@ Whisper is available in several model sizes: Tiny, Base, Small, Medium, Large-v2
 | Turbo | High | Moderate-high | High | Low | Large-scale transcription, automated workflows, situations where processing speed is important |
 
 ## Tiny
+??? default "(click to reveal content)"
 
-Tiny is the smallest Whisper model and has the lowest computational requirements. It is suitable for situations where processing speed is prioritized over transcription quality, such as testing workflows, processing large numbers of recordings, or creating draft transcriptions. 
+    Tiny is the smallest Whisper model and has the lowest computational requirements. It is suitable for situations where processing speed is prioritized over transcription quality, such as testing workflows, processing large numbers of recordings, or creating draft transcriptions. 
 
-### Characteristics
+    ### Characteristics
 
-- Lowest computational requirements of all Whisper models.
-- Fastest processing speed.
-- Suitable for quick testing and experimentation.
-- Produces a transcript that generally retains many features of spoken language.
-- Does not "clean" the transcription by removing repetitions etc.
+    - Lowest computational requirements of all Whisper models.
+    - Fastest processing speed.
+    - Suitable for quick testing and experimentation.
+    - Produces a transcript that generally retains many features of spoken language.
+    - Does not "clean" the transcription by removing repetitions etc.
 
-### Be aware that
+    ### Be aware that
 
-- The Tiny model produces on average more errors than the larger model sizes.
-- The Tiny model introduces hallucinations, as in words that were not present in the original recording, slightly more than larger model sizes.
-- Lexical errors are particularly common with the Tiny model. These errors occur when a word is incorrectly recognized as another word.
-- Speech that contains hesitations, unclear pronunciation, dialects, or spontaneous conversation may be transcribed inaccurately.
-- More manual review and correction may be required than with larger models.
-- Although Tiny produces more recognition-related errors, it tends to preserve repetitions, hesitations and other spoken-language features more often than the larger models.
-- Transcripts generated using Tiny may require substantial manual correction before being used for publication, captioning or detailed analysis.
+    - The Tiny model produces on average more errors than the larger model sizes.
+    - The Tiny model introduces hallucinations, as in words that were not present in the original recording, slightly more than larger model sizes.
+    - Lexical errors are particularly common with the Tiny model. These errors occur when a word is incorrectly recognized as another word.
+    - Speech that contains hesitations, unclear pronunciation, dialects, or spontaneous conversation may be transcribed inaccurately.
+    - More manual review and correction may be required than with larger models.
+    - Although Tiny produces more recognition-related errors, it tends to preserve repetitions, hesitations and other spoken-language features more often than the larger models.
+    - Transcripts generated using Tiny may require substantial manual correction before being used for publication, captioning or detailed analysis.
 
-### Possible use cases
+    ### Possible use cases
 
-Tiny works well when:
+    Tiny works well when:
 
-- You want to test Whisper before processing a larger dataset.
-- You need a quick draft transcript.
-- Processing speed is more important than transcription quality.
-- The audio does not need to be cleaned by the tool.
-- The transcript will be reviewed and corrected manually before use.
+    - You want to test Whisper before processing a larger dataset.
+    - You need a quick draft transcript.
+    - Processing speed is more important than transcription quality.
+    - The audio does not need to be cleaned by the tool.
+    - The transcript will be reviewed and corrected manually before use.
 
 ## Base
 
