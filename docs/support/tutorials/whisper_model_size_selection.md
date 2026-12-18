@@ -15,7 +15,7 @@ Whisper is available in several model sizes: Tiny, Base, Small, Medium, Large-v2
 
 ## Quick model comparison
 
-| Model | Speed | Resource requirements | Accuracy | Spoken language preservation | Best suited for |
+| Model | Speed | Resource requirements | Accuracy | Spoken language preservation | Best suited for | 
 |---------|---------|---------|---------|---------|---------|
 | Tiny | Very high | Very low | Lower side | High | Testing, tasks requiring linguistic analysis |
 | Base | High | Low | Lower side | High | Light transcription, linguistic analysis |
