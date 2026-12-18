@@ -10,7 +10,7 @@ Shortcut to instructions on choosing a Whisper model size and for choosing an op
 
 Automatic speech recognition (ASR) is a technology that converts spoken language into text. ASR can be used to create transcripts of interviews, meetings, lectures, podcasts and other recordings, making spoken content easier to analyse, search, share and reuse.
 
-One of the most widely used open-source ASR tools is Whisper, a speech recognition model developed by OpenAI. Different Whisper models and deployment environments are suitable for different use cases, depending on factors such as the size of the dataset, available computing resources, data sensitivity and the desired type of transcription output. Currently, Whisper supports 99 different languages.
+One of the most widely used open-source ASR tools is Whisper, a speech recognition model developed by OpenAI. Different Whisper models and deployment environments are suitable for different use cases, depending on factors such as the size of the dataset, available computing resources, data sensitivity and the desired type of transcription output. Currently, Whisper supports approximately 100 different languages.
 
 See below for guides on model selection and choosing an environment. 
 
