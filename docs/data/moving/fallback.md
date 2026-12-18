@@ -1,0 +1,94 @@
+# Accessing files on Roihu during maintenance breaks
+
+--8<-- "ssh-ca.md"
+
+The SFTP server `sftp.roihu.csc.fi` is a fallback for getting your data out of
+Roihu when the rest of the system is unavailable, for example during
+maintenance breaks or outages of the login nodes. It stays up when Roihu is
+otherwise down and gives **read-only** access to your files.
+
+You log in with your CSC username, SSH key and SSH certificate, in the same way
+as you log in to the Roihu login nodes.
+
+## Using sftp interactively
+
+Open an SFTP session from your local computer with:
+
+```bash
+sftp <username>@sftp.roihu.csc.fi
+```
+
+You will get an `sftp>` prompt where you can browse the files on Roihu and
+download them to your local computer. The most commonly used commands are:
+
+|Command             |Description|
+|--------------------|-----------|
+|`pwd`, `cd`, `ls`   |Show, change and list the remote directory on Roihu|
+|`lpwd`, `lcd`, `lls`|Show, change and list the local directory on your computer|
+|`get file`          |Download a file to the current local directory|
+|`get -r directory`  |Download a directory and its contents|
+|`get -a file`       |Resume an interrupted download|
+|`help`              |List all available commands|
+|`exit`              |Close the session|
+
+For example, to download the file `results.tar.gz` from the scratch directory of
+project `project_2001234` to the directory `~/data` on your local computer, run:
+
+```text
+$ sftp <username>@sftp.roihu.csc.fi
+sftp> cd /scratch/project_2001234
+sftp> ls
+results.tar.gz  run1  run2
+sftp> lcd ~/data
+sftp> get results.tar.gz
+sftp> exit
+```
+
+Commands that would change files on Roihu, such as `put`, `rm`, `mkdir` and
+`rename`, fail because the server is read-only.
+
+## Using sftp in batch mode
+
+To run `sftp` non-interactively, for example in a script, write the commands
+into a file and pass it with the `-b` option. For example, create a file
+`download.txt`:
+
+```text
+cd /scratch/project_2001234
+lcd ~/data
+get -r run1
+get results.tar.gz
+```
+
+and run:
+
+```bash
+sftp -b download.txt <username>@sftp.roihu.csc.fi
+```
+
+You can also give the commands through standard input:
+
+```bash
+sftp -b - <username>@sftp.roihu.csc.fi <<EOF
+get /scratch/project_2001234/results.tar.gz
+EOF
+```
+
+In batch mode, `sftp` stops at the first command that fails. To continue even
+if a command fails, prefix it with `-`, e.g. `-get missing_file.txt`.
+
+Batch mode cannot ask for passphrases, so your SSH key must be loaded into your
+SSH agent and your SSH certificate must be valid before you run the command.
+
+## Using scp
+
+You can also download files from `sftp.roihu.csc.fi` with `scp`. For example,
+to copy the directory `/scratch/project_2001234/run1` to the current directory
+on your local computer:
+
+```bash
+scp -r <username>@sftp.roihu.csc.fi:/scratch/project_2001234/run1 .
+```
+
+See [Copying files using scp](scp.md) for more on using `scp`. Note that only
+downloads work with `sftp.roihu.csc.fi`.
