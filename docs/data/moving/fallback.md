@@ -4,8 +4,8 @@
 
 The SFTP server `sftp.roihu.csc.fi` is a fallback for getting your data out of
 Roihu when the rest of the system is unavailable, for example during
-maintenance breaks or outages of the login nodes. It stays up when Roihu is
-otherwise down and gives **read-only** access to your files.
+maintenance breaks or outages of the login nodes.
+The access is designed to be more resilient to published security vulnerabilities and give **read-only access** to users even when the rest of Roihu is inaccessible. There is however the small possibility that there are specific vulnerabilities targeting the network, ssh or sftp which would necessitate CSC to reboot the service or make it unavailable. 
 
 You log in with your CSC username, SSH key and SSH certificate, in the same way
 as you log in to the Roihu login nodes.
