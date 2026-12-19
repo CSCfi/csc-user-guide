@@ -67,6 +67,15 @@ Please consult our documentation on:
     login nodes are randomly assigned. Please note that each user is assigned
     to a specific login node with a specific port range for CryoSPARC usage.
 
+!!! note For those who wish to use topaz software within the cryoSPARC 
+    software, the CSC-installed binary for topaz software is available at the following location:
+
+    ```bash 
+    
+     /appl/soft/manual/bio/aarch64/topaz/0.3.21-gpu/bin/topaz
+     
+     ```
+
 ## References
 
 Please consult all publications including the one mentioned below:
