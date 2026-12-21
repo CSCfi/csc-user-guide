@@ -10,6 +10,11 @@ The access is designed to be more resilient to published security vulnerabilitie
 You log in with your CSC username, SSH key and SSH certificate, in the same way
 as you log in to the Roihu login nodes.
 
+The SFTP server supports  **Read-only** access via the `sftp`, `scp` and `rclone` commands. Graphical tools like WinScp and FileZilla also work with just changing the hostname from `roihu-cpu.csc.fi` to `sftp.roihu.csc.fi` and otherwise following the [graphical file transfer instructions](graphical_transfer.md/index.html#graphical-file-transfer-tools)
+
+**Note:** `rsync` will not work with `sftp.roihu.csc.fi`. 
+
+
 ## Using sftp interactively
 
 !!! tip
@@ -92,6 +97,39 @@ on your local computer:
 ```bash
 scp -r <username>@sftp.roihu.csc.fi:/scratch/project_2001234/run1 .
 ```
-
 See [Copying files using scp](scp.md) for more on using `scp`. Note that only
 downloads work with `sftp.roihu.csc.fi`.
+
+## Using Rclone
+
+Rclone also supports sftp as a backend. Note that only downloads work with `sftp.roihu.csc.fi`.
+
+Creating an example configuration: 
+
+```bash
+rclone config create roihu_sftp sftp \
+host=sftp.roihu.csc.fi \
+user=<YOUR_ROIHU_USER> \
+port=22 \
+key_file=~/.ssh/id_rsa \
+pubkey_file=~/.ssh/id_rsa-cert.pub \
+shell_type=none
+```
+Or directly in the rclone configuration
+
+```
+[roihu_sftp]
+type = sftp
+host = sftp.roihu.csc.fi
+user = <YOUR_ROIHU_USER>
+port = 22
+key_file = ~/.ssh/id_rsa
+shell_type = none
+pubkey_file = ~/.ssh/id_rsa-cert.pub
+```
+The endpoint can then be used with `rclone <command> roihu_sftp:<path>` e.g.
+
+```
+rclone lsd roihu_sftp:/scratch/project_2001234
+```
+
