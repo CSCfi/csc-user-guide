@@ -26,7 +26,7 @@ The hook `hooks/quick_reference` captures the rendered page and adds it to every
 [Show CSC Quick Reference](#csc-quick-reference){ .md-button }
 ```
 
-The dialog shows the page's HTML on other pages as is, so use only absolute URLs in links in the quick reference.
+Link to other Docs CSC pages with ordinary relative Markdown links, such as `[FAQ](../../faq/index.md)`, never with `https://docs.csc.fi/...` URLs (the build tests reject those). The hook rewrites the relative links so that they work in the dialog on every page, and `pdf.lua` turns them into full `https://docs.csc.fi/...` URLs, shown as the link text, in the PDF.
 
 ## Building the PDF
 

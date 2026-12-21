@@ -5,9 +5,55 @@
 -- For LaTeX/PDF output this filter turns that grid into a two-column
 -- multicols environment, with a column break between the inner divs,
 -- and appends the "Updated <date>" footer.
+--
+-- Links to other Docs CSC pages are relative Markdown links in the source,
+-- such as [FAQ](../../faq/index.md). In the PDF they become absolute links
+-- to SITE_URL, and the URL itself is shown as the link text.
 
 if not FORMAT:match('latex') then
   return {}
+end
+
+local SITE_URL = 'https://docs.csc.fi/'
+
+-- The source file's directory relative to docs/, e.g.
+-- 'support/training-material/csc-quick-reference'.
+local function source_dir()
+  local input = PANDOC_STATE.input_files[1]
+  local cwd = pandoc.system.get_working_directory()
+  local path = pandoc.path.directory(pandoc.path.join({ cwd, input }))
+  path = path:gsub('\\', '/')
+  local dir = path:match('/docs/(.*)$') or (path:match('/docs$') and '')
+  if dir == nil then
+    error('pdf.lua: the source file must be under a docs/ directory')
+  end
+  return dir
+end
+
+-- Resolve a relative link to a Markdown file into a Docs CSC URL.
+local function site_url(target, dir)
+  local path, fragment = target:match('^([^#]*)(#?.*)$')
+  local segments = {}
+  for segment in dir:gmatch('[^/]+') do table.insert(segments, segment) end
+  for segment in path:gmatch('[^/]+') do
+    if segment == '..' then
+      table.remove(segments)
+    elseif segment ~= '.' then
+      table.insert(segments, segment)
+    end
+  end
+  local url = table.concat(segments, '/')
+  url = url:gsub('index%.md$', ''):gsub('%.md$', '/')
+  return SITE_URL .. url .. fragment
+end
+
+function Link(el)
+  local target = el.target
+  if target:match('^%a[%w+.-]*:') or target:match('^[/#]') or target == '' then
+    return nil
+  end
+  local url = site_url(target, source_dir())
+  return pandoc.Link({ pandoc.Str(url) }, url)
 end
 
 local function latex(tex)

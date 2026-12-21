@@ -94,9 +94,9 @@ pagestyle: empty
 - **csc-env** - check/reset Roihu environment
 - What is available: <https://research.csc.fi/>
 - How to use them:
-    - <https://docs.csc.fi/>
-    - <https://docs.csc.fi/support/FAQ/>
-    - <https://docs.csc.fi/support/tutorials/>
+    - [Docs CSC](../../../index.md)
+    - [FAQ](../../faq/index.md)
+    - [Tutorials](../../tutorials/index.md)
 
 </div>
 
