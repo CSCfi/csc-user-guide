@@ -38,7 +38,7 @@ You can use it in our fine-tuning LLMs example (see section above) with the `--4
 
 ## Using GPTQ quantization
 
-In addition to bitsandbytes, Hugging Face Transformers has also integrated [Gradient Post-Training Quantization (GPTQ)](https://huggingface.co/docs/transformers/en/quantization/gptq). 
+In addition to bitsandbytes, Hugging Face Transformers has also integrated [Post-Training Quantization for Generative Pre-trained Transformers (GPTQ)](https://huggingface.co/docs/transformers/en/quantization/gptq).
 [GPTQ](https://arxiv.org/abs/2210.17323) performs row-wise quantization of weight matrices, optimizing each row individually so that the quantized weights closely approximate the original values with minimal reconstruction error.  
 
 Unlike runtime quantization libraries such as bitsandbytes, GPTQ performs a one-time compression step using a calibration dataset, resulting in a new quantized model that can be saved and loaded without requiring the original full-precision weights. To use GPTQ quantization from transformers, create a [GPTQConfig](https://huggingface.co/docs/transformers/v4.56.2/en/main_classes/quantization#transformers.GPTQConfig) class with the number of bits to quantize to, a dataset to calibrate the weights for quantization, and a tokenizer.
@@ -86,7 +86,7 @@ Using the LLM Compressor library, you can also quantize a model with [**Activati
 
 ```python 
 from llmcompressor.entrypoints.oneshot import oneshot
-from llmcompressor.modifiers.quantization import GPTQModifier
+from llmcompressor.modifiers.awq import AWQModifier
 
 # Define AWQ recipe: 4-bit weights (W4A16_ASYM), target Linear layers, skip LM head
 recipe = [AWQModifier(targets=["Linear"], scheme="W4A16_ASYM", ignore=["lm_head"])]
