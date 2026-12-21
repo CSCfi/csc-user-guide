@@ -89,6 +89,7 @@ automatically used. You can get back to your previous environment with `tykky de
 An example of a suitable `env.yml` file would be:
 
 ```yaml
+# Illustrative example only. Versions may be outdated, so don't copy as-is.
 channels:
   - conda-forge
 dependencies:
