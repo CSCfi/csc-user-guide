@@ -78,7 +78,8 @@ EOF
 ```
 
 In batch mode, `sftp` stops at the first command that fails. To continue even
-if a command fails, prefix it with `-`, e.g. `-get missing_file.txt`.
+if a command fails, prefix it with `-`, e.g.  
+`- get missing_file.txt` .
 
 Batch mode cannot ask for passphrases, so your SSH key must be added into your
 SSH agent and your SSH certificate must be valid before you run the command.
