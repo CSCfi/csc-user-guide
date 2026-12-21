@@ -53,8 +53,7 @@ Commands that would change files on Roihu, such as `put`, `rm`, `mkdir` and
 ## Using sftp in batch mode
 
 To run `sftp` non-interactively, for example in a script, write the commands
-into a file and pass it with the `-b` option. For example, create a file
-`download.txt`:
+into a file and pass it with the `-b` option. For example, to copy the directory `run1` and file `results.tar.gz` from Roihu to the directory `data` on your local computer, create a file `download.txt` with the following content in your local directory:
 
 ```text
 cd /scratch/project_2001234
