@@ -97,7 +97,7 @@ dependencies:
   - nglview=4.0.1
 ```
 
-!!! info
+!!! info "Note"
     The `channels` field lists which channels the packages should be pulled from
     to this environment, whereas the `dependencies` field lists the actual Conda
     packages that will be installed into the environment. Note that Conda uses a
