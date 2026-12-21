@@ -13,7 +13,7 @@ as you log in to the Roihu login nodes.
 ## Using sftp interactively
 
 !!! tip
-    The `sftp` command accepts the same configuration and command line arguments as the `ssh` command for specifying where to find the keys, as explained in [Connecting instructions](/supercomputing/connecting/ssh-unix/#ssh-key-or-certificate-file-with-non-default-name-or-location).
+    The `sftp` command accepts the same configuration and command line arguments as the `ssh` command for specifying where to find the keys, as explained in [Connecting instructions](/supercomputing/connecting/ssh-unix.md/#ssh-key-or-certificate-file-with-non-default-name-or-location).
 
 Open an SFTP session from your local computer with:
 
