@@ -32,9 +32,7 @@ this is typically only done by a few large companies or big research
 projects such as [OpenEuroLLM](https://www.openeurollm.eu/) and
 [ELLIOT](https://elliot-ai.eu/).
 
-The following subsection may be relevant for pre-training:
-
-- [Quantization in LLMs](quantization.md)
+<!-- The following subsection may be relevant for pre-training: -->
 
 
 ### Fine-tuning
@@ -46,8 +44,6 @@ domains, for example medical literature.
 The following subsections may be relevant for fine-tuning:
 
 - [Fine-tuning LLMs on CSC supercomputers](fine-tuning.md)
-- [Quantization in LLMs](quantization.md)
-
 
 ### Inference
 

@@ -167,3 +167,4 @@ the examples on one and two LUMI nodes.
 [QWEN3-0P6B]: https://huggingface.co/Qwen/Qwen3-0.6B
 [QWEN3-8B]: https://huggingface.co/Qwen/Qwen3-8B
 [GSM8K]: https://huggingface.co/datasets/openai/gsm8k
+[vllm]: https://docs.vllm.ai/en/latest/
