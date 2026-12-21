@@ -76,14 +76,11 @@ internet during these windows may fail or hang indefinitely.
 * If external connections are unavoidable, implement strict connection timeouts
   and error recovery in your scripts.
 
-
 ## Data transfers during service breaks
 
-Use [sftp.roihu.csc.fi](https://docs.csc.fi/data/moving/fallback/) for
-data transfers from Roihu to a local machine. This read-only service
-can often be kept open during service breaks, even when connections to
-the regular login nodes are disabled.
-
+Use [sftp.roihu.csc.fi](../../data/moving/fallback.md) for data transfers from
+Roihu to a local machine. This read-only service can often be kept open during
+service breaks, even when connections to the regular login nodes are disabled.
 
 ## Maintenance and system status
 
