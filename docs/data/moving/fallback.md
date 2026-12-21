@@ -26,12 +26,12 @@ download them to your local computer. The most commonly used commands are:
 
 |Command             |Description|
 |--------------------|-----------|
+|`help`              |List all available commands (note that only 'read-only' options work for Roihu)|
 |`pwd`, `cd`, `ls`   |Show, change and list the remote directory on Roihu|
 |`lpwd`, `lcd`, `lls`|Show, change and list the local directory on your computer|
-|`get file`          |Download a file to the current local directory|
-|`get -r directory`  |Download a directory and its contents|
-|`get -a file`       |Resume an interrupted download|
-|`help`              |List all available commands|
+|`get <filename>`          |Download a file to the current local directory|
+|`get -r <directory>`  |Download a directory and its contents|
+|`get -a <filename>`       |Resume an interrupted download|
 |`exit`              |Close the session|
 
 For example, to download the file `results.tar.gz` from the scratch directory of
