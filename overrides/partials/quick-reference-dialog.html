@@ -1,0 +1,14 @@
+{#- CSC Quick Reference modal, filled in by hooks/quick_reference. -#}
+{% if quick_reference_html %}
+<dialog id="csc-quick-reference" class="docs-quick-reference" aria-labelledby="csc-quick-reference-title">
+  <form method="dialog" class="docs-quick-reference__close">
+    <button class="md-icon" aria-label="Close" title="Close">
+      {% include ".icons/material/close.svg" %}
+    </button>
+  </form>
+  <div class="md-typeset">
+    <h1 id="csc-quick-reference-title">CSC Quick Reference</h1>
+    {{ quick_reference_html }}
+  </div>
+</dialog>
+{% endif %}
