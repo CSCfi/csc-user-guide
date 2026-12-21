@@ -10,7 +10,7 @@ The access is designed to be more resilient to published security vulnerabilitie
 You log in with your CSC username, SSH key and SSH certificate, in the same way
 as you log in to the Roihu login nodes.
 
-The SFTP server supports  **Read-only** access via the `sftp`, `scp` and `rclone` commands. Graphical tools like WinScp and FileZilla also work with just changing the hostname from `roihu-cpu.csc.fi` to `sftp.roihu.csc.fi` and otherwise following the [graphical file transfer instructions](graphical_transfer.md/index.html#graphical-file-transfer-tools)
+The SFTP server supports  **Read-only** access via the `sftp`, `scp` and `rclone` commands. Graphical tools like WinScp and FileZilla also work with just changing the hostname from `roihu-cpu.csc.fi` to `sftp.roihu.csc.fi` and otherwise following the [graphical file transfer instructions](graphical_transfer.md#graphical-file-transfer-tools)
 
 **Note:** `rsync` will not work with `sftp.roihu.csc.fi`. 
 
