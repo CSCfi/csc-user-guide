@@ -8,3 +8,4 @@
 - [Moving data between IDA and CSC computing environment](../ida/using_ida.md)
 - [Remote disk mounts](disk_mount.md)
 - [Copying data between Allas and IDA via Roihu](copy_allas_ida.md)
+- [Accessing files on Roihu during maintenance breaks](fallback.md)

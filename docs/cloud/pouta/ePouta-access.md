@@ -4,7 +4,7 @@ Applying for **ePouta** access is not a self service process, it might require m
 
 ePouta is a IaaS cloud designed to hold and process **sensitive data**. Because of this, the design focuses on the security of the platform and the data contained in it. It requires a [MPLS](https://en.wikipedia.org/wiki/Multiprotocol_Label_Switching) VPN connection between ePouta and the local network of the user of the VM. In other words, before using ePouta it is necessary to have a [MPLS](https://en.wikipedia.org/wiki/Multiprotocol_Label_Switching) VPN configured. This network setup is a manual step that involves several teams from CSC and the institution of the user of the VMs.
 
-<center>![MPLS](../img/epouta_connection.drawio.svg)</center>
+![MPLS](../img/epouta_connection.drawio.svg)
 
 The end result will be a "virtual private data center", as the servers on the customer network, will be in the same network as the VMs in CSC.
 

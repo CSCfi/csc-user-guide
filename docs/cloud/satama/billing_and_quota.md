@@ -22,7 +22,7 @@ If 10 GiB of storage is consumed, BU consumption can be calculated using the fol
 ```
 10 * 1 = 10 Cloud BUs per hour
 ```
-A good way to estimate usage cost is the [Billing Unit calculator](https://research.csc.fi/resources/#buc) utility. For more information about Billing in CSC, visit the [Billing](../../accounts/billing.md) page.
+A good way to estimate usage cost is the [Billing Unit calculator](https://research.csc.fi/resources/billing-unit-applications/#buc) utility. For more information about Billing in CSC, visit the [Billing](../../accounts/billing.md) page.
 
 ## Quota
 
