@@ -29,9 +29,8 @@ Pre-training (what used to be called just "training") means training
 an LLM neural network model from scratch in order to predict the next
 word (or token). As the models are so large and expensive to train,
 this is typically only done by a few large companies or big research
-projects. For example [OpenEuroLLM](https://www.openeurollm.eu/) and
-[ELLIOT](https://elliot-ai.eu/) research projects have done
-pre-training on LUMI.
+projects such as [OpenEuroLLM](https://www.openeurollm.eu/) and
+[ELLIOT](https://elliot-ai.eu/).
 
 The following subsection may be relevant for pre-training:
 
@@ -66,6 +65,8 @@ use case:
   that the user has a LUMI account and an active LUMI project. We have
   plans to offer Aitta on Roihu in the future.
   
+    See also [Aitta's documentation][Aitta-docs].
+  
 - [**LLM batch processing on supercomputers,**](inference.md) Roihu or
   LUMI. By running your own LLM on a supercomputer you have more
   control over what models to use, however more technical skills are
@@ -92,9 +93,9 @@ will give the LLM the wrong context, which easily causes the LLM to
 generate irrelevant information. For efficient search one can utilize
 embedding models and fast vector search methods. See our [RAG-60K
 repository][RAG-60K] for an example of how to utilize supercomputers
-to prepare a Faiss vector store using state-of-the-art embedding
-models.
+to prepare a Faiss vector store using popular embedding models.
 
 [RAG]: https://en.wikipedia.org/wiki/Retrieval-augmented_generation
 [RAG-60K]: https://github.com/CSCfi/RAG-60K/tree/main
-[Aitta]: https://docs.lumi-supercomputer.eu/laif/inference/aitta/
+[Aitta]: https://aitta.csc.fi/public
+[Aitta-docs]: https://docs.lumi-supercomputer.eu/laif/inference/aitta/
