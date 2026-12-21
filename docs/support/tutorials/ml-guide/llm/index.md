@@ -8,42 +8,21 @@ This guide discusses how to use and train large language models (LLMs)
 on CSC's supercomputers.  
 It is part of our [Machine learning guide](index.md).
 
-The LLM guide has the following subsections:
-
-- [Quantization in LLMs](quantization.md)
-  
-- [Fine-tuning LLMs](fine-tuning.md)
+## LLM guide subsections
 
 - [LLM batch processing on supercomputers](inference.md)
+
+- [Quantization in LLMs](quantization.md)
+
+- [Fine-tuning LLMs](fine-tuning.md)
+
 
 ## LLM life-cycle
 
 ```mermaid
 flowchart LR
-    Pre-training --> Fine-tuning --> Inference
+    Pre-training --> Post-training --> Inference
 ```
-
-### Pre-training
-
-Pre-training (what used to be called just "training") means training
-an LLM neural network model from scratch in order to predict the next
-word (or token). As the models are so large and expensive to train,
-this is typically only done by a few large companies or big research
-projects such as [OpenEuroLLM](https://www.openeurollm.eu/) and
-[ELLIOT](https://elliot-ai.eu/).
-
-<!-- The following subsection may be relevant for pre-training: -->
-
-
-### Fine-tuning
-
-Fine-tuning, including instruction fine-tuning, means adapting the LLM
-to specific tasks, such as answering questions, or for specific
-domains, for example medical literature.
-
-The following subsections may be relevant for fine-tuning:
-
-- [Fine-tuning LLMs on CSC supercomputers](fine-tuning.md)
 
 ### Inference
 
@@ -69,10 +48,7 @@ use case:
   required. This approach is intended for batch processing and not for
   running an interactive chat service.
   
-The following subsections may be relevant for inference tasks:
-
-- [LLM batch processing on supercomputers](inference.md)
-- [Quantization in LLMs](quantization.md)
+An important topic in inference is [Quantization in LLMs](quantization.md).
 
 
 #### Retrieval-augmented generation (RAG)
@@ -95,3 +71,27 @@ to prepare a Faiss vector store using popular embedding models.
 [RAG-60K]: https://github.com/CSCfi/RAG-60K/tree/main
 [Aitta]: https://aitta.csc.fi/public
 [Aitta-docs]: https://docs.lumi-supercomputer.eu/laif/inference/aitta/
+
+### Post-training
+
+Fine-tuning, including instruction fine-tuning, means adapting the LLM
+to specific tasks, such as answering questions, or for specific
+domains, for example medical literature.
+
+The following subsections may be relevant for fine-tuning:
+
+- [Fine-tuning LLMs on CSC supercomputers](fine-tuning.md)
+
+
+### Pre-training
+
+Pre-training (what used to be called just "training") means training
+an LLM neural network model from scratch in order to predict the next
+word (or token). As the models are so large and expensive to train,
+this is typically only done by a few large companies or big research
+projects such as [OpenEuroLLM](https://www.openeurollm.eu/) and
+[ELLIOT](https://elliot-ai.eu/).
+
+<!-- The following subsection may be relevant for pre-training: -->
+
+
