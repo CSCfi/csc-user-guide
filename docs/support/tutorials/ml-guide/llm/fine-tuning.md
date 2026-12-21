@@ -32,17 +32,6 @@ Parallel (DDP) mode, in which each GPU has a full copy of the
 model. Only the training data is distributed across the different
 GPUs. This means that the full model must fit into a single GPU.
 
-## GPU memory
-
-For training a lot more memory is needed as not only the model, but
-also the optimizer states, gradients and activations need to be
-stored. As a *very* rough estimate, around 4-6x the model size (in GB)
-is needed for fine-tuning a model, but this depends a lot on the
-details. So for our example 30B parameter fp16 model, it might require
-60 GB x 6 = 360 GB of GPU memory for training! We'll discuss ways to
-solve this problem in the sections below. See the [Transformer Math
-101 blog post by EleutherAI for more details][transformer-math].
-
 
 ## Using PEFT and LoRA
 

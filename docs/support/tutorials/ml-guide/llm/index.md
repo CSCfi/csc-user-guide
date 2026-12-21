@@ -10,7 +10,9 @@ It is part of our [Machine learning guide](index.md).
 
 ## LLM guide subsections
 
-- [LLM batch processing on supercomputers](inference.md)
+- [LLM inference as batch processing](inference.md)
+
+- [LLMs and GPU memory](gpu-memory.md)
 
 - [Quantization in LLMs](quantization.md)
 
@@ -42,7 +44,7 @@ use case:
   
     See also [Aitta's documentation][Aitta-docs].
   
-- [**LLM batch processing on supercomputers,**](inference.md) Roihu or
+- [**LLM inference as batch processing**](inference.md) on Roihu or
   LUMI. By running your own LLM on a supercomputer you have more
   control over what models to use, however more technical skills are
   required. This approach is intended for batch processing and not for
@@ -67,11 +69,6 @@ embedding models and fast vector search methods. See our [RAG-60K
 repository][RAG-60K] for an example of how to utilize supercomputers
 to prepare a Faiss vector store using popular embedding models.
 
-[RAG]: https://en.wikipedia.org/wiki/Retrieval-augmented_generation
-[RAG-60K]: https://github.com/CSCfi/RAG-60K/tree/main
-[Aitta]: https://aitta.csc.fi/public
-[Aitta-docs]: https://docs.lumi-supercomputer.eu/laif/inference/aitta/
-
 ### Post-training
 
 Fine-tuning, including instruction fine-tuning, means adapting the LLM
@@ -92,6 +89,9 @@ this is typically only done by a few large companies or big research
 projects such as [OpenEuroLLM](https://www.openeurollm.eu/) and
 [ELLIOT](https://elliot-ai.eu/).
 
-<!-- The following subsection may be relevant for pre-training: -->
 
+[RAG]: https://en.wikipedia.org/wiki/Retrieval-augmented_generation
+[RAG-60K]: https://github.com/CSCfi/RAG-60K/tree/main
+[Aitta]: https://aitta.csc.fi/public
+[Aitta-docs]: https://docs.lumi-supercomputer.eu/laif/inference/aitta/
 
