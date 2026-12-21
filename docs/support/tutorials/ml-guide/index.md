@@ -17,7 +17,7 @@ In addition to this page, this guide contains the following subsections:
 - [**Multi-GPU and multi-node machine learning**](multi.md)
 - [**Hyperparameter search**](hyperparameter_search.md)
 - [**Managing machine learning workflows on CSC's supercomputers**](workflows.md)
-- [**Working with large language models on supercomputers**](llm.md)
+- [**Working with large language models on supercomputers**](llm/index.md)
 - [**Extend CSC-based ML containers using sandbox**](container-extend.md)
 
 ## What CSC service to use?
