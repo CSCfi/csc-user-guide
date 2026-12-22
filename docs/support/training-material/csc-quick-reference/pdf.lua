@@ -9,6 +9,10 @@
 -- Links to other Docs CSC pages are relative Markdown links in the source,
 -- such as [FAQ](../../faq/index.md). In the PDF they become absolute links
 -- to SITE_URL, and the URL itself is shown as the link text.
+--
+-- Inline code (the commands) is set on a light background box with the
+-- site's code colours, so that it stands apart from the text around it
+-- as it does on the site.
 
 if not FORMAT:match('latex') then
   return {}
@@ -54,6 +58,33 @@ function Link(el)
   end
   local url = site_url(target, source_dir())
   return pandoc.Link({ pandoc.Str(url) }, url)
+end
+
+-- Colours of inline code on the site (--md-code-fg-color and
+-- --md-code-bg-color in overrides/assets/stylesheets/extra.css).
+local HEADER = [[
+\usepackage{xcolor}
+\definecolor{qrcodefg}{HTML}{003E48}
+\definecolor{qrcodebg}{HTML}{F2F7F8}
+\newcommand{\qrcode}[1]{{\setlength{\fboxsep}{1.5pt}\colorbox{qrcodebg}{\color{qrcodefg}\vphantom{Ag|}#1}}}
+]]
+
+function Meta(meta)
+  local includes = meta['header-includes'] or pandoc.List{}
+  if pandoc.utils.type(includes) ~= 'List' then
+    includes = pandoc.List{ includes }
+  end
+  includes:insert(pandoc.MetaBlocks{ pandoc.RawBlock('latex', HEADER) })
+  meta['header-includes'] = includes
+  return meta
+end
+
+function Code(el)
+  return {
+    pandoc.RawInline('latex', '\\qrcode{'),
+    el,
+    pandoc.RawInline('latex', '}'),
+  }
 end
 
 local function latex(tex)
