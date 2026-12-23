@@ -1,3 +1,4 @@
+{{- if .Values.components.probes }}
 {{- $resourcename := include "docs-csc.probesName" . -}}
 apiVersion: batch/v1
 kind: CronJob
@@ -36,4 +37,8 @@ spec:
                       key: {{ printf "email.%s" $key }}
 {{- end }}
                 - name: OUTPUT_IN_MARKDOWN
-                  value: {{ .Values.components.probes.markdown | default true | squote }}
+                  value: {{ hasKey .Values.components.probes "markdown"
+                            | ternary .Values.components.probes.markdown true
+                            | toString
+                            | squote }}
+{{- end }}

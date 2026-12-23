@@ -1,4 +1,4 @@
-{{- if .Values.components.probes.email -}}
+{{- if .Values.components.probes | default dict | dig "email" nil -}}
 {{- $resourcename := include "docs-csc.probesConfigName" . -}}
 apiVersion: v1
 kind: ConfigMap

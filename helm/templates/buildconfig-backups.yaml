@@ -1,3 +1,4 @@
+{{- if .Values.components.backups }}
 {{- $resourcename := include "docs-csc.backupsName" . -}}
 apiVersion: build.openshift.io/v1
 kind: BuildConfig
@@ -22,3 +23,4 @@ spec:
 {{- .Values.components.backups.repo | default dict | include "docs-csc.repoOverride" | indent 8 }}
   source:
 {{ include "docs-csc.gitSource" .Values.git | indent 4 -}}
+{{- end }}

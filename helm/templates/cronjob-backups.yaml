@@ -1,3 +1,4 @@
+{{- if .Values.components.backups }}
 {{- $resourcename := include "docs-csc.backupsName" . -}}
 {{- $s3secretname := include "docs-csc.s3SecretName" . -}}
 apiVersion: batch/v1
@@ -9,7 +10,7 @@ metadata:
 {{ $resourcename | list $ | include "docs-csc.componentLabels" | indent 4 }}
 spec:
   suspend: {{ .Values.components.backups.suspend | default false }}
-  schedule: {{ .Values.components.backups.schedule | default "0 0 * * 1-5" | squote }}
+  schedule: {{ .Values.components.backups.schedule | default "0 23 * * 1-5" | squote }}
   timeZone: {{ .Values.timeZone | default "Etc/UTC" | squote }}
   concurrencyPolicy: Forbid
   jobTemplate:
@@ -40,7 +41,7 @@ spec:
                       name: {{ include "docs-csc.backupsSecretName" . }}
                       key: backups.restic.password
                 - name: AWS_DEFAULT_REGION
-                  value: {{ .Values.s3.region | required "s3.region not provided!" | squote }}
+                  value: {{ .Values.s3.region | squote }}
                 - name: AWS_ACCESS_KEY_ID
                   valueFrom:
                     secretKeyRef:
@@ -54,3 +55,4 @@ spec:
               volumeMounts:
                 - name: work
                   mountPath: /opt/app-root/src
+{{- end }}

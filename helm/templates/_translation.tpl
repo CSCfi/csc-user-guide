@@ -10,9 +10,6 @@
 Translator run mode: translate, dry-run or restore-only.
 */}}
 {{- define "translation.mode" -}}
-{{- if hasKey .Values.components.translator "restoreOnly" -}}
-{{- fail "components.translator.restoreOnly was replaced by components.translator.mode (translate, dry-run or restore-only)" -}}
-{{- end -}}
 {{- .Values.components.translator.mode | default "translate" -}}
 {{- end -}}
 
@@ -204,7 +201,6 @@ requiredDuringSchedulingIgnoredDuringExecution:
 {{- define "translation.jobTemplate" -}}
 {{- $ := index . 0 -}}
 {{- $args := index . 1 -}}
-{{- $translatorrestic := $.Values.components.translator.restic | default dict -}}
 metadata:
   labels:
 {{ include "docs-csc.labels" $ | indent 4 }}
@@ -219,9 +215,9 @@ spec:
         "languageName" $args.language.name
         "mode" $args.mode
         "configBranchOverride" ($.Values.components.translator.configBranchOverride | default nil)
-        "resticRepository" ($translatorrestic.repository | required "translator.restic.repository not provided!")
-        "resticHost" ($translatorrestic.host | required "translator.restic.host not provided!")
-        "s3Region" ($.Values.s3.region | required "s3.region not provided!")
+        "resticRepository" $.Values.components.translator.restic.repository
+        "resticHost" $.Values.components.translator.restic.host
+        "s3Region" $.Values.s3.region
    | list $
    | include "translation.translatorContainer" | indent 4 }}
   containers:

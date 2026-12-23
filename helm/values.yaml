@@ -154,8 +154,8 @@ components:
     # Size of the volume holding the built translated sites and the
     # translation cache. Translations are cached there until they're saved
     # into a restic snapshot, for continuing an errored translation without
-    # having to start over. Defaults to 2Gi if not set:
-    storageCapacity: null
+    # having to start over:
+    storageCapacity: 2Gi
 
   alternate:
     # Git repo where non-Markdown files are cloned from for translated builds.
@@ -176,6 +176,7 @@ components:
     # Defaults to 1 if not set:
     replicaCount: 1
 
+  # Optional. Set to null to leave out the backups component:
   backups:
     # Git repo to be backed up to a restic repository according to backup.schedule:
     # (defaults are defined in /backups/Containerfile.backups):
@@ -198,6 +199,7 @@ components:
       # Secret:
       password: null
 
+  # Optional. Set to null to leave out the probes component:
   probes:
     git:
       uri: https://github.com/CSCfi/broken-link-s2i.git

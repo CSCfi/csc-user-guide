@@ -9,8 +9,8 @@ metadata:
 {{ $resourcename | list $ | include "docs-csc.componentLabels" | indent 4 }}
 spec:
   acme:
-    email: {{ .Values.site.acme.email | required "ACME email not provided!" }}
-    server: {{ .Values.site.acme.server | required "ACME server not provided!" }}
+    email: {{ .Values.site.acme.email | required "site.acme.email not provided!" }}
+    server: {{ .Values.site.acme.server | required "site.acme.server not provided!" }}
     externalAccountBinding:
       keyID: {{ .Values.site.acme.eab.kid | required "site.acme.eab.kid not provided!" }}
       keySecretRef:

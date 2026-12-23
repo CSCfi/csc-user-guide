@@ -1,10 +1,15 @@
-{{- range $resourcename := list (include "docs-csc.origBuilderName" .)
-                                (include "docs-csc.origName" .)
-                                (include "translation.translatorName" .)
-                                (include "docs-csc.altBuilderName" .)
-                                (include "docs-csc.altName" .)
-                                (include "docs-csc.backupsName" . )
-                                (include "docs-csc.probesContainerName" .) }}
+{{- $resourcenames := list (include "docs-csc.origBuilderName" .)
+                           (include "docs-csc.origName" .)
+                           (include "translation.translatorName" .)
+                           (include "docs-csc.altBuilderName" .)
+                           (include "docs-csc.altName" .) -}}
+{{- if .Values.components.backups -}}
+{{- $resourcenames = include "docs-csc.backupsName" . | append $resourcenames -}}
+{{- end -}}
+{{- if .Values.components.probes -}}
+{{- $resourcenames = include "docs-csc.probesContainerName" . | append $resourcenames -}}
+{{- end -}}
+{{- range $resourcename := $resourcenames }}
 ---
 apiVersion: image.openshift.io/v1
 kind: ImageStream

@@ -102,6 +102,9 @@
         },
         "matomoSiteId": {
           "$ref": "#/$defs/matomoSiteId"
+        },
+        "suspend": {
+          "$ref": "#/$defs/cronSuspend"
         }
       },
       "required": [
@@ -216,6 +219,32 @@
                 "string",
                 "null"
               ]
+            },
+            "email": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "email"
+            },
+            "server": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uri"
+            },
+            "certificate": {
+              "description": "Passed to the Certificate spec as is.",
+              "type": "object",
+              "properties": {
+                "duration": {
+                  "type": "string"
+                },
+                "renewBefore": {
+                  "type": "string"
+                }
+              }
             },
             "eab": {
               "description": "ACME account External Account Binding.",
@@ -351,19 +380,21 @@
         },
         "schedule": {
           "$ref": "#/$defs/cronSchedule",
-          "default": "0 22 * * 1-5"
+          "default": "0 23 * * 1-5"
         },
         "restic": {
           "$ref": "#/$defs/resticConfig"
         }
       },
       "required": [
-        "schedule",
         "restic"
       ]
     },
     "probesConfig": {
-      "type": "object",
+      "type": [
+        "object",
+        "null"
+      ],
       "properties": {
         "git": {
           "$ref": "#/$defs/gitSource"
@@ -478,7 +509,8 @@
       },
       "required": [
         "original",
-        "translator"
+        "translator",
+        "alternate"
       ]
     }
   },
