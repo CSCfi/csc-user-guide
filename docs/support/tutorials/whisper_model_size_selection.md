@@ -15,15 +15,15 @@ Whisper is available in several model sizes: Tiny, Base, Small, Medium, Large-v2
 
 ## Quick model comparison
 
-| Model | Speed | Resource requirements | Accuracy | Spoken language preservation | Best suited for | 
-|---------|---------|---------|---------|---------|---------|
-| Tiny | Very high | Very low | Lower side | High | Testing, tasks requiring linguistic analysis |
-| Base | High | Low | Lower side | High | Light transcription, linguistic analysis |
-| Small | Moderate | Low–Moderate | Medium | High | General-purpose transcription, exploratory research |
-| Medium | Moderate | Moderate | Medium | Moderate | Tasks requiring balancing accuracy and preservation of spoken-language features |
-| Large-v2 | Lower | High | High | Moderate to low | Captions, accessibility materials, publication-ready transcripts, reducing post-editing |
-| Large-v3 | Lower | Very high | Highest | Low | Highly readable transcripts, captions, meeting minutes, accessibility materials, public-facing transcripts |
-| Turbo | High | Moderate-high | High | Low | Large-scale transcription, automated workflows, situations where processing speed is important |
+| Model | Speed | Resource requirements | Accuracy | Spoken language preservation | Best suited for | Suitable environment/s |
+|---------|---------|---------|---------|---------|---------|---------|
+| Tiny | Very high | Very low | Lower side | High | Testing, tasks requiring linguistic analysis |SD Desktop, LUMI, local installation, Hugging Face. |
+| Base | High | Low | Lower side | High | Light transcription, linguistic analysis | SD Desktop, LUMI, local installation, Hugging Face. |
+| Small | Moderate | Low–Moderate | Medium | High | General-purpose transcription, exploratory research | SD Desktop, LUMI, local installation, Hugging Face. |
+| Medium | Moderate | Moderate | Medium | Moderate | Tasks requiring balancing accuracy and preservation of spoken-language features | SD Desktop, LUMI, local installation, Hugging Face. |
+| Large-v2 | Lower | High | High | Moderate to low | Captions, accessibility materials, publication-ready transcripts, reducing post-editing | SD Desktop, LUMI, local installation, Hugging Face. |
+| Large-v3 | Lower | Very high | Highest | Low | Highly readable transcripts, captions, meeting minutes, accessibility materials, public-facing transcripts | Aitta, SD Desktop, LUMI, local installation, Hugging Face. |
+| Turbo | High | Moderate-high | High | Low | Large-scale transcription, automated workflows, situations where processing speed is important | SD Desktop, LUMI, local installation, Hugging Face. |
 
 ## Tiny
 
