@@ -1,9 +1,9 @@
-{{- define "networking.redundantHost" -}}
+{{- define "networking.rahtiappHost" -}}
 {{- printf "%s.rahtiapp.fi" (include "docs-csc.name" .) }}
 {{- end -}}
 
 {{- define "networking.siteHost" -}}
-{{- .Values.site.host | default (include "networking.redundantHost" .) }}
+{{- .Values.site.host | default (include "networking.rahtiappHost" .) }}
 {{- end -}}
 
 {{- define "networking.sitePath" -}}

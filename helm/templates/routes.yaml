@@ -24,7 +24,7 @@ metadata:
     | include "networking.ipAllowlistAnnotation"
     | indent 4 }}
 spec:
-  host: {{ include "networking.redundantHost" $ }}
+  host: {{ include "networking.rahtiappHost" $ }}
   path: {{ printf "/%s" $lang.code }}
   to:
     kind: Service
