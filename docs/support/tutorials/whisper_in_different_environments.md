@@ -99,9 +99,9 @@ Many Whisper implementations on Hugging Face can be used directly from a web bro
 
 ![Screenshot: the Hugging Face top menu with "Spaces" circled.](/docs/img/hugging_face_spaces.png 'Screenshot: the Hugging Face top menu with "Spaces" circled.')
 
-4. Then, search "Whisper" from the search bar "filter by name". Alternatively, search for a particular model in addition to Whisper, e.g. by typing "Whisper large-v2".
+3. Then, search "Whisper" from the search bar "filter by name". Alternatively, search for a particular model in addition to Whisper, e.g. by typing "Whisper large-v2".
    - See HERE for instructions on how to choose a model size.
-5. Several Whisper applications are available. Choose one that: is marked as *Running* and allows you to upload audio files.
+4. Several Whisper applications are available. Choose one that: is marked as *Running* and allows you to upload audio files.
 
 For example, [Whisper Web](https://huggingface.co/spaces/Xenova/whisper-web) and [Whisper Timestamped](https://huggingface.co/spaces/Xenova/whisper-word-level-timestamps) are currently available, working spaces for audio files. 
 
