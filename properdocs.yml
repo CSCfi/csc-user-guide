@@ -111,6 +111,7 @@ hooks:
   - hooks/whats-new.py
   - hooks/glossary.py
   - hooks/breadcrumbs.py
+  - hooks/quick_reference.py
 
 watch:
   - hooks
@@ -294,6 +295,7 @@ plugins:
       # files moved to Allas:
       # (note the '<filename>.<original extension>.md' hack, as these are not Markdown files)
       "data/sensitive-data/federated-ega-pricing.pdf.md": "https://a3s.fi/docs-files/sensitive-data/PDF_instructions/federated-ega-pricing.pdf"
+      "img/csc-quick-reference/csc-quick-reference.pdf.md": "https://a3s.fi/docs-files/training-material/csc-quick-reference.pdf"
       # for URL consistency:
       "sensitive-data.md": "data/sensitive-data/index.md"
       "applications.md": "apps/index.md"
@@ -502,6 +504,7 @@ not_in_nav: |
   # Training material
   /support/training-material/geocomputing-learning-materials.md
   /support/training-material/geocomputing-seminars.md
+  /support/training-material/csc-quick-reference/index.md
 
   # What's new
   /support/wn/apps-new.md
@@ -526,7 +529,6 @@ not_in_nav: |
 
   # Misc
   /ref.md
-  /img/csc-quick-reference/README.md
   /support/index.md
   /support/accessibility.md
   /support/glossary.md
@@ -537,4 +539,5 @@ not_in_nav: |
 # /ref.md is visible in preview and staging builds:
 exclude_docs: |
   /ref.md
+  /support/training-material/csc-quick-reference/README.md
   **/NAV.md

@@ -5,7 +5,7 @@
 * [Getting started with supercomputing at CSC](hpc-quick.md)
 * [Getting started with Quantum computers](../../quantum-computing/index.md)
 * [Managing data on supercomputer scratch disks](clean-up-data.md)
-* [CSC Quick reference (pdf)](../../img/csc-quick-reference/csc-quick-reference.pdf)
+* [CSC Quick reference (pdf) :material-open-in-new:](https://a3s.fi/docs-files/training-material/csc-quick-reference.pdf){ target=_blank }
 * [Linux basics for CSC](env-guide/index.md)
 * [Interactive and batch job hands-on in Roihu](cmdline-handson.md)
 * [Using csc-env command](using_csc_env.md)

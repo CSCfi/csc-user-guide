@@ -453,3 +453,75 @@
     }
   }
 }
+
+/* CSC Quick Reference modal (overrides/partials/quick-reference-dialog.html) */
+.docs-quick-reference {
+  width: min(60rem, 90vw);
+  max-height: 90vh;
+  padding: 0 1.5rem 1rem;
+  overflow: auto;
+  border: none;
+  border-radius: 0.2rem;
+  color: var(--md-default-fg-color);
+  background-color: var(--md-default-bg-color);
+  box-shadow: var(--md-shadow-z3);
+}
+
+.docs-quick-reference::backdrop {
+  background-color: rgb(0 0 0 / 0.5);
+}
+
+.docs-quick-reference__close {
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 0.5rem;
+}
+
+.docs-quick-reference__close button {
+  cursor: pointer;
+  color: var(--md-default-fg-color--light);
+}
+
+.docs-quick-reference__close button:hover,
+.docs-quick-reference__close button:focus-visible {
+  color: var(--md-accent-fg-color);
+}
+
+.docs-quick-reference .md-typeset h1 {
+  margin-top: 0;
+}
+
+/* Compact button below the primary navigation (overrides/partials/nav.html).
+   Based on the site's .md-button, but smaller to fit the sidebar, and
+   outlined so that it does not look like the active navigation item. */
+.docs-quick-reference-button {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 1rem 0.6rem 0.6rem;
+  padding: 0.4em 1em;
+  border: 2px solid currentcolor;
+  border-radius: var(--docs-border-radius);
+  color: var(--md-primary-fg-color);
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 125ms, background-color 125ms, opacity 125ms;
+}
+
+.docs-quick-reference-button:hover,
+.docs-quick-reference-button:focus {
+  color: var(--md-primary-fg-color);
+  opacity: 0.8;
+}
+
+.docs-quick-reference-button svg {
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  fill: currentcolor;
+}

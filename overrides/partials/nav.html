@@ -1,0 +1,12 @@
+{#-
+  Primary navigation with the CSC Quick Reference button below it.
+  'theme/' is the theme's own template directory, made available by
+  hooks/quick_reference.
+-#}
+{% include "theme/partials/nav.html" %}
+{% if quick_reference_html %}
+<a href="#csc-quick-reference" class="docs-quick-reference-button">
+  {% include ".icons/material/console.svg" %}
+  <span>CSC Quick Reference</span>
+</a>
+{% endif %}

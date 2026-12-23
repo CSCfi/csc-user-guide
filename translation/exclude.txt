@@ -10,4 +10,4 @@ support/archives/pouta-users.md
 support/archives/rahti-users.md
 support/archives/sd-desktop-users.md
 support/archives/compute-server-announcements.md
-img/csc-quick-reference/README.md
+support/training-material/csc-quick-reference/README.md
