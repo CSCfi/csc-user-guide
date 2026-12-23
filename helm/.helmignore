@@ -1,0 +1,2 @@
+# Keep values files with secrets out of the chart (and the release record)
+values-*.yaml

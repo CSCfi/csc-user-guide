@@ -1,5 +1,2 @@
-/os.yaml
-/s3.yaml
-/eab.yaml
-/translator.yaml
-/backups.yaml
+# Values files with secrets
+/values-*.yaml

@@ -9,21 +9,10 @@ metadata:
 {{ $resourcename | list $ | include "docs-csc.componentLabels" | indent 4 }}
 spec:
   acme:
-{{- if .Values.site.acme.useResourceLookup | default false }}
-{{ lookup "cert-manager.io/v1"
-          "Issuer"
-          .Release.Namespace
-          $resourcename
-   | dig "spec" "acme" ""
-   | required "Issuer lookup failed!"
-   | toYamlPretty
-   | indent 4 }}
-{{- else }}
     email: {{ .Values.site.acme.email | required "ACME email not provided!" }}
     server: {{ .Values.site.acme.server | required "ACME server not provided!" }}
     externalAccountBinding:
-      keyID: {{ (include "networking.acmeFile" . | fromYaml).kid
-                | required "ACME kid not provided!" }}
+      keyID: {{ .Values.site.acme.eab.kid | required "site.acme.eab.kid not provided!" }}
       keySecretRef:
         name: {{ include "networking.acmeEabSecretName" . }}
         key: hmac
@@ -33,5 +22,4 @@ spec:
     - http01:
         ingress:
           ingressClassName: openshift-default
-{{- end }}
 {{- end }}

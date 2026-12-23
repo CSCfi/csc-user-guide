@@ -17,12 +17,7 @@ metadata:
 {{ include "docs-csc.labels" $ | indent 4 }}
 {{ $resourcename | list $ | include "docs-csc.componentLabels" | indent 4 }}
   annotations:
-{{- list $
-         "route.openshift.io/v1"
-         "Route"
-         $resourcename
-    | include "networking.ipAllowlistAnnotation"
-    | indent 4 }}
+{{- include "networking.ipAllowlistAnnotation" $ | indent 4 }}
 spec:
   host: {{ include "networking.rahtiappHost" $ }}
   path: {{ printf "/%s" $lang.code }}

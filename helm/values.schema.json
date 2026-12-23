@@ -56,14 +56,6 @@
       "minimum": 1,
       "default": 1
     },
-    "enableLookupFlag": {
-      "description": "Attempt to lookup existing resources on the cluster.",
-      "type": [
-        "boolean",
-        "null"
-      ],
-      "default": false
-    },
     "cronSuspend": {
       "type": "boolean",
       "default": false
@@ -130,39 +122,24 @@
         "region": {
           "type": "string"
         },
-        "secretsFile": {
+        "accessKeyId": {
+          "description": "Secret.",
           "type": [
             "string",
             "null"
           ]
         },
-        "useResourceLookup": {
-          "$ref": "#/$defs/enableLookupFlag"
+        "secretAccessKey": {
+          "description": "Secret.",
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "required": [
         "region"
-      ],
-      "if": {
-        "properties": {
-          "useResourceLookup": {
-            "const": false
-          }
-        },
-        "required": [
-          "useResourceLookup"
-        ]
-      },
-      "then": {
-        "required": [
-          "secretsFile"
-        ],
-        "properties": {
-          "secretsFile": {
-            "type": "string"
-          }
-        }
-      }
+      ]
     },
     "resticConfig": {
       "type": "object",
@@ -172,6 +149,13 @@
         },
         "host": {
           "type": "string"
+        },
+        "password": {
+          "description": "Secret.",
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "required": [
@@ -217,9 +201,6 @@
             "null"
           ]
         },
-        "useAllowlistLookup": {
-          "$ref": "#/$defs/enableLookupFlag"
-        },
         "ipAllowlist": {
           "type": "array",
           "items": {
@@ -230,50 +211,31 @@
         "acme": {
           "type": "object",
           "properties": {
-            "useResourceLookup": {
-              "$ref": "#/$defs/enableLookupFlag"
-            },
             "issuerName": {
               "type": [
                 "string",
                 "null"
               ]
             },
-            "secretsFile": {
-              "description": "YAML file with ACME EAB details.",
-              "type": [
-                "string",
-                "null"
-              ]
-            },
-            "if": {
+            "eab": {
+              "description": "ACME account External Account Binding.",
+              "type": "object",
               "properties": {
-                "useResourceLookup": {
-                  "const": false
-                }
-              },
-              "required": [
-                "useResourceLookup"
-              ]
-            },
-            "then": {
-              "required": [
-                "secretsFile",
-                "issuerName"
-              ],
-              "properties": {
-                "acmeFile": {
-                  "type": "string"
+                "kid": {
+                  "description": "Secret.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
                 },
-                "issuerName": {
-                  "type": "string"
+                "hmac": {
+                  "description": "Secret.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
                 }
               }
-            },
-            "else": {
-              "required": [
-                "issuerName"
-              ]
             }
           }
         }
@@ -301,15 +263,6 @@
         },
         "configBranchOverride": {
           "$ref": "#/$defs/configBranch"
-        },
-        "useResourceLookup": {
-          "$ref": "#/$defs/enableLookupFlag"
-        },
-        "secretsFile": {
-          "type": [
-            "string",
-            "null"
-          ]
         },
         "force": {
           "type": [
@@ -352,35 +305,23 @@
           ],
           "default": "2Gi"
         },
-        "if": {
+        "openAi": {
+          "type": "object",
           "properties": {
-            "useResourceLookup": {
-              "const": false
-            }
-          },
-          "required": [
-            "useResourceLookup"
-          ]
-        },
-        "then": {
-          "required": [
-            "secretsFile",
-            "languages",
-            "restic"
-          ],
-          "properties": {
-            "secretsFile": {
-              "type": "string"
+            "apiKey": {
+              "description": "Secret. Only needed if mode is translate.",
+              "type": [
+                "string",
+                "null"
+              ]
             }
           }
-        },
-        "else": {
-          "required": [
-            "languages",
-            "restic"
-          ]
         }
-      }
+      },
+      "required": [
+        "languages",
+        "restic"
+      ]
     },
     "alternateConfig": {
       "type": "object",
@@ -414,45 +355,12 @@
         },
         "restic": {
           "$ref": "#/$defs/resticConfig"
-        },
-        "useResourceLookup": {
-          "$ref": "#/$defs/enableLookupFlag"
-        },
-        "secretsFile": {
-          "type": [
-            "string",
-            "null"
-          ]
         }
       },
-      "if": {
-        "properties": {
-          "useResourceLookup": {
-            "const": false
-          }
-        },
-        "required": [
-          "useResourceLookup"
-        ]
-      },
-      "then": {
-        "required": [
-          "secretsFile",
-          "schedule",
-          "restic"
-        ],
-        "properties": {
-          "secretsFile": {
-            "type": "string"
-          }
-        }
-      },
-      "else": {
-        "required": [
-          "schedule",
-          "restic"
-        ]
-      }
+      "required": [
+        "schedule",
+        "restic"
+      ]
     },
     "probesConfig": {
       "type": "object",

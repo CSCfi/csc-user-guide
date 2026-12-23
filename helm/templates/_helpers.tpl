@@ -166,12 +166,15 @@ Expects a dict of type {
 }}
 {{- end -}}
 
-{{- define "docs-csc.requireKeysEnc" -}}
-{{- $data := first . -}}
-{{- range $key := rest . }}
-{{ $key | get $data
-        | required (printf "%s not provided!" $key)
-        | b64enc
-        | printf "%s: %s" $key }}
-{{- end }}
+{{/*
+Render one Secret data entry from a value: list <Secret key> <value path> <value>.
+*/}}
+{{- define "docs-csc.secretEntry" -}}
+{{- $key := index . 0 -}}
+{{- $valuepath := index . 1 -}}
+{{- $value := index . 2 -}}
+{{- $value | required (printf "%s not provided!" $valuepath)
+           | toString
+           | b64enc
+           | printf "%s: %s" $key }}
 {{- end -}}

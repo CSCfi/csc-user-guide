@@ -28,20 +28,19 @@ restic:
 
 localRegistry: image-registry.openshift-image-registry.svc:5000
 
+# Secrets default to null here. Set them in a values file that is not
+# committed, e.g. values-production.yaml (see .gitignore), and pass it with
+#   helm upgrade --install <release> . -f values-production.yaml
+# Later upgrades can reuse them with --reset-then-reuse-values.
+
 # Allas S3 credentials for the restic repositories. Create them with
 # 'openstack ec2 credentials create' and use the 'access' and 'secret' fields:
 s3:
   region: regionOne
 
-  # S3 credentials secrets file. Format is
-  #   s3.accessKeyId: <access>
-  #   s3.secretAccessKey: <secret>
-  #
-  # Has no effect if useResourceLookup is set. Keys are case-sensitive:
-  secretsFile: s3.yaml
-
-  # Attempt to lookup existing S3 Secret in the namespace.
-  useResourceLookup: false
+  # Secrets:
+  accessKeyId: null
+  secretAccessKey: null
 
 site:
   # The server hostname. Alternate languages will be available
@@ -54,36 +53,27 @@ site:
   # - 127.0.0.1
   # - 192.167.0.0/16
   #
-  # Allow any if empty. Has no effect if useAllowlistLookup is true.
-  # Keys are case-sensitive:
+  # Allow any if empty:
   ipAllowlist: []
 
-  # Attempt to lookup ipAllowlist from Ingress(es) on cluster.
-  useAllowlistLookup: false
-
   acme:
-    # Required if a custom certificate is needed, i.e. site.host
-    # is set and does not end in '.rahtiapp.fi':
-    issuerName: null
+    # The ACME settings below are required if a custom certificate is
+    # needed, i.e. site.host is set and does not end in '.rahtiapp.fi'.
+    # Used in the names of the Issuer and its Secrets, e.g.
+    # <chart name>-acme-<issuerName>:
+    issuerName: harica
 
-    # Replace email and server with actual values unless using useResourceLookup:
-    email: recipient@example.org
-    server: https://acme.api.example.org
+    # The ACME account email and the ACME server directory URL:
+    email: null
+    server: null
     certificate:
       duration: 2160h
       renewBefore: 720h
 
-    # ACME EAB secrets file. Format is
-    #   kid: <ACME account EAB key ID>
-    #   hmac: <ACME account EAB HMAC key>
-    #
-    # Has no effect if site.host is not set or ends in '.rahtiapp.fi',
-    # or if useResourceLookup is true. Keys are case-sensitive:
-    secretsFile: eab.yaml
-
-    # Attempt to lookup existing ACME resources in the namespace.
-    # Requires issuerName to be defined:
-    useResourceLookup: false
+    # ACME account External Account Binding secrets:
+    eab:
+      kid: null
+      hmac: null
 
 components:
   original:
@@ -124,15 +114,9 @@ components:
     # Use with '--set-file components.translator.force=force_this.yaml'
     force: null
 
-    # Translator secrets. Format is
-    #   translator.openAi.apiKey: <string> (only needed if translator.mode is translate)
-    #   translator.restic.password: <string>
-    #
-    # Has no effect if useResourceLookup is true. Keys are case-sensitive:
-    secretsFile: translator.yaml
-
-    # Attempt to lookup existing translator Secret in the namespace.
-    useResourceLookup: false
+    # Secret. Only needed if mode is translate:
+    openAi:
+      apiKey: null
 
     languages:
       - code: fi
@@ -152,7 +136,7 @@ components:
     #                 notice instead of translations, without writing to the
     #                 translation cache or to restic
     #   restore-only  only restore the latest restic snapshot
-    # translator.openAi.apiKey is only needed in secretsFile for translate.
+    # openAi.apiKey is only needed for translate.
     # Defaults to translate:
     mode: translate
 
@@ -164,6 +148,8 @@ components:
       repository: s3:https://a3s.fi/docs-restic/translations
       # This is not the server hostname. Only used as the hostname in restic snapshots:
       host: docs.csc.fi
+      # Secret:
+      password: null
 
     # Size of the volume holding the built translated sites and the
     # translation cache. Translations are cached there until they're saved
@@ -209,15 +195,8 @@ components:
       repository: s3:https://a3s.fi/docs-restic/backups
       # This is not the server hostname. Only used as the hostname in restic snapshots:
       host: docs.csc.fi
-
-    # Backups secrets. Format is
-    #   backups.restic.password: <string>
-    #
-    # Has no effect if useResourceLookup is true. Keys are case-sensitive:
-    secretsFile: backups.yaml
-
-    # Attempt to lookup existing backups Secret in the namespace.
-    useResourceLookup: false
+      # Secret:
+      password: null
 
   probes:
     git:
@@ -233,14 +212,11 @@ components:
 
     siteUrlOverride: null
 
-    # Email report not sent if these are not set. Has no effect is useResourceLookup is true.
-    email:
-      sender: sender@example.org
-      recipient: recipient@example.org
-      smtp: smtp.example.org
-
-    # Attempt to lookup existing probes ConfigMap in the namespace.
-    useResourceLookup: false
+    # The email report is only sent if this is set. Format is
+    #   sender: <email address>
+    #   recipient: <email address>
+    #   smtp: <SMTP server hostname>
+    email: null
 
     # Send email report in Markdown format:
     markdown: true
