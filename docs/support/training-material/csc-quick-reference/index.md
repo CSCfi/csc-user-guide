@@ -84,14 +84,14 @@ pagestyle: empty
 
 - **roihu-cpu.csc.fi**
 - **roihu-gpu.csc.fi**
-- **sftp.roihu.csc.fi***
+- **sftp.roihu.csc.fi**
 - **lumi.csc.fi**
 - **Roihu Web Interface**: [www.roihu.csc.fi](https://www.roihu.csc.fi/)
 - **LUMI Web Interface**: [www.lumi.csc.fi](https://www.lumi.csc.fi/)
 
 ## Help + CSC specific
 
-- ServiceDesk: [servicedesk@csc.fi](mailto:servicedesk@csc.fi)
+- CSC Service Desk: [servicedesk@csc.fi](mailto:servicedesk@csc.fi)
 - Accounts, projects, forgotten password: <https://my.csc.fi/>, on
   commandline also `csc-projects` and `csc-workspaces`
 - `csc-env`: check/reset Roihu environment
