@@ -28,18 +28,19 @@ restic:
 
 localRegistry: image-registry.openshift-image-registry.svc:5000
 
-# OpenStack Authentication
-os:
-  authUrl: https://pouta.csc.fi:5001/v3
+# Allas S3 credentials for the restic repositories. Create them with
+# 'openstack ec2 credentials create' and use the 'access' and 'secret' fields:
+s3:
+  region: regionOne
 
-  # OS Application Credential secrets file. Format is
-  #   os.applicationCredential.id: <OS Application Credential ID>
-  #   os.applicationCredential.secret: <OS Application Credential Secret>
+  # S3 credentials secrets file. Format is
+  #   s3.accessKeyId: <access>
+  #   s3.secretAccessKey: <secret>
   #
   # Has no effect if useResourceLookup is set. Keys are case-sensitive:
-  secretsFile: os.yaml
+  secretsFile: s3.yaml
 
-  # Attempt to lookup existing OpenStack Secret in the namespace.
+  # Attempt to lookup existing S3 Secret in the namespace.
   useResourceLookup: false
 
 site:
@@ -160,7 +161,7 @@ components:
     schedule: 0 0 * * 1-5
 
     restic:
-      repository: swift:docs-restic:/translations
+      repository: s3:https://a3s.fi/docs-restic/translations
       # This is not the server hostname. Only used as the hostname in restic snapshots:
       host: docs.csc.fi
 
@@ -205,7 +206,7 @@ components:
     schedule: 0 23 * * 1-5
 
     restic:
-      repository: swift:docs-restic:/backups
+      repository: s3:https://a3s.fi/docs-restic/backups
       # This is not the server hostname. Only used as the hostname in restic snapshots:
       host: docs.csc.fi
 

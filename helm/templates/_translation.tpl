@@ -111,7 +111,7 @@ requiredDuringSchedulingIgnoredDuringExecution:
 {{- $ := index . 0 -}}
 {{- $args := index . 1 -}}
 {{- $translatorsecretname := include "translation.translatorSecretName" $ -}}
-{{- $ossecretname := include "docs-csc.osAppCredSecretName" $ -}}
+{{- $s3secretname := include "docs-csc.s3SecretName" $ -}}
 - name: {{ $args.languageCode | printf "%s-%s" (include "translation.translatorName" $) }}
   image: {{ include "translation.translatorName" $ | list $ | include "docs-csc.fullImageName" | squote }}
   imagePullPolicy: Always
@@ -139,18 +139,18 @@ requiredDuringSchedulingIgnoredDuringExecution:
         secretKeyRef:
           name: {{ $translatorsecretname }}
           key: translator.restic.password
-    - name: OS_AUTH_URL
-      value: {{ $args.osAuthUrl | squote }}
-    - name: OS_APPLICATION_CREDENTIAL_ID
+    - name: AWS_DEFAULT_REGION
+      value: {{ $args.s3Region | squote }}
+    - name: AWS_ACCESS_KEY_ID
       valueFrom:
         secretKeyRef:
-          name: {{ $ossecretname }}
-          key: os.applicationCredential.id
-    - name: OS_APPLICATION_CREDENTIAL_SECRET
+          name: {{ $s3secretname }}
+          key: s3.accessKeyId
+    - name: AWS_SECRET_ACCESS_KEY
       valueFrom:
         secretKeyRef:
-          name: {{ $ossecretname }}
-          key: os.applicationCredential.secret
+          name: {{ $s3secretname }}
+          key: s3.secretAccessKey
 {{- if eq $args.mode "translate" }}
     - name: OPENAI_API_KEY
       valueFrom:
@@ -221,7 +221,7 @@ spec:
         "configBranchOverride" ($.Values.components.translator.configBranchOverride | default nil)
         "resticRepository" ($translatorrestic.repository | required "translator.restic.repository not provided!")
         "resticHost" ($translatorrestic.host | required "translator.restic.host not provided!")
-        "osAuthUrl" ($.Values.os.authUrl | required "os.authUrl not provided!")
+        "s3Region" ($.Values.s3.region | required "s3.region not provided!")
    | list $
    | include "translation.translatorContainer" | indent 4 }}
   containers:

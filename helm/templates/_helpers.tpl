@@ -21,8 +21,8 @@ Create names for resources.
 {{- define "docs-csc.origBuilderName" -}}
 {{- printf "%s-builder" (include "docs-csc.origName" .) | trunc 63 | trimSuffix "-" }}
 {{- end }}
-{{- define "docs-csc.osAppCredSecretName" -}}
-{{- printf "%s-os-app-cred-secret" (include "docs-csc.name" .) | trunc 63 | trimSuffix "-" }}
+{{- define "docs-csc.s3SecretName" -}}
+{{- printf "%s-s3-secret" (include "docs-csc.name" .) | trunc 63 | trimSuffix "-" }}
 {{- end }}
 {{- define "docs-csc.altName" -}}
 {{- printf "%s-alternate" (include "docs-csc.name" .) | trunc 63 | trimSuffix "-" }}

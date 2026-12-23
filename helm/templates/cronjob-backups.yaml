@@ -1,5 +1,5 @@
 {{- $resourcename := include "docs-csc.backupsName" . -}}
-{{- $ossecretname := include "docs-csc.osAppCredSecretName" . -}}
+{{- $s3secretname := include "docs-csc.s3SecretName" . -}}
 apiVersion: batch/v1
 kind: CronJob
 metadata:
@@ -39,18 +39,18 @@ spec:
                     secretKeyRef:
                       name: {{ include "docs-csc.backupsSecretName" . }}
                       key: backups.restic.password
-                - name: OS_AUTH_URL
-                  value: {{ .Values.os.authUrl | squote }}
-                - name: OS_APPLICATION_CREDENTIAL_ID
+                - name: AWS_DEFAULT_REGION
+                  value: {{ .Values.s3.region | required "s3.region not provided!" | squote }}
+                - name: AWS_ACCESS_KEY_ID
                   valueFrom:
                     secretKeyRef:
-                      name: {{ $ossecretname }}
-                      key: os.applicationCredential.id
-                - name: OS_APPLICATION_CREDENTIAL_SECRET
+                      name: {{ $s3secretname }}
+                      key: s3.accessKeyId
+                - name: AWS_SECRET_ACCESS_KEY
                   valueFrom:
                     secretKeyRef:
-                      name: {{ $ossecretname }}
-                      key: os.applicationCredential.secret
+                      name: {{ $s3secretname }}
+                      key: s3.secretAccessKey
               volumeMounts:
                 - name: work
                   mountPath: /opt/app-root/src

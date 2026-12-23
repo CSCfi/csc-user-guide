@@ -123,15 +123,12 @@
         "null"
       ]
     },
-    "osConfig": {
+    "s3Config": {
+      "description": "Allas S3 credentials for restic.",
       "type": "object",
       "properties": {
-        "authUrl": {
-          "type": [
-            "string",
-            "null"
-          ],
-          "format": "uri"
+        "region": {
+          "type": "string"
         },
         "secretsFile": {
           "type": [
@@ -143,6 +140,9 @@
           "$ref": "#/$defs/enableLookupFlag"
         }
       },
+      "required": [
+        "region"
+      ],
       "if": {
         "properties": {
           "useResourceLookup": {
@@ -155,14 +155,10 @@
       },
       "then": {
         "required": [
-          "secretsFile",
-          "authUrl"
+          "secretsFile"
         ],
         "properties": {
           "secretsFile": {
-            "type": "string"
-          },
-          "authUrl": {
             "type": "string"
           }
         }
@@ -541,8 +537,8 @@
     "localRegistry": {
       "type": "string"
     },
-    "os": {
-      "$ref": "#/$defs/osConfig"
+    "s3": {
+      "$ref": "#/$defs/s3Config"
     },
     "timeZone": {
       "type": [
@@ -585,7 +581,7 @@
     "server",
     "restic",
     "localRegistry",
-    "os",
+    "s3",
     "site",
     "components"
   ]
