@@ -80,12 +80,14 @@ pagestyle: empty
 - `seff`: info about completed jobs
 - `sacct`: info about completed jobs
 
-## CSC Servers
+## CSC HPC Servers
 
 - **roihu-cpu.csc.fi**
 - **roihu-gpu.csc.fi**
+- **sftp.roihu.csc.fi***
 - **lumi.csc.fi**
 - **Roihu Web Interface**: [www.roihu.csc.fi](https://www.roihu.csc.fi/)
+- **LUMI Web Interface**: [www.lumi.csc.fi](https://www.lumi.csc.fi/)
 
 ## Help + CSC specific
 
