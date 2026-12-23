@@ -112,7 +112,7 @@ For example, [Whisper Web](https://huggingface.co/spaces/Xenova/whisper-web) and
 - Once you have opened [Whisper Web](https://huggingface.co/spaces/Xenova/whisper-web), load the desired audio file. You can decide whether you want to paste a link, choose a file from your computer or record audio immediately.
 - Once you have uploaded the audio, you will be able to change the settings. Open the settings from the "settings" icon in the right lower corner. The following window opens:
 
-  *[Screenshot: the Whisper Web settings window, with options "Select the model to use" (Xenova/whisper-tiny (152MB)), "Multilingual" (checked) and "Quantized" checkboxes, "Select the source language" (English), "Select the task to perform" (Transcribe) and a Close button. The settings icon in the lower right corner is circled.]*
+![Screenshot: Whisper Web pop-up window with settings circled.](/docs/img/whisper_web_settings.png 'Screenshot: Whisper Web pop-up window with settings circled.')
 
 - By default, you can choose between the standard tiny and base models. If you check the box "Quantized", additional model sizes will become available.
   - Quantized models are compressed versions of the original Whisper models that require less memory and generally run faster in a web browser. Their transcription accuracy is usually very similar to that of the standard models, although a slight reduction in accuracy may occur in some cases.
@@ -128,7 +128,7 @@ For example, [Whisper Web](https://huggingface.co/spaces/Xenova/whisper-web) and
   - Whisper Timestamped allows you to select a file from your computer or try out an example audio file to transcribe.
 - Once you have uploaded the audio file, you can set the language of the transcriptions from the lower right corner.
 
-  *[Screenshot: the Whisper Timestamped page ("In-browser speech recognition w/ word-level timestamps"), with the audio/video player, a "Run model" button and the "Language" drop-down (English) in the lower right corner circled.]*
+ ![Screenshot: Whisper Timestamped pop-up window with settings circled.](/docs/img/whisper_timestamped_settings.png 'Screenshot: Whisper Timestamped pop-up window with settings circled.')
 
 - Once you have chosen the language, press "Run model".
   - Whisper Timestamped does not have any additional setting options.
