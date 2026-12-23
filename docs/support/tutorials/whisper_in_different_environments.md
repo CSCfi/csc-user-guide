@@ -4,7 +4,7 @@ Whisper is a general-purpose speech recognition model that can be used for trans
 
 This guide presents three levels of usage:
 
-- [Level 1: Platform-based use through Hugging Face](#level1)
+- [Level 1: Platform-based use through Hugging Face](#level-1-–-Using-Whisper-through-external-platforms-(e.g.-Hugging-Face))
 - Level 2: Use in CSC's AI Inference platform AITTA
 - Level 3: Running Whisper locally
 - Level 4: Advanced use in CSC computing environment
@@ -62,7 +62,6 @@ The table below summarizes the intended use for each level:
 ---
 
 ## Level 1 – Using Whisper through external platforms (e.g. Hugging Face)
-{ #level1 }
 
 **This level is suitable when:**
 
