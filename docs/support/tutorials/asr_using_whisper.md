@@ -3,7 +3,7 @@
 Shortcut to instructions on choosing a Whisper model size and for choosing an operating environment:
 
 - [**Whisper model size selection**](whisper_model_size_selection.md)
-- (LINK TO BE ADDED)
+- [**Whisper in different environments**](whisper_in_different_environments.md)
 
 
 ## Whisper and automatic speech recognition 
