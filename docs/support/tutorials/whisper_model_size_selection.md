@@ -25,6 +25,8 @@ Whisper is available in several model sizes: Tiny, Base, Small, Medium, Large-v2
 | Large-v3 | Lower | Very high | Highest | Low | Highly readable transcripts, captions, meeting minutes, accessibility materials, public-facing transcripts | Aitta, SD Desktop, LUMI, local installation, Hugging Face. |
 | Turbo | High | Moderate-high | High | Low | Large-scale transcription, automated workflows, situations where processing speed is important | SD Desktop, LUMI, local installation, Hugging Face. |
 
+See ([**Instructions on using Whisper in different environments**](whisper_in_different_environments.md)).
+
 ## Tiny
 
 ??? default "(click to reveal content)"
