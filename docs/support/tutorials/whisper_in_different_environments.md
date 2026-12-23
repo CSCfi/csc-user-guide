@@ -5,10 +5,10 @@ Whisper is a general-purpose speech recognition model that can be used for trans
 This guide presents five levels of usage:
 
 - [Level 1: Platform-based use through Hugging Face](#level1)
-- Level 2: Use in CSC's AI Inference platform AITTA
-- Level 3: Running Whisper locally
-- Level 4: Advanced use in CSC computing environment
-- Level 5: Whisper on Sensitive Data Desktop (SD Desktop)
+- [Level 2: Use in CSC's AI Inference platform AITTA](#level2) 
+- [Level 3: Running Whisper locally](#level3)
+- [Level 4: Advanced use in CSC computing environment](#level4)
+- [Level 5: Whisper on Sensitive Data Desktop (SD Desktop)](#level5)
 
 ## Choosing an environment for Whisper
 
@@ -166,7 +166,7 @@ For example, [Whisper Web](https://huggingface.co/spaces/Xenova/whisper-web) and
 
 ---
 
-## Level 2 – Whisper through CSC's AI Inference platform AITTA
+## <a id="level2"></a>  Level 2 – Whisper through CSC's AI Inference platform AITTA
 
 **This level is suitable when:**
 
@@ -358,7 +358,7 @@ The way transcription results are accessed depends on whether you use the web in
 
 ---
 
-## Level 3 – Running Whisper locally
+## <a id="level3"></a>  Level 3 – Running Whisper locally
 
 **This level is suitable when:**
 
@@ -545,7 +545,7 @@ Unless another output location is specified, Whisper saves the generated files i
 
 ---
 
-## Level 4 – Advanced use in CSC supercomputing environment LUMI
+## <a id="level4"></a>  Level 4 – Advanced use in CSC supercomputing environment LUMI
 
 **This level is suitable when:**
 
@@ -747,7 +747,7 @@ If a command does not work, check the [repository's README](https://github.com/m
 
 ---
 
-## Level 5 – Whisper on Sensitive Data Desktop
+## <a id="level5"></a> Level 5 – Whisper on Sensitive Data Desktop
 
 **Tutorial:** For an exercise-based tutorial on Whisper in SD Desktop, see [CSC's Sensitive Data Services – Exercise: Automated speech recognition with Whisper](https://docs.csc.fi/data/sensitive-data/tutorials/whisper-course/index.html).
 
