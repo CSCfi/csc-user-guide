@@ -18,7 +18,7 @@ spec:
     dockerStrategy:
       dockerfilePath: translation/Containerfile.translator
       buildArgs:
-{{- list $ "restic" "builder" | include "docs-csc.imageBuildArg" | indent 8 }}
-{{- .Values.components.translator.repo | default dict | include "docs-csc.repoOverride" | indent 8 }}
+{{- with list $ "restic" "builder" | include "docs-csc.imageBuildArg" | trim }}{{ nindent 8 . }}{{ end }}
+{{- with .Values.components.translator.repo | default dict | include "docs-csc.repoOverride" | trim }}{{ nindent 8 . }}{{ end }}
   source:
 {{ include "docs-csc.gitSource" .Values.git | indent 4 }}

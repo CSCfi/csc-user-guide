@@ -8,7 +8,8 @@
                      | ternary $basename
                                (printf "%s-%s" $basename $lang.code)
                      | printf "%s-rahtiapp"
-                     | trunc 63 | trimSuffix "-" -}}
+                     | trunc 63 | trimSuffix "-" }}
+---
 apiVersion: route.openshift.io/v1
 kind: Route
 metadata:
@@ -16,8 +17,9 @@ metadata:
   labels:
 {{ include "docs-csc.labels" $ | indent 4 }}
 {{ $resourcename | list $ | include "docs-csc.componentLabels" | indent 4 }}
-  annotations:
-{{- include "networking.ipAllowlistAnnotation" $ | indent 4 }}
+{{- with include "networking.ipAllowlistAnnotation" $ | trim }}
+  annotations:{{ nindent 4 . }}
+{{- end }}
 spec:
   host: {{ include "networking.rahtiappHost" $ }}
   path: {{ printf "/%s" $lang.code }}
@@ -30,5 +32,4 @@ spec:
     insecureEdgeTerminationPolicy: Redirect
     termination: edge
   wildcardPolicy: None
----
 {{- end }}

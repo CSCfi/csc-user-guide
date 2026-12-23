@@ -18,6 +18,6 @@ spec:
     dockerStrategy:
       dockerfilePath: Containerfile.builder
       buildArgs:
-{{- list $ "builder" | include "docs-csc.imageBuildArg" | indent 8 }}
+{{- with list $ "builder" | include "docs-csc.imageBuildArg" | trim }}{{ nindent 8 . }}{{ end }}
   source:
 {{ include "docs-csc.gitSource" .Values.git | indent 4 }}

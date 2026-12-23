@@ -1,6 +1,6 @@
 {{- range list (include "docs-csc.origName" .)
                (include "docs-csc.altName" .) }}
-{{- $componentlabels := . | list $ | include "docs-csc.componentLabels" -}}
+{{- $componentlabels := . | list $ | include "docs-csc.componentLabels" }}
 ---
 apiVersion: v1
 kind: Service
@@ -18,4 +18,4 @@ spec:
       protocol: TCP
       port: 8000
       targetPort: 8000
-{{ end }}
+{{- end }}

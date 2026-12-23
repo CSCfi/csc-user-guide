@@ -19,8 +19,8 @@ spec:
     dockerStrategy:
       dockerfilePath: backups/Containerfile.backups
       buildArgs:
-{{- list $ "base" "restic" | include "docs-csc.imageBuildArg" | indent 8 }}
-{{- .Values.components.backups.repo | default dict | include "docs-csc.repoOverride" | indent 8 }}
+{{- with list $ "base" "restic" | include "docs-csc.imageBuildArg" | trim }}{{ nindent 8 . }}{{ end }}
+{{- with .Values.components.backups.repo | default dict | include "docs-csc.repoOverride" | trim }}{{ nindent 8 . }}{{ end }}
   source:
 {{ include "docs-csc.gitSource" .Values.git | indent 4 -}}
 {{- end }}

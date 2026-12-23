@@ -62,5 +62,5 @@ labels:
 {{ include "docs-csc.name" $ | list $ | include "docs-csc.componentLabels" | indent 2 }}
 annotations:
   haproxy.router.openshift.io/redirect-to-https: 'true'
-{{- include "networking.ipAllowlistAnnotation" $ | indent 2 }}
+{{- with include "networking.ipAllowlistAnnotation" $ | trim }}{{ nindent 2 . }}{{ end }}
 {{- end }}
