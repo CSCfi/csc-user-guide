@@ -67,7 +67,7 @@ The table below summarizes the intended use for each level:
 
 - You want more control over Whisper settings and model selection.
 - You do not want to use command-line tools.
-- You would prefer working with a smaller model size (see HERE for instructions on choosing a model size) or with a wider selection of model sizes.
+- You would prefer working with a smaller model size ([see instructions on choosing a model size](whisper_model_size_selection.md)) or with a wider selection of model sizes.
 - You are working with a small to moderate number of recordings.
 - The data can be processed in accordance with the platform's terms of service and data protection requirements.
 - You want translations in addition to transcriptions.
