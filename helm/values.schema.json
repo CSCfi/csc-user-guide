@@ -64,6 +64,27 @@
       "description": "A cron expression.",
       "type": "string"
     },
+    "imageDigest": {
+      "description": "An image pinned by its manifest digest. The tag is informational: builds use the digest.",
+      "type": "object",
+      "properties": {
+        "image": {
+          "type": "string"
+        },
+        "tag": {
+          "type": "string"
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "image",
+        "tag",
+        "digest"
+      ]
+    },
     "imageName": {
       "type": "object",
       "properties": {
@@ -462,16 +483,16 @@
       ]
     },
     "base": {
-      "$ref": "#/$defs/imageName"
+      "$ref": "#/$defs/imageDigest"
     },
     "builder": {
-      "$ref": "#/$defs/imageName"
+      "$ref": "#/$defs/imageDigest"
     },
     "server": {
-      "$ref": "#/$defs/imageName"
+      "$ref": "#/$defs/imageDigest"
     },
     "restic": {
-      "$ref": "#/$defs/imageName"
+      "$ref": "#/$defs/imageDigest"
     },
     "localRegistry": {
       "type": "string"

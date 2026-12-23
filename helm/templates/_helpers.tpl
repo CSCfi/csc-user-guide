@@ -130,7 +130,7 @@ git:
 {{- range $key := rest . }}
 {{- with get ($.Values) $key }}
 - name: {{ printf "%s_image" $key }}
-  value: {{ printf "%s:%s" .image .tag | squote }}
+  value: {{ printf "%s:%s@%s" .image .tag .digest | squote }}
 {{- end }}
 {{- end }}
 {{- end -}}

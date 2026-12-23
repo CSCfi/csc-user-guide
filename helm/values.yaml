@@ -10,21 +10,26 @@ nameOverride: null
 # Defaults to Etc/UTC:
 timeZone: Europe/Helsinki
 
+# Update tags and digests with development/image_digest.bash.
 base:
-  image: ubi9/ubi-minimal
-  tag:  9.9-1796160797
+  image: registry.redhat.io/ubi9/ubi-minimal
+  tag: 9.9-1798010985
+  digest: sha256:66d1fdeeb28ccb47a769750494fddba2b23ddbca7dc3958f67ede3ff1d501b3d
 
 builder:
-  image: ubi9/python-312
-  tag: 9.9-1796314436
+  image: registry.redhat.io/ubi9/python-312
+  tag: 9.9-1798008879
+  digest: sha256:808aa8b97c56ff055beafc58f3bb37557ec422f97dcb78740434c04586d829a7
 
 server:
-  image: ubi9/nginx-126
-  tag: 9.9-1796261424
+  image: registry.redhat.io/ubi9/nginx-126
+  tag: 9.9-1797510611
+  digest: sha256:709f1eca574912cd937d2e688553c8fbe392c8a8a18fa3e5dbec403e2fc77962
 
 restic:
   image: ghcr.io/restic/restic
-  tag: 0.19.1
+  tag: 0.20.0
+  digest: sha256:ccb3af1abb107769156f339823d746722eba67bed2d0590a775a566ae7fc2454
 
 localRegistry: image-registry.openshift-image-registry.svc:5000
 
