@@ -7,7 +7,7 @@ extra:
 
   announcement:
     content: |-
-      <p>Tervetuloa viikoittaiseen kahvitaukotapaamiseen tutkimustukemme kanssa Zoomissa! <a href="https://csc.fi/koulutuskalenteri/viikoittaiset-kahvitaukotapaamiset-tutkimustukemme-kanssa-joka-keskiviikko-1400-2/" target="_blank">Lisätietoja täältä.</a></p>
+      <p>Pääsy Roihuun on suljettu 23. joulukuuta klo 16.00 – 28. joulukuuta 2026 klo 10.00. Käynnissä olevat ja jonossa olevat työt suoritetaan, mutta ilman internetyhteyttä. Dataan pääsee käsiksi lukuoikeuksin osoitteessa <a href="{{ base_url }}/data/moving/fallback/">sftp.roihu.csc.fi</a>. <a href="https://research.csc.fi/service-break/roihu-access-interruption-23-28-december/" target="_blank">Katso lisätietoja</a>.</p>
 
   alternate:
     - name: Suomeksi (tekoäly)

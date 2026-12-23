@@ -15,12 +15,12 @@ extra:
 
   announcement: # An announcement shown below the header
     icon:
-      name: material/coffee # Choose one (emojis not supported) from here https://jaywhj.github.io/mkdocs-materialx/reference/icons-emojis.html#search
+      name: material/alert-circle # Choose one (emojis not supported) from here https://jaywhj.github.io/mkdocs-materialx/reference/icons-emojis.html#search
       mirror: false # Toggle mirrored right-hand side icon
-    color_scheme: info # Choose one from here https://design-system.csc.fi/design-tokens/color (null for default color)
+    color_scheme: error # Choose one from here https://design-system.csc.fi/design-tokens/color (null for default color)
     content: |- # Make sure to also update the translation in mkdocs_fi.yml
-      <p>Welcome to our weekly research support coffee hour on Zoom! <a href="https://csc.fi/en/training-calendar/csc-research-support-coffee-every-wednesday-at-1400-finnish-time-2-2/" target="_blank">Click here for more information.</a></p>
-    visible: false
+      <p>Access to Roihu is suspended from 23 December at 16:00 until 28 December 2026 at 10:00 EET. Running and queued jobs will be processed, but without internet connectivity. Data can be accessed read-only via <a href="{{ base_url }}/data/moving/fallback/">sftp.roihu.csc.fi</a>. <a href="https://research.csc.fi/service-break/roihu-access-interruption-23-28-december/" target="_blank">See more information</a>.</p>
+    visible: true
 
   landing_banner:
     path: https://a3s.fi/docs-files/banners/ # Put the image file in this bucket; Don't touch this value.
