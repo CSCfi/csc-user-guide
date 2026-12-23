@@ -4,7 +4,7 @@ Whisper is a general-purpose speech recognition model that can be used for trans
 
 This guide presents three levels of usage:
 
-- Level 1: Platform-based use through Hugging Face
+- [Level 1: Platform-based use through Hugging Face](#level1)
 - Level 2: Use in CSC's AI Inference platform AITTA
 - Level 3: Running Whisper locally
 - Level 4: Advanced use in CSC computing environment
@@ -15,6 +15,7 @@ This guide presents three levels of usage:
 Whisper can be used through a variety of platforms and environments. The most suitable option depends on factors such as the size of the dataset, the level of control required, available computational resources, data sensitivity, and the user's technical expertise.
 
 Some environments prioritize ease of use, while others provide greater flexibility and support for advanced workflows. In general, moving to higher usage levels provides more control over model selection, transcription parameters, and output formats, but may require additional technical knowledge.
+
 
 The table below summarizes the intended use for each level:
 
@@ -61,6 +62,7 @@ The table below summarizes the intended use for each level:
 ---
 
 ## Level 1 – Using Whisper through external platforms (e.g. Hugging Face)
+{ #level1 }
 
 **This level is suitable when:**
 
@@ -102,7 +104,7 @@ Many Whisper implementations on Hugging Face can be used directly from a web bro
    - See HERE for instructions on how to choose a model size.
 4. Several Whisper applications are available. Choose one that: is marked as *Running* and allows you to upload audio files.
 
-For example, **Whisper Web** or **Whisper Timestamped** are currently available, working spaces for audio files [Whisper Web](https://huggingface.co/spaces/Xenova/whisper-web) and [Whisper Timestamped](https://huggingface.co/spaces/Xenova/whisper-word-level-timestamps).
+For example, [Whisper Web](https://huggingface.co/spaces/Xenova/whisper-web) and [Whisper Timestamped](https://huggingface.co/spaces/Xenova/whisper-word-level-timestamps) are currently available, working spaces for audio files. 
 
 ### How to use Whisper in Hugging Face
 
