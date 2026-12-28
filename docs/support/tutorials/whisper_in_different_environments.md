@@ -166,7 +166,7 @@ For example, [Whisper Web](https://huggingface.co/spaces/Xenova/whisper-web) and
 
 ---
 
-## <a id="level2"></a>  Level 2 – Whisper through CSC's AI Inference platform AITTA
+## <a id="level2"></a>  Level 2 – Whisper through LUMI AI Factory's AI Inference platform Aitta
 
 **This level is suitable when:**
 
@@ -176,20 +176,20 @@ For example, [Whisper Web](https://huggingface.co/spaces/Xenova/whisper-web) and
 - You want to develop applications or automated workflows that use speech recognition.
 - You want to process audio recordings programmatically through an API.
 
-### What is AITTA?
+### What is Aitta?
 
-AITTA is the LUMI AI Factory's inference service, designed for testing and developing applications and workflows that require AI inference. It allows users to interact with open-weight AI models running on LUMI's hardware without managing software installations, GPU resources or batch jobs.
+Aitta is the LUMI AI Factory's inference service, designed for testing and developing applications and workflows that require AI inference. It allows users to interact with open-weight AI models running on LUMI's hardware without managing software installations, GPU resources or batch jobs.
 
-For speech recognition, AITTA provides access to OpenAI's Whisper Large-v3 model. Because the model is hosted by AITTA, users can take advantage of LUMI's computational resources without needing direct access to GPUs or a local Whisper installation.
+For speech recognition, Aitta provides access to OpenAI's Whisper Large-v3 model. Because the model is hosted by Aitta, users can take advantage of LUMI's computational resources without needing direct access to GPUs or a local Whisper installation.
 
 If you require a different Whisper model size, a fine-tuned model or more control over the transcription workflow, you can run Whisper yourself on a suitable computing system, such as LUMI.
 
-There are two ways to use AITTA:
+There are two ways to use Aitta:
 
 - **Web interface:** For quick testing and transcribing individual recordings.
 - **OpenAI-compatible API:** For developing applications and automated transcription workflows.
 
-AITTA is intended for research and development. As the service relies on LUMI's computing resources, the availability of individual models is not guaranteed at all times.
+Aitta is intended for research and development. As the service relies on LUMI's computing resources, the availability of individual models is not guaranteed at all times.
 
 ### Prerequisites
 
@@ -202,17 +202,17 @@ Before starting:
 
 ### Note that
 
-- AITTA currently provides access only to Whisper Large-v3. Check the available models before starting, as availability may change.
-- AITTA manages the computing resources required to run Whisper, so you do not need a GPU on your own computer.
+- Aitta currently provides access only to Whisper Large-v3. Check the available models before starting, as availability may change.
+- Aitta manages the computing resources required to run Whisper, so you do not need a GPU on your own computer.
 - If the model is not currently running, you may need to wait for computing resources to become available.
 - The web interface is primarily intended for interactive testing and individual transcription requests.
 - The API allows you to automate transcription requests and integrate Whisper into other applications.
 - Audio files submitted through the API are limited to 25 MiB.
 - The web interface does not preserve its displayed history after you leave the page. Save any results you want to keep.
 
-### Using Whisper through the AITTA web interface
+### Using Whisper through the Aitta web interface
 
-The easiest way to try speech recognition with AITTA is through the web interface.
+The easiest way to try speech recognition with Aitta is through the web interface.
 
 1. Open [AITTA](https://aitta.csc.fi/).
 2. Select "Log In".
@@ -224,7 +224,7 @@ The easiest way to try speech recognition with AITTA is through the web interfac
 If the model is not currently running:
 
 1. Select "Start model".
-2. Wait for AITTA to allocate the necessary computing resources and load the model.
+2. Wait for Aitta to allocate the necessary computing resources and load the model.
 3. Once the model is ready, the transcription interface becomes available.
 
 To transcribe a recording:
@@ -237,15 +237,15 @@ To transcribe a recording:
 
 The generated transcript is displayed in the same view. The web interface does not provide persistent storage for the displayed history, so results should be saved before leaving the page.
 
-For processing larger numbers of files or workflows where transcription results need to be saved automatically, use the AITTA API instead.
+For processing larger numbers of files or workflows where transcription results need to be saved automatically, use the Aitta API instead.
 
-### Using Whisper through the AITTA API
+### Using Whisper through the Aitta API
 
-The AITTA API allows you to access Whisper programmatically. This is useful when developing applications or creating automated transcription workflows.
+The Aitta API allows you to access Whisper programmatically. This is useful when developing applications or creating automated transcription workflows.
 
 The API is OpenAI-compatible, meaning that the standard OpenAI Python library can be used to access it.
 
-Because the model runs on AITTA's infrastructure, your own code does not require a GPU and can run on your computer or another environment with Python installed.
+Because the model runs on Aitta's infrastructure, your own code does not require a GPU and can run on your computer or another environment with Python installed.
 
 #### Getting an access token
 
@@ -265,7 +265,7 @@ Before running the script, save your access token as an environment variable nam
 
 #### Installing the Python library
 
-The AITTA API can be accessed using the OpenAI Python library.
+The Aitta API can be accessed using the OpenAI Python library.
 
 Open a terminal application on the computer where you intend to run your transcription script.
 
@@ -275,7 +275,7 @@ Install the library using the command:
 pip install openai
 ```
 
-Once the installation is complete, the library can be used to send transcription requests to AITTA.
+Once the installation is complete, the library can be used to send transcription requests to Aitta.
 
 #### Running a transcription
 
@@ -322,7 +322,7 @@ In this example:
 python transcribe_aitta.py
 ```
 
-The script sends the recording to AITTA for transcription and saves the generated text as `transcription.txt`.
+The script sends the recording to Aitta for transcription and saves the generated text as `transcription.txt`.
 
 The output file is saved in the current working directory, meaning the folder from which the script is executed.
 
