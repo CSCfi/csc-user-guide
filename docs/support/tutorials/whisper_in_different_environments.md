@@ -184,7 +184,7 @@ For speech recognition, Aitta provides access to OpenAI's Whisper Large-v3 model
 
 If you require a different Whisper model size, a fine-tuned model or more control over the transcription workflow, you can run Whisper yourself on a suitable computing system, such as LUMI.
 
-There are two ways to use Aitta:
+## There are two ways to use Aitta:
 
 - **Web interface:** For quick testing and transcribing individual recordings.
 - **OpenAI-compatible API:** For developing applications and automated transcription workflows.
