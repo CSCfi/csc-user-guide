@@ -285,34 +285,34 @@ Once the installation is complete, the library can be used to send transcription
 4. Before running the script, save your access token as an environment variable named `AITTA_API_KEY`.
 5. Add the following code, replacing `<your token>` with your AITTA access token:
 
-```python
-import os
-from openai import OpenAI
-
-client = OpenAI(
-    api_key=os.environ["AITTA_API_KEY"],
-    base_url="https://aitta-api.csc.fi/openai/v1"
-)
-
-with open("recording.wav", "rb") as audio:
-    result = client.audio.transcriptions.create(
-        model="openai/whisper-large-v3",
-        file=audio
+    ```python
+    import os
+    from openai import OpenAI
+    
+    client = OpenAI(
+        api_key=os.environ["AITTA_API_KEY"],
+        base_url="https://aitta-api.csc.fi/openai/v1"
     )
-
-with open("transcription.txt", "w", encoding="utf-8") as output:
-    output.write(result.text)
-
-print("Transcription saved as transcription.txt")
-```
-
-In this example:
-
-- `AITTA_API_KEY` retrieves the access token from the environment variable.
-- `base_url` specifies the AITTA API endpoint.
-- `recording.wav` is the audio file to be transcribed.
-- `openai/whisper-large-v3` selects the Whisper model.
-- `transcription.txt` is the name of the generated transcription file.
+    
+    with open("recording.wav", "rb") as audio:
+        result = client.audio.transcriptions.create(
+            model="openai/whisper-large-v3",
+            file=audio
+        )
+    
+    with open("transcription.txt", "w", encoding="utf-8") as output:
+        output.write(result.text)
+    
+    print("Transcription saved as transcription.txt")
+    ```
+    
+    In this example:
+    
+    - `AITTA_API_KEY` retrieves the access token from the environment variable.
+    - `base_url` specifies the AITTA API endpoint.
+    - `recording.wav` is the audio file to be transcribed.
+    - `openai/whisper-large-v3` selects the Whisper model.
+    - `transcription.txt` is the name of the generated transcription file.
 
 6. Save the Python script.
 7. Open a terminal in the folder containing the script and recording.
