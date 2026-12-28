@@ -8,29 +8,36 @@ Model Context Protocol (MCP) is a standardized way for AI agents to access a lar
 variety of tools. See the [MCP documentation](https://modelcontextprotocol.io/docs/getting-started/intro)
 for a general introduction.
 
-The CSC Documentation MCP server lets agents search the CSC User Guide for up-to-date
-information about HPC, Roihu, and other CSC services. It indexes the documentation as
-snippets and returns the snippets that best match a query. The search is *semantic*,
-so the agent does not have to guess the exact keywords used in the documentation. A
-query phrased in the agent's own words is usually enough to find the relevant passages.
+The CSC Documentation MCP server lets agents search the CSC User Guide and other
+CSC documentation for up-to-date information about HPC, Roihu, and other CSC services.
+It indexes the documentation as snippets and returns the snippets that best match a
+query. The search is *semantic*, so the agent does not have to guess the exact keywords
+used in the documentation. A query phrased in the agent's own words is usually enough
+to find the relevant passages.
 
 The server is public and requires no authentication.
 
 ## How it works
 
-The server exposes a single tool, `search_csc_docs`, which takes a search query and
-returns the closest matching documentation snippets. The agent decides when to call
-it and what to search for.
+The server exposes separate tools for searching different documentation contexts.
+All of these tools take a search query and return the closest matching documentation snippets. The agent decides when to call it and what to search for.
 
+### Tools available
+| Tool | Description |
+| --- | --- |
+| `search_csc_docs` | Search CSC User Guide (docs.csc.fi) |
+| `search_elmer_docs` | Search the documentation of [Elmer](../../apps/elmer.md) multiphysics software |
+
+### Query parameters
 | Parameter | Description | Values |
 | --- | --- | --- |
 | `query` | The search query, in natural language. | Text, up to 100 characters. |
 | `k` | How many of the best matching snippets to return. | An integer from 1 to 10. Default is 4. |
 
-The indexed documentation is kept up-to-date automatically, so the snippets reflect
-the current CSC User Guide without any action on your part.
+The indexed documentation is kept up-to-date automatically, so the snippets always
+reflect the current state without any action on your part.
 
-The snippets come with links to the corresponding CSC User Guide webpage, so you can
+The snippets come with links to the corresponding web page or document, so you can
 ask the agent to cite its sources, and get back links directly to the documentation
 you're interested in.
 
