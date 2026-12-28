@@ -20,7 +20,7 @@ extra:
     color_scheme: error # Choose one from here https://design-system.csc.fi/design-tokens/color (null for default color)
     content: |- # Make sure to also update the translation in mkdocs_fi.yml
       <p>Access to Roihu is suspended from 23 December at 16:00 until 28 December 2026 at 10:00 EET. Running and queued jobs will be processed, but without internet connectivity. Data can be accessed read-only via <a href="{{ base_url }}/data/moving/fallback/">sftp.roihu.csc.fi</a>. <a href="https://research.csc.fi/service-break/roihu-access-interruption-23-28-december/" target="_blank">See more information</a>.</p>
-    visible: true
+    visible: false
 
   landing_banner:
     path: https://a3s.fi/docs-files/banners/ # Put the image file in this bucket; Don't touch this value.
