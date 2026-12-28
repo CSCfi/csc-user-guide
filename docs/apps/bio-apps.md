@@ -252,6 +252,7 @@ Each entry shows the module name and its versions; load a version with
 - [stringtie](stringtie.md) 3.0.3
 - [structure](structure.md) 2.3.4
 - [structureharvester](structureharvester.md) 0.7
+- [subread](subread.md) 2.1.1
 - [tophat](tophat.md) 2.1.2
 - [transdecoder](transdecoder.md) 5.7.1
 - [treemix](treemix.md) 1.13
