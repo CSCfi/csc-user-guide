@@ -749,7 +749,7 @@ If a command does not work, check the [repository's README](https://github.com/m
 
 ## <a id="level5"></a> Level 5 – Whisper on Sensitive Data Desktop
 
-**Tutorial:** For an exercise-based tutorial on Whisper in SD Desktop, see [CSC's Sensitive Data Services – Exercise: Automated speech recognition with Whisper](https://docs.csc.fi/data/sensitive-data/tutorials/whisper-course/index.html).
+**Tutorial:** For an exercise-based tutorial on Whisper in SD Desktop, see [this exercise](https://docs.csc.fi/data/sensitive-data/tutorials/whisper-course/index.html).
 
 **This level is suitable when:**
 
