@@ -97,12 +97,7 @@ The table below summarizes the intended use for each level:
     ### Accessing Whisper through Hugging Face
     
     1. Go to [Hugging Face website.](https://huggingface.co/?utm_source=chatgpt.com)
-    2. From the upper menu, choose **spaces.**
-
-    <figure markdown="span">
-      ![Screenshot: the Hugging Face top menu with "Spaces" circled.](/docs/img/hugging_face_spaces.png 'Screenshot: the Hugging Face top menu with "Spaces" circled.')
-    </figure>
-    
+    2. From the upper menu, choose **spaces.**    
     3. Then, search "Whisper" from the search bar "filter by name". Alternatively, search for a particular model in addition to Whisper, e.g. by typing "Whisper large-v2".
        - See HERE for instructions on how to choose a model size.
     4. Several Whisper applications are available. Choose one that: is marked as *Running* and allows you to upload audio files.
@@ -114,11 +109,9 @@ The table below summarizes the intended use for each level:
     #### Example: Using Whisper Web
     
     - Once you have opened [Whisper Web](https://huggingface.co/spaces/Xenova/whisper-web), load the desired audio file. You can decide whether you want to paste a link, choose a file from your computer or record audio immediately.
-    - Once you have uploaded the audio, you will be able to change the settings. Open the settings from the "settings" icon in the right lower corner. The following window opens:
-    
-    ![Screenshot: Whisper Web pop-up window with settings circled.](/docs/img/whisper_web_settings.png 'Screenshot: Whisper Web pop-up window with settings circled.')
-    
-    - By default, you can choose between the standard tiny and base models. If you check the box "Quantized", additional model sizes will become available.
+    - Once you have uploaded the audio, you will be able to change the settings. Open the settings from the "settings" icon in the right lower corner. 
+    - From the window that opened, you can choose the model size, the source language and the task to perform. 
+    - As for model size, you can select between the standard tiny and base models. If you check the box "Quantized", additional model sizes will become available.
       - Quantized models are compressed versions of the original Whisper models that require less memory and generally run faster in a web browser. Their transcription accuracy is usually very similar to that of the standard models, although a slight reduction in accuracy may occur in some cases.
     - If you check the "Multilingual" box, you will be offered additional choices to select the source language and to select the task to perform.
       - If you set the task as "transcribe", set the source language as the language used in the audio file.
