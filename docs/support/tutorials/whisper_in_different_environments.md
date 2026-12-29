@@ -130,7 +130,7 @@ The table below summarizes the intended use for each level:
       - Whisper Timestamped allows you to select a file from your computer or try out an example audio file to transcribe.
     - Once you have uploaded the audio file, you can set the language of the transcriptions from the lower right corner.
     
-     ![Screenshot: Whisper Timestamped pop-up window with settings circled.](/docs/img/whisper_timestamped_settings.png 'Screenshot: Whisper Timestamped pop-up window with settings circled.')
+    ![Screenshot: Whisper Timestamped pop-up window with settings circled.](/docs/img/whisper_timestamped_settings.png 'Screenshot: Whisper Timestamped pop-up window with settings circled.')
     
     - Once you have chosen the language, press "Run model".
       - Whisper Timestamped does not have any additional setting options.
