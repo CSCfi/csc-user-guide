@@ -98,8 +98,10 @@ The table below summarizes the intended use for each level:
     
     1. Go to [Hugging Face website.](https://huggingface.co/?utm_source=chatgpt.com)
     2. From the upper menu, choose **spaces.**
-    
-    ![Screenshot: the Hugging Face top menu with "Spaces" circled.](/docs/img/hugging_face_spaces.png 'Screenshot: the Hugging Face top menu with "Spaces" circled.')
+
+    <figure markdown="span">
+      ![Screenshot: the Hugging Face top menu with "Spaces" circled.](/docs/img/hugging_face_spaces.png 'Screenshot: the Hugging Face top menu with "Spaces" circled.')
+    </figure>
     
     3. Then, search "Whisper" from the search bar "filter by name". Alternatively, search for a particular model in addition to Whisper, e.g. by typing "Whisper large-v2".
        - See HERE for instructions on how to choose a model size.
