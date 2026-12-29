@@ -9,7 +9,7 @@
 - [1. Reporting an issue](#1-reporting-an-issue)
 - [2. List of most comment problems](#2-list-of-most-comment-problems)
 - [3. Firefox: Interrupted upload workaround](#3-firefox-interrupted-upload-workaround)
-- (4. Empty bucket after conversion](#4-empty-bucket-after-conversion)
+- [4. Empty bucket after conversion](#4-empty-bucket-after-conversion)
 
 !!! Note
     Below you will find solutions to the most common issues encountered with SD Connect. If you need further assistance, please don't hesitate to contact servicedesk@csc.fi with the subject line "SD Services".
