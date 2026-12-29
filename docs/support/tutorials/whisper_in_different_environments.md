@@ -222,7 +222,7 @@ The table below summarizes the intended use for each level:
     2. Wait for Aitta to allocate the necessary computing resources and load the model.
     3. Once the model is ready, the transcription interface becomes available.
     
-    To transcribe a recording:
+    **To transcribe a recording:**
     
     1. Upload an audio file using the audio input option.
     2. Submit the recording for transcription.
