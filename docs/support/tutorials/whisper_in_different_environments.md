@@ -99,7 +99,7 @@ The table below summarizes the intended use for each level:
     1. Go to [Hugging Face website.](https://huggingface.co/?utm_source=chatgpt.com)
     2. From the upper menu, choose **spaces.**    
     3. Then, search "Whisper" from the search bar "filter by name". Alternatively, search for a particular model in addition to Whisper, e.g. by typing "Whisper large-v2".
-       - See HERE for instructions on how to choose a model size.
+       - See [HERE] (whisper_model_size_selection.md) for instructions on how to choose a model size.
     4. Several Whisper applications are available. Choose one that: is marked as *Running* and allows you to upload audio files.
     
     For example, [Whisper Web](https://huggingface.co/spaces/Xenova/whisper-web) and [Whisper Timestamped](https://huggingface.co/spaces/Xenova/whisper-word-level-timestamps) are currently available, working spaces for audio files. 
