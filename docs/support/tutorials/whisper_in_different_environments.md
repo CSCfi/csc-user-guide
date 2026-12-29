@@ -161,703 +161,711 @@ The table below summarizes the intended use for each level:
 
 ## <a id="level2"></a>  Level 2 – Whisper through LUMI AI Factory's AI Inference platform Aitta
 
-**This level is suitable when:**
+??? default "(click to reveal content)"
 
-- You want to use Whisper without installing the software or managing computing resources.
-- You want to access Whisper through CSC's AI inference service.
-- You want to test speech recognition through a web interface.
-- You want to develop applications or automated workflows that use speech recognition.
-- You want to process audio recordings programmatically through an API.
-
-### What is Aitta?
-
-Aitta is the LUMI AI Factory's inference service, designed for testing and developing applications and workflows that require AI inference. It allows users to interact with open-weight AI models running on LUMI's hardware without managing software installations, GPU resources or batch jobs.
-
-For speech recognition, Aitta provides access to OpenAI's Whisper Large-v3 model. Because the model is hosted by Aitta, users can take advantage of LUMI's computational resources without needing direct access to GPUs or a local Whisper installation.
-
-If you require a different Whisper model size, a fine-tuned model or more control over the transcription workflow, you can run Whisper yourself on a suitable computing system, such as LUMI.
-
-## There are two ways to use Aitta:
-
-- **Web interface:** For quick testing and transcribing individual recordings.
-- **OpenAI-compatible API:** For developing applications and automated transcription workflows.
-
-Aitta is intended for research and development. As the service relies on LUMI's computing resources, the availability of individual models is not guaranteed at all times.
-
-### Prerequisites
-
-Before starting:
-
-- Ensure that you have a valid LUMI account.
-- Ensure that you have access to at least one active LUMI project.
-- Prepare an audio file for transcription.
-- If using the API, ensure that Python is installed on the computer where you intend to run your script.
-
-### Note that
-
-- Aitta currently provides access only to Whisper Large-v3. Check the available models before starting, as availability may change.
-- Aitta manages the computing resources required to run Whisper, so you do not need a GPU on your own computer.
-- If the model is not currently running, you may need to wait for computing resources to become available.
-- The web interface is primarily intended for interactive testing and individual transcription requests.
-- The API allows you to automate transcription requests and integrate Whisper into other applications.
-- Audio files submitted through the API are limited to 25 MiB.
-- The web interface does not preserve its displayed history after you leave the page. Save any results you want to keep.
-
-### Using Whisper through the Aitta web interface
-
-The easiest way to try speech recognition with Aitta is through the web interface.
-
-1. Open [AITTA](https://aitta.csc.fi/).
-2. Select "Log In".
-3. Authenticate using your CSC account, Haka or another supported authentication method.
-4. Select the appropriate LUMI project if prompted.
-5. Find the Whisper model among the available models.
-6. Select the model to open its interface.
-
-If the model is not currently running:
-
-1. Select "Start model".
-2. Wait for Aitta to allocate the necessary computing resources and load the model.
-3. Once the model is ready, the transcription interface becomes available.
-
-To transcribe a recording:
-
-1. Upload an audio file using the audio input option.
-2. Submit the recording for transcription.
-3. Wait for the transcription to complete.
-4. Review the generated transcript.
-5. Copy and save the transcript if you want to keep it.
-
-The generated transcript is displayed in the same view. The web interface does not provide persistent storage for the displayed history, so results should be saved before leaving the page.
-
-For processing larger numbers of files or workflows where transcription results need to be saved automatically, use the Aitta API instead.
-
-### Using Whisper through the Aitta API
-
-The Aitta API allows you to access Whisper programmatically. This is useful when developing applications or creating automated transcription workflows.
-
-The API is OpenAI-compatible, meaning that the standard OpenAI Python library can be used to access it.
-
-Because the model runs on Aitta's infrastructure, your own code does not require a GPU and can run on your computer or another environment with Python installed.
-
-#### Getting an access token
-
-To use the API, you first need an access token.
-
-- Open the [AITTA website](https://aitta.csc.fi/).
-- Select "Generate token".
-- Authenticate if required.
-- Select the appropriate LUMI project.
-- Copy the generated access token.
-
-Alternatively, you can generate the token directly through <https://aitta-auth.csc.fi/myToken>.
-
-The token is used to authenticate requests sent to AITTA.
-
-Before running the script, save your access token as an environment variable named `AITTA_API_KEY`. See the [LUMI Documentation AITTA instructions](https://docs.lumi-supercomputer.eu/laif/inference/aitta/) for details.
-
-#### Installing the Python library
-
-The Aitta API can be accessed using the OpenAI Python library.
-
-Open a terminal application on the computer where you intend to run your transcription script.
-
-Install the library using the command:
-
-```bash
-pip install openai
-```
-
-Once the installation is complete, the library can be used to send transcription requests to Aitta.
-
-#### Running a transcription
-
-1. Create a folder on your computer for the transcription project.
-2. Place the audio file you want to transcribe inside the folder. For example, name it `recording.wav`.
-3. Open a text editor and create a Python file named `transcribe_aitta.py` in the same folder.
-4. Before running the script, save your access token as an environment variable named `AITTA_API_KEY`.
-5. Add the following code, replacing `<your token>` with your AITTA access token:
-
-    ```python
-    import os
-    from openai import OpenAI
+    **This level is suitable when:**
     
-    client = OpenAI(
-        api_key=os.environ["AITTA_API_KEY"],
-        base_url="https://aitta-api.csc.fi/openai/v1"
-    )
+    - You want to use Whisper without installing the software or managing computing resources.
+    - You want to access Whisper through CSC's AI inference service.
+    - You want to test speech recognition through a web interface.
+    - You want to develop applications or automated workflows that use speech recognition.
+    - You want to process audio recordings programmatically through an API.
     
-    with open("recording.wav", "rb") as audio:
-        result = client.audio.transcriptions.create(
-            model="openai/whisper-large-v3",
-            file=audio
-        )
+    ### What is Aitta?
     
-    with open("transcription.txt", "w", encoding="utf-8") as output:
-        output.write(result.text)
+    Aitta is the LUMI AI Factory's inference service, designed for testing and developing applications and workflows that require AI inference. It allows users to interact with open-weight AI models running on LUMI's hardware without managing software installations, GPU resources or batch jobs.
     
-    print("Transcription saved as transcription.txt")
+    For speech recognition, Aitta provides access to OpenAI's Whisper Large-v3 model. Because the model is hosted by Aitta, users can take advantage of LUMI's computational resources without needing direct access to GPUs or a local Whisper installation.
+    
+    If you require a different Whisper model size, a fine-tuned model or more control over the transcription workflow, you can run Whisper yourself on a suitable computing system, such as LUMI.
+    
+    ## There are two ways to use Aitta:
+    
+    - **Web interface:** For quick testing and transcribing individual recordings.
+    - **OpenAI-compatible API:** For developing applications and automated transcription workflows.
+    
+    Aitta is intended for research and development. As the service relies on LUMI's computing resources, the availability of individual models is not guaranteed at all times.
+    
+    ### Prerequisites
+    
+    Before starting:
+    
+    - Ensure that you have a valid LUMI account.
+    - Ensure that you have access to at least one active LUMI project.
+    - Prepare an audio file for transcription.
+    - If using the API, ensure that Python is installed on the computer where you intend to run your script.
+    
+    ### Note that
+    
+    - Aitta currently provides access only to Whisper Large-v3. Check the available models before starting, as availability may change.
+    - Aitta manages the computing resources required to run Whisper, so you do not need a GPU on your own computer.
+    - If the model is not currently running, you may need to wait for computing resources to become available.
+    - The web interface is primarily intended for interactive testing and individual transcription requests.
+    - The API allows you to automate transcription requests and integrate Whisper into other applications.
+    - Audio files submitted through the API are limited to 25 MiB.
+    - The web interface does not preserve its displayed history after you leave the page. Save any results you want to keep.
+    
+    ### Using Whisper through the Aitta web interface
+    
+    The easiest way to try speech recognition with Aitta is through the web interface.
+    
+    1. Open [AITTA](https://aitta.csc.fi/).
+    2. Select "Log In".
+    3. Authenticate using your CSC account, Haka or another supported authentication method.
+    4. Select the appropriate LUMI project if prompted.
+    5. Find the Whisper model among the available models.
+    6. Select the model to open its interface.
+    
+    If the model is not currently running:
+    
+    1. Select "Start model".
+    2. Wait for Aitta to allocate the necessary computing resources and load the model.
+    3. Once the model is ready, the transcription interface becomes available.
+    
+    To transcribe a recording:
+    
+    1. Upload an audio file using the audio input option.
+    2. Submit the recording for transcription.
+    3. Wait for the transcription to complete.
+    4. Review the generated transcript.
+    5. Copy and save the transcript if you want to keep it.
+    
+    The generated transcript is displayed in the same view. The web interface does not provide persistent storage for the displayed history, so results should be saved before leaving the page.
+    
+    For processing larger numbers of files or workflows where transcription results need to be saved automatically, use the Aitta API instead.
+    
+    ### Using Whisper through the Aitta API
+    
+    The Aitta API allows you to access Whisper programmatically. This is useful when developing applications or creating automated transcription workflows.
+    
+    The API is OpenAI-compatible, meaning that the standard OpenAI Python library can be used to access it.
+    
+    Because the model runs on Aitta's infrastructure, your own code does not require a GPU and can run on your computer or another environment with Python installed.
+    
+    #### Getting an access token
+    
+    To use the API, you first need an access token.
+    
+    - Open the [AITTA website](https://aitta.csc.fi/).
+    - Select "Generate token".
+    - Authenticate if required.
+    - Select the appropriate LUMI project.
+    - Copy the generated access token.
+    
+    Alternatively, you can generate the token directly through <https://aitta-auth.csc.fi/myToken>.
+    
+    The token is used to authenticate requests sent to AITTA.
+    
+    Before running the script, save your access token as an environment variable named `AITTA_API_KEY`. See the [LUMI Documentation AITTA instructions](https://docs.lumi-supercomputer.eu/laif/inference/aitta/) for details.
+    
+    #### Installing the Python library
+    
+    The Aitta API can be accessed using the OpenAI Python library.
+    
+    Open a terminal application on the computer where you intend to run your transcription script.
+    
+    Install the library using the command:
+    
+    ```bash
+    pip install openai
     ```
     
-    In this example:
+    Once the installation is complete, the library can be used to send transcription requests to Aitta.
     
-    - `AITTA_API_KEY` retrieves the access token from the environment variable.
-    - `base_url` specifies the AITTA API endpoint.
-    - `recording.wav` is the audio file to be transcribed.
-    - `openai/whisper-large-v3` selects the Whisper model.
-    - `transcription.txt` is the name of the generated transcription file.
-
-6. Save the Python script.
-7. Open a terminal in the folder containing the script and recording.
-8. Run the following command:
-
-```bash
-python transcribe_aitta.py
-```
-
-The script sends the recording to Aitta for transcription and saves the generated text as `transcription.txt`.
-
-The output file is saved in the current working directory, meaning the folder from which the script is executed.
-
-On some Linux and macOS systems, you may need to use `python3 transcribe_aitta.py` instead.
-
-If your audio file is stored elsewhere, specify its full file path in the script.
-
-### Working with transcription output
-
-The way transcription results are accessed depends on whether you use the web interface or API.
-
-**Web interface:**
-
-- The generated transcript is displayed directly on the page.
-- You can copy the transcript and save it manually.
-- The displayed history may be lost when leaving the page or if the model becomes unavailable.
-
-**API:**
-
-- The transcription is returned to the Python script.
-- Results can be displayed, saved, or processed further.
-- Each recording is submitted as a separate transcription request.
-- The API supports JSON, text, and verbose JSON response formats.
-
-### Good practices
-
-- Review generated transcripts before using them for research, publication, or captioning.
-- Check names, numbers, abbreviations and specialized terminology carefully.
-- Save transcription results after processing, especially when using the web interface.
-- Keep your API access token secure and revoke it immediately if it is accidentally exposed.
-- Document the model and settings used for transcription.
-- If processing multiple recordings, save each transcript separately.
+    #### Running a transcription
+    
+    1. Create a folder on your computer for the transcription project.
+    2. Place the audio file you want to transcribe inside the folder. For example, name it `recording.wav`.
+    3. Open a text editor and create a Python file named `transcribe_aitta.py` in the same folder.
+    4. Before running the script, save your access token as an environment variable named `AITTA_API_KEY`.
+    5. Add the following code, replacing `<your token>` with your AITTA access token:
+    
+        ```python
+        import os
+        from openai import OpenAI
+        
+        client = OpenAI(
+            api_key=os.environ["AITTA_API_KEY"],
+            base_url="https://aitta-api.csc.fi/openai/v1"
+        )
+        
+        with open("recording.wav", "rb") as audio:
+            result = client.audio.transcriptions.create(
+                model="openai/whisper-large-v3",
+                file=audio
+            )
+        
+        with open("transcription.txt", "w", encoding="utf-8") as output:
+            output.write(result.text)
+        
+        print("Transcription saved as transcription.txt")
+        ```
+        
+        In this example:
+        
+        - `AITTA_API_KEY` retrieves the access token from the environment variable.
+        - `base_url` specifies the AITTA API endpoint.
+        - `recording.wav` is the audio file to be transcribed.
+        - `openai/whisper-large-v3` selects the Whisper model.
+        - `transcription.txt` is the name of the generated transcription file.
+    
+    6. Save the Python script.
+    7. Open a terminal in the folder containing the script and recording.
+    8. Run the following command:
+    
+    ```bash
+    python transcribe_aitta.py
+    ```
+    
+    The script sends the recording to Aitta for transcription and saves the generated text as `transcription.txt`.
+    
+    The output file is saved in the current working directory, meaning the folder from which the script is executed.
+    
+    On some Linux and macOS systems, you may need to use `python3 transcribe_aitta.py` instead.
+    
+    If your audio file is stored elsewhere, specify its full file path in the script.
+    
+    ### Working with transcription output
+    
+    The way transcription results are accessed depends on whether you use the web interface or API.
+    
+    **Web interface:**
+    
+    - The generated transcript is displayed directly on the page.
+    - You can copy the transcript and save it manually.
+    - The displayed history may be lost when leaving the page or if the model becomes unavailable.
+    
+    **API:**
+    
+    - The transcription is returned to the Python script.
+    - Results can be displayed, saved, or processed further.
+    - Each recording is submitted as a separate transcription request.
+    - The API supports JSON, text, and verbose JSON response formats.
+    
+    ### Good practices
+    
+    - Review generated transcripts before using them for research, publication, or captioning.
+    - Check names, numbers, abbreviations and specialized terminology carefully.
+    - Save transcription results after processing, especially when using the web interface.
+    - Keep your API access token secure and revoke it immediately if it is accidentally exposed.
+    - Document the model and settings used for transcription.
+    - If processing multiple recordings, save each transcript separately.
 
 ---
 
 ## <a id="level3"></a>  Level 3 – Running Whisper locally
 
-**This level is suitable when:**
+??? default "(click to reveal content)"
 
-- You want to run Whisper directly on your own computer.
-- You need more control over transcription settings and model selection than browser-based services provide.
-- You want to keep audio files on your own device.
-- You frequently use Whisper and would benefit from a reusable installation.
-- Your computer has sufficient processing power for the selected model.
-- You want access to all available Whisper model sizes.
-
-### What does running Whisper locally mean?
-
-Running Whisper locally means installing the software directly on your own computer and performing transcription there instead of using an online service or remote computing environment.
-
-This approach provides direct control over model selection, transcription settings and output formats. Once installed, Whisper can be used without relying on external transcription services.
-
-The performance of a local installation depends on the available hardware. Smaller Whisper models can typically run on most modern computers, while larger models may require more powerful processors, graphics, cards, or memory.
-
-### Prerequisites
-
-Before starting:
-
-- Ensure that Python is installed on your computer.
-- Ensure that you have sufficient disk space for Whisper models and transcription outputs.
-- Prepare audio or video files in a supported format (e.g. .wav, .mp3, .m4a, .flac or .ogg).
-- Verify that your computer meets the requirements of the selected model size.
-- Have basic familiarity with the command line.
-
-### Note that
-
-- Processing speed depends entirely on the hardware of your computer.
-- Larger Whisper models require substantially more computational resources than smaller models.
-- The first time a model is used, Whisper automatically downloads it to your computer.
-- Local installations typically provide more flexibility than browser-based services but require more technical knowledge.
-- Depending on your operating system, additional software dependencies may be required before Whisper can be installed.
-
-### Installing and running Whisper
-
-Before installing Whisper, create and activate a Python virtual environment. This keeps the Whisper installation separate from other Python packages on your computer.
-
-Open a terminal application (such as Command Prompt or PowerShell on Windows, Terminal on macOS, or Terminal on Linux).
-
-**Linux and macOS:**
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-```
-
-**Windows (Command Prompt):**
-
-```bat
-python -m venv .venv
-.venv\Scripts\activate.bat
-```
-
-**Windows (PowerShell):**
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-```
-
-Once the virtual environment has been activated, install Whisper using Python's package manager, pip:
-
-```bash
-pip install openai-whisper
-```
-
-### Installing FFmpeg
-
-Some operating systems may also require FFmpeg, which Whisper uses to process audio and video files. If FFmpeg is not already installed on your computer, you will need to install it separately.
-
-For example, on Ubuntu or other Debian-based Linux distributions:
-
-```bash
-sudo apt update
-sudo apt install ffmpeg
-```
-
-For macOS, you can install FFmpeg using Homebrew:
-
-```bash
-brew install ffmpeg
-```
-
-If you cannot use Homebrew, for example because you do not have administrator rights, you can alternatively install the imageio-ffmpeg Python package:
-
-```bash
-pip install imageio-ffmpeg
-```
-
-However, this alternative may require additional configuration to make the FFmpeg executable accessible to Whisper. On macOS, run:
-
-```bash
-export PATH="$(python -c 'import imageio_ffmpeg, os; print(os.path.dirname(imageio_ffmpeg.get_ffmpeg_exe()))'):$PATH"
-```
-
-This adds the directory containing the FFmpeg executable to your terminal's PATH for the current session, allowing Whisper to locate it.
-
-On Windows, FFmpeg can be installed using a package manager such as Chocolatey or Scoop.
-
-If you have Chocolatey installed, open Command Prompt or PowerShell and run:
-
-```bat
-choco install ffmpeg
-```
-
-Alternatively, if you have Scoop installed, run:
-
-```bat
-scoop install ffmpeg
-```
-
-You only need to use one of these methods.
-
-After installation, close and reopen your terminal to ensure that FFmpeg is accessible. Then check the installation by running:
-
-```bash
-ffmpeg -version
-```
-
-If the command displays version information, FFmpeg is accessible from your terminal, and you can proceed with the transcription instructions.
-
-### Running a transcription
-
-Before running Whisper, prepare an audio file containing speech. Whisper supports several common audio formats, including .mp3, .wav, .m4a, .flac and .ogg.
-
-For simplicity, place the audio file in the same folder from which you will run Whisper.
-
-Suppose the audio file is named:
-
-```
-recording.wav
-```
-
-Run Whisper using the following command:
-
-```bash
-whisper recording.wav --model small --language en
-```
-
-In this example:
-
-- `recording.wav` is the audio file to be transcribed.
-- `--model small` selects the Small Whisper model.
-- `--language en` specifies that the audio is in English.
-
-Additional options include:
-
-- `--model_dir` specifies where downloaded Whisper models are stored (default location is `~/.cache/whisper`).
-- `--output_dir` specifies where transcription outputs are saved.
-
-If not specified, Whisper uses default locations.
-
-If the audio file is stored elsewhere, specify the file path explicitly:
-
-```bash
-whisper /home/user/recordings/recording.wav --model small --language en
-```
-
-### Working with output
-
-After the transcription is complete, Whisper generates output files containing the transcription in one or more formats.
-
-These may include:
-
-- Plain text transcripts (.txt)
-- Subtitle files (.srt)
-- Subtitle files (.vtt)
-- JSON files for further processing
-
-Unless another output location is specified, Whisper saves the generated files in the current working directory, meaning the folder from which the command is executed.
-
-### Good practices
-
-- Review a sample of transcripts before processing all recordings.
-- Go over the transcriptions for possible issues and mistakes made by Whisper.
-- Use the same model throughout a project whenever possible.
-- Document the model and settings used.
-- If the transcription is used for linguistic research, evaluate whether the chosen model preserves the level of detail required for analysis.
-- Keep original recordings so that transcription results can be verified if necessary.
-- If you are processing large datasets, consider using CSC supercomputers instead.
+    **This level is suitable when:**
+    
+    - You want to run Whisper directly on your own computer.
+    - You need more control over transcription settings and model selection than browser-based services provide.
+    - You want to keep audio files on your own device.
+    - You frequently use Whisper and would benefit from a reusable installation.
+    - Your computer has sufficient processing power for the selected model.
+    - You want access to all available Whisper model sizes.
+    
+    ### What does running Whisper locally mean?
+    
+    Running Whisper locally means installing the software directly on your own computer and performing transcription there instead of using an online service or remote computing environment.
+    
+    This approach provides direct control over model selection, transcription settings and output formats. Once installed, Whisper can be used without relying on external transcription services.
+    
+    The performance of a local installation depends on the available hardware. Smaller Whisper models can typically run on most modern computers, while larger models may require more powerful processors, graphics, cards, or memory.
+    
+    ### Prerequisites
+    
+    Before starting:
+    
+    - Ensure that Python is installed on your computer.
+    - Ensure that you have sufficient disk space for Whisper models and transcription outputs.
+    - Prepare audio or video files in a supported format (e.g. .wav, .mp3, .m4a, .flac or .ogg).
+    - Verify that your computer meets the requirements of the selected model size.
+    - Have basic familiarity with the command line.
+    
+    ### Note that
+    
+    - Processing speed depends entirely on the hardware of your computer.
+    - Larger Whisper models require substantially more computational resources than smaller models.
+    - The first time a model is used, Whisper automatically downloads it to your computer.
+    - Local installations typically provide more flexibility than browser-based services but require more technical knowledge.
+    - Depending on your operating system, additional software dependencies may be required before Whisper can be installed.
+    
+    ### Installing and running Whisper
+    
+    Before installing Whisper, create and activate a Python virtual environment. This keeps the Whisper installation separate from other Python packages on your computer.
+    
+    Open a terminal application (such as Command Prompt or PowerShell on Windows, Terminal on macOS, or Terminal on Linux).
+    
+    **Linux and macOS:**
+    
+    ```bash
+    python3 -m venv .venv
+    source .venv/bin/activate
+    ```
+    
+    **Windows (Command Prompt):**
+    
+    ```bat
+    python -m venv .venv
+    .venv\Scripts\activate.bat
+    ```
+    
+    **Windows (PowerShell):**
+    
+    ```powershell
+    python -m venv .venv
+    .\.venv\Scripts\Activate.ps1
+    ```
+    
+    Once the virtual environment has been activated, install Whisper using Python's package manager, pip:
+    
+    ```bash
+    pip install openai-whisper
+    ```
+    
+    ### Installing FFmpeg
+    
+    Some operating systems may also require FFmpeg, which Whisper uses to process audio and video files. If FFmpeg is not already installed on your computer, you will need to install it separately.
+    
+    For example, on Ubuntu or other Debian-based Linux distributions:
+    
+    ```bash
+    sudo apt update
+    sudo apt install ffmpeg
+    ```
+    
+    For macOS, you can install FFmpeg using Homebrew:
+    
+    ```bash
+    brew install ffmpeg
+    ```
+    
+    If you cannot use Homebrew, for example because you do not have administrator rights, you can alternatively install the imageio-ffmpeg Python package:
+    
+    ```bash
+    pip install imageio-ffmpeg
+    ```
+    
+    However, this alternative may require additional configuration to make the FFmpeg executable accessible to Whisper. On macOS, run:
+    
+    ```bash
+    export PATH="$(python -c 'import imageio_ffmpeg, os; print(os.path.dirname(imageio_ffmpeg.get_ffmpeg_exe()))'):$PATH"
+    ```
+    
+    This adds the directory containing the FFmpeg executable to your terminal's PATH for the current session, allowing Whisper to locate it.
+    
+    On Windows, FFmpeg can be installed using a package manager such as Chocolatey or Scoop.
+    
+    If you have Chocolatey installed, open Command Prompt or PowerShell and run:
+    
+    ```bat
+    choco install ffmpeg
+    ```
+    
+    Alternatively, if you have Scoop installed, run:
+    
+    ```bat
+    scoop install ffmpeg
+    ```
+    
+    You only need to use one of these methods.
+    
+    After installation, close and reopen your terminal to ensure that FFmpeg is accessible. Then check the installation by running:
+    
+    ```bash
+    ffmpeg -version
+    ```
+    
+    If the command displays version information, FFmpeg is accessible from your terminal, and you can proceed with the transcription instructions.
+    
+    ### Running a transcription
+    
+    Before running Whisper, prepare an audio file containing speech. Whisper supports several common audio formats, including .mp3, .wav, .m4a, .flac and .ogg.
+    
+    For simplicity, place the audio file in the same folder from which you will run Whisper.
+    
+    Suppose the audio file is named:
+    
+    ```
+    recording.wav
+    ```
+    
+    Run Whisper using the following command:
+    
+    ```bash
+    whisper recording.wav --model small --language en
+    ```
+    
+    In this example:
+    
+    - `recording.wav` is the audio file to be transcribed.
+    - `--model small` selects the Small Whisper model.
+    - `--language en` specifies that the audio is in English.
+    
+    Additional options include:
+    
+    - `--model_dir` specifies where downloaded Whisper models are stored (default location is `~/.cache/whisper`).
+    - `--output_dir` specifies where transcription outputs are saved.
+    
+    If not specified, Whisper uses default locations.
+    
+    If the audio file is stored elsewhere, specify the file path explicitly:
+    
+    ```bash
+    whisper /home/user/recordings/recording.wav --model small --language en
+    ```
+    
+    ### Working with output
+    
+    After the transcription is complete, Whisper generates output files containing the transcription in one or more formats.
+    
+    These may include:
+    
+    - Plain text transcripts (.txt)
+    - Subtitle files (.srt)
+    - Subtitle files (.vtt)
+    - JSON files for further processing
+    
+    Unless another output location is specified, Whisper saves the generated files in the current working directory, meaning the folder from which the command is executed.
+    
+    ### Good practices
+    
+    - Review a sample of transcripts before processing all recordings.
+    - Go over the transcriptions for possible issues and mistakes made by Whisper.
+    - Use the same model throughout a project whenever possible.
+    - Document the model and settings used.
+    - If the transcription is used for linguistic research, evaluate whether the chosen model preserves the level of detail required for analysis.
+    - Keep original recordings so that transcription results can be verified if necessary.
+    - If you are processing large datasets, consider using CSC supercomputers instead.
 
 ---
 
 ## <a id="level4"></a>  Level 4 – Advanced use in CSC supercomputing environment LUMI
 
-**This level is suitable when:**
-
-- You are processing large datasets or many files.
-- You need reproducible workflows.
-- You want to choose the Whisper model yourself.
-- You need structured output for analysis (JSON).
-
-This level uses ready-made scripts from the course repository [open-speech-model](https://github.com/mahnoormahnoorr/open-speech-model).
-
-### Prerequisites
-
-- A LUMI account and a LUMI project with GPU resources.
-- An SSH key for logging in (see [Logging in to LUMI](https://docs.lumi-supercomputer.eu/firststeps/loggingin/)).
-- Basic familiarity with the Linux command line.
-- Audio or video files in a common format (e.g. .wav, .mp3, .m4a, .flac or .mp4).
-
-If you are new to LUMI, start with the [LUMI AI Factory onboarding materials](https://lumi-ai-factory.github.io/LUMI_AIF_Onboarding/#the-lumi-workflow).
-
-### Note that
-
-- **Personal data:** Recordings of identifiable people are usually personal data. Before processing personal data on LUMI, you must agree to LUMI's data processing terms and complete a description of the processing (see [LUMI terms and policies](https://lumi-supercomputer.eu/termsandpolicies/)). For sensitive data, use Level 5.
-- **Output:** The scripts produce plain text and JSON. They do not produce subtitle files, speaker labels or translations.
-
-### Setting up (once)
-
-In all commands, replace `project_xxx` with your LUMI project number and `username` with your LUMI username.
-
-1. Log in to LUMI at [www.lumi.csc.fi](https://www.lumi.csc.fi/). On the front page, select "Login node shell". You can also find it in the "Tools" menu.
-
-2. Download the course repository to LUMI. It contains the ready-made scripts that run Whisper, including `transcribe.sh`, which you will use to transcribe your recordings. Execute these commands in the terminal:
-
-   ```bash
-   mkdir -p /scratch/project_xxx/$USER
-   cd /scratch/project_xxx/$USER
-   git clone https://github.com/mahnoormahnoorr/open-speech-model.git
-   cd open-speech-model
-   mkdir -p logs
-   ```
-
-   These commands:
-
-   - Create a folder for you in your project's storage area and open it.
-   - Download the repository into a new folder called `open-speech-model` and open that folder.
-   - Create an empty folder called "logs" inside it.
-
-   Each time you run a transcription, LUMI saves a log file in the logs folder. It is a text file that shows how the transcription went and any error messages. Do not skip creating this folder, because LUMI cannot save the log files without it.
-
-3. Open the software container. This is a ready-made package, provided on LUMI, that contains most of the software Whisper needs. Execute these commands in the terminal:
-
-   ```bash
-   module load Local-LAIF lumi-aif-singularity-bindings
-   export SIF=/appl/local/laifs/containers/lumi-multitorch-u24r72f21m50t211-20260929_104918/lumi-multitorch-full-u24r72f21m50t211-20260929_104918.sif
-   singularity shell "$SIF"
-   ```
-
-   These commands:
-
-   - Prepare LUMI for using the container.
-   - Tell LUMI which container to use.
-   - Open the container.
-
-4. Install the Python packages that the transcription script uses. They are listed in the repository's `requirements.txt` file. The most important ones for transcription are:
-
-   - Transformers, which downloads and runs the Whisper models.
-   - Librosa and Soundfile, which read audio files.
-
-   The file also contains packages for other scripts in the repository, such as those for evaluating models. They are installed at the same time.
-
-   Execute these commands in the terminal, after the word `Apptainer>`:
-
-   ```bash
-   python -m venv venv --system-site-packages
-   source venv/bin/activate
-   pip install --upgrade pip "certifi>=2026.10.19"
-   pip install --no-cache-dir -r requirements.txt
-   exit
-   ```
-
-   These commands:
-
-   - Create a folder called `venv`, where the packages are stored, and start using it.
-   - Update pip, the tool that installs Python packages, and its security certificates.
-   - Install the packages listed in `requirements.txt`.
-   - Close the container.
-
-   The installation can take a few minutes, and a lot of text appears while it runs. It is finished when the last line starts with your username again. If you see a line starting with ERROR, the installation did not succeed.
-
-The setup is now complete, and you do not need to repeat it. The transcription script opens the container by itself.
-
-### Uploading your recordings
-
-On LUMI, create a folder for your recordings:
-
-```bash
-mkdir -p /scratch/project_xxx/$USER/my_audio
-```
-
-Then open a terminal on your own computer, go to the folder that contains the recording, and copy it to LUMI:
-
-```bash
-scp recording.mp3 username@lumi.csc.fi:/scratch/project_xxx/username/my_audio/
-```
-
-To copy several files, list them one after another before the address. Give every recording a different name, because the transcripts are named after the recordings.
-
-If your recordings are in Allas, see [CSC's instructions for using Allas from LUMI](https://docs.csc.fi/data/Allas/allas_lumi/).
-
-### Running a transcription
-
-Always submit jobs from the `open-speech-model` folder:
-
-```bash
-cd /scratch/project_xxx/$USER/open-speech-model
-```
-
-Try one recording first:
-
-```bash
-sbatch --account=project_xxx whisper/transcribe.sh --audio /scratch/project_xxx/$USER/my_audio/recording.mp3 --language en
-```
-
-When the result looks right, transcribe the whole folder:
-
-```bash
-sbatch --account=project_xxx whisper/transcribe.sh --audio /scratch/project_xxx/$USER/my_audio/ --language en
-```
-
-In this example:
-
-- `sbatch` sends the transcription to LUMI's queue as a job. It starts when a GPU becomes available, so it may not begin immediately.
-- `whisper/transcribe.sh` is the script from the course repository that runs Whisper.
-- `--account` is the project whose GPU resources are used.
-- `--audio` is a single recording or a folder. Subfolders are included.
-- `--language en` specifies that the audio is in English. Use `fi` for Finnish. If you leave this out, Whisper detects the language.
-
-### Changing the Whisper model size
-
-The default model is Turbo (`openai/whisper-large-v3-turbo`). To use another model, add `--model` and the full model name:
-
-```bash
-sbatch --account=project_xxx whisper/transcribe.sh --audio /scratch/project_xxx/$USER/my_audio/ --language en --model openai/whisper-medium
-```
-
-| Model | Name to use with `--model` |
-|---|---|
-| Tiny | `openai/whisper-tiny` |
-| Base | `openai/whisper-base` |
-| Small | `openai/whisper-small` |
-| Medium | `openai/whisper-medium` |
-| Large-v2 | `openai/whisper-large-v2` |
-| Large-v3 | `openai/whisper-large-v3` |
-| Turbo (default) | `openai/whisper-large-v3-turbo` |
-
-Larger models generally make fewer errors, but they often leave out repetitions, hesitations and filler words. See LINK for more guidance.
-
-### Following the job
-
-When you submit a job, LUMI prints its job ID. Check your jobs with:
-
-```bash
-squeue --me
-```
-
-A finished job no longer appears in the list. To read its log, replace `12345` with your job ID:
-
-```bash
-less logs/whisper-transcribe-12345.out
-```
-
-The end of the log shows how many recordings were transcribed and how many failed. Press `q` to close the log.
-
-A job can run for one hour by default. For large datasets, set a longer limit, up to three days, by adding for example `--time=10:00:00` directly after `sbatch`. If a job runs out of time, submit it again. Recordings that already have a transcript are skipped.
-
-### Working with output
-
-The transcripts are saved in `/scratch/project_xxx/asr-data/transcripts/`, in a folder named after the model, e.g. `whisper-medium`. The folder contains:
-
-- One .txt file per recording, with the transcript as plain text.
-- `transcripts.jsonl`, with all transcripts in JSON format, one recording per line. Each line also includes the file path, duration, model and language setting.
-
-This folder is shared by everyone in your LUMI project.
-
-To download the transcripts, run this on your own computer:
-
-```bash
-scp -r username@lumi.csc.fi:/scratch/project_xxx/asr-data/transcripts .
-```
-
-### Good practices
-
-- Test the model on a small sample before processing all recordings.
-- Check the transcripts against parts of the original recordings.
-- Use the same model and settings throughout a project, and document them.
-- For linguistic research, check that the model preserves the spoken-language features you need.
-- Download your results and delete files you no longer need from LUMI.
-
-If a command does not work, check the [repository's README](https://github.com/mahnoormahnoorr/open-speech-model#readme) for changes.
+??? default "(click to reveal content)"
+
+    **This level is suitable when:**
+    
+    - You are processing large datasets or many files.
+    - You need reproducible workflows.
+    - You want to choose the Whisper model yourself.
+    - You need structured output for analysis (JSON).
+    
+    This level uses ready-made scripts from the course repository [open-speech-model](https://github.com/mahnoormahnoorr/open-speech-model).
+    
+    ### Prerequisites
+    
+    - A LUMI account and a LUMI project with GPU resources.
+    - An SSH key for logging in (see [Logging in to LUMI](https://docs.lumi-supercomputer.eu/firststeps/loggingin/)).
+    - Basic familiarity with the Linux command line.
+    - Audio or video files in a common format (e.g. .wav, .mp3, .m4a, .flac or .mp4).
+    
+    If you are new to LUMI, start with the [LUMI AI Factory onboarding materials](https://lumi-ai-factory.github.io/LUMI_AIF_Onboarding/#the-lumi-workflow).
+    
+    ### Note that
+    
+    - **Personal data:** Recordings of identifiable people are usually personal data. Before processing personal data on LUMI, you must agree to LUMI's data processing terms and complete a description of the processing (see [LUMI terms and policies](https://lumi-supercomputer.eu/termsandpolicies/)). For sensitive data, use Level 5.
+    - **Output:** The scripts produce plain text and JSON. They do not produce subtitle files, speaker labels or translations.
+    
+    ### Setting up (once)
+    
+    In all commands, replace `project_xxx` with your LUMI project number and `username` with your LUMI username.
+    
+    1. Log in to LUMI at [www.lumi.csc.fi](https://www.lumi.csc.fi/). On the front page, select "Login node shell". You can also find it in the "Tools" menu.
+    
+    2. Download the course repository to LUMI. It contains the ready-made scripts that run Whisper, including `transcribe.sh`, which you will use to transcribe your recordings. Execute these commands in the terminal:
+    
+       ```bash
+       mkdir -p /scratch/project_xxx/$USER
+       cd /scratch/project_xxx/$USER
+       git clone https://github.com/mahnoormahnoorr/open-speech-model.git
+       cd open-speech-model
+       mkdir -p logs
+       ```
+    
+       These commands:
+    
+       - Create a folder for you in your project's storage area and open it.
+       - Download the repository into a new folder called `open-speech-model` and open that folder.
+       - Create an empty folder called "logs" inside it.
+    
+       Each time you run a transcription, LUMI saves a log file in the logs folder. It is a text file that shows how the transcription went and any error messages. Do not skip creating this folder, because LUMI cannot save the log files without it.
+    
+    3. Open the software container. This is a ready-made package, provided on LUMI, that contains most of the software Whisper needs. Execute these commands in the terminal:
+    
+       ```bash
+       module load Local-LAIF lumi-aif-singularity-bindings
+       export SIF=/appl/local/laifs/containers/lumi-multitorch-u24r72f21m50t211-20260929_104918/lumi-multitorch-full-u24r72f21m50t211-20260929_104918.sif
+       singularity shell "$SIF"
+       ```
+    
+       These commands:
+    
+       - Prepare LUMI for using the container.
+       - Tell LUMI which container to use.
+       - Open the container.
+    
+    4. Install the Python packages that the transcription script uses. They are listed in the repository's `requirements.txt` file. The most important ones for transcription are:
+    
+       - Transformers, which downloads and runs the Whisper models.
+       - Librosa and Soundfile, which read audio files.
+    
+       The file also contains packages for other scripts in the repository, such as those for evaluating models. They are installed at the same time.
+    
+       Execute these commands in the terminal, after the word `Apptainer>`:
+    
+       ```bash
+       python -m venv venv --system-site-packages
+       source venv/bin/activate
+       pip install --upgrade pip "certifi>=2026.10.19"
+       pip install --no-cache-dir -r requirements.txt
+       exit
+       ```
+    
+       These commands:
+    
+       - Create a folder called `venv`, where the packages are stored, and start using it.
+       - Update pip, the tool that installs Python packages, and its security certificates.
+       - Install the packages listed in `requirements.txt`.
+       - Close the container.
+    
+       The installation can take a few minutes, and a lot of text appears while it runs. It is finished when the last line starts with your username again. If you see a line starting with ERROR, the installation did not succeed.
+    
+    The setup is now complete, and you do not need to repeat it. The transcription script opens the container by itself.
+    
+    ### Uploading your recordings
+    
+    On LUMI, create a folder for your recordings:
+    
+    ```bash
+    mkdir -p /scratch/project_xxx/$USER/my_audio
+    ```
+    
+    Then open a terminal on your own computer, go to the folder that contains the recording, and copy it to LUMI:
+    
+    ```bash
+    scp recording.mp3 username@lumi.csc.fi:/scratch/project_xxx/username/my_audio/
+    ```
+    
+    To copy several files, list them one after another before the address. Give every recording a different name, because the transcripts are named after the recordings.
+    
+    If your recordings are in Allas, see [CSC's instructions for using Allas from LUMI](https://docs.csc.fi/data/Allas/allas_lumi/).
+    
+    ### Running a transcription
+    
+    Always submit jobs from the `open-speech-model` folder:
+    
+    ```bash
+    cd /scratch/project_xxx/$USER/open-speech-model
+    ```
+    
+    Try one recording first:
+    
+    ```bash
+    sbatch --account=project_xxx whisper/transcribe.sh --audio /scratch/project_xxx/$USER/my_audio/recording.mp3 --language en
+    ```
+    
+    When the result looks right, transcribe the whole folder:
+    
+    ```bash
+    sbatch --account=project_xxx whisper/transcribe.sh --audio /scratch/project_xxx/$USER/my_audio/ --language en
+    ```
+    
+    In this example:
+    
+    - `sbatch` sends the transcription to LUMI's queue as a job. It starts when a GPU becomes available, so it may not begin immediately.
+    - `whisper/transcribe.sh` is the script from the course repository that runs Whisper.
+    - `--account` is the project whose GPU resources are used.
+    - `--audio` is a single recording or a folder. Subfolders are included.
+    - `--language en` specifies that the audio is in English. Use `fi` for Finnish. If you leave this out, Whisper detects the language.
+    
+    ### Changing the Whisper model size
+    
+    The default model is Turbo (`openai/whisper-large-v3-turbo`). To use another model, add `--model` and the full model name:
+    
+    ```bash
+    sbatch --account=project_xxx whisper/transcribe.sh --audio /scratch/project_xxx/$USER/my_audio/ --language en --model openai/whisper-medium
+    ```
+    
+    | Model | Name to use with `--model` |
+    |---|---|
+    | Tiny | `openai/whisper-tiny` |
+    | Base | `openai/whisper-base` |
+    | Small | `openai/whisper-small` |
+    | Medium | `openai/whisper-medium` |
+    | Large-v2 | `openai/whisper-large-v2` |
+    | Large-v3 | `openai/whisper-large-v3` |
+    | Turbo (default) | `openai/whisper-large-v3-turbo` |
+    
+    Larger models generally make fewer errors, but they often leave out repetitions, hesitations and filler words. See LINK for more guidance.
+    
+    ### Following the job
+    
+    When you submit a job, LUMI prints its job ID. Check your jobs with:
+    
+    ```bash
+    squeue --me
+    ```
+    
+    A finished job no longer appears in the list. To read its log, replace `12345` with your job ID:
+    
+    ```bash
+    less logs/whisper-transcribe-12345.out
+    ```
+    
+    The end of the log shows how many recordings were transcribed and how many failed. Press `q` to close the log.
+    
+    A job can run for one hour by default. For large datasets, set a longer limit, up to three days, by adding for example `--time=10:00:00` directly after `sbatch`. If a job runs out of time, submit it again. Recordings that already have a transcript are skipped.
+    
+    ### Working with output
+    
+    The transcripts are saved in `/scratch/project_xxx/asr-data/transcripts/`, in a folder named after the model, e.g. `whisper-medium`. The folder contains:
+    
+    - One .txt file per recording, with the transcript as plain text.
+    - `transcripts.jsonl`, with all transcripts in JSON format, one recording per line. Each line also includes the file path, duration, model and language setting.
+    
+    This folder is shared by everyone in your LUMI project.
+    
+    To download the transcripts, run this on your own computer:
+    
+    ```bash
+    scp -r username@lumi.csc.fi:/scratch/project_xxx/asr-data/transcripts .
+    ```
+    
+    ### Good practices
+    
+    - Test the model on a small sample before processing all recordings.
+    - Check the transcripts against parts of the original recordings.
+    - Use the same model and settings throughout a project, and document them.
+    - For linguistic research, check that the model preserves the spoken-language features you need.
+    - Download your results and delete files you no longer need from LUMI.
+    
+    If a command does not work, check the [repository's README](https://github.com/mahnoormahnoorr/open-speech-model#readme) for changes.
 
 ---
 
 ## <a id="level5"></a> Level 5 – Whisper on Sensitive Data Desktop
 
-**Tutorial:** For an exercise-based tutorial on Whisper in SD Desktop, see [this exercise](https://docs.csc.fi/data/sensitive-data/tutorials/whisper-course/index.html).
+??? default "(click to reveal content)"
 
-**This level is suitable when:**
-
-- The audio files contain sensitive or confidential information.
-- The audio files contain personal data, healthcare data or other restricted information.
-- Data protection requirements prevent the use of public transcription services or standard computing environments.
-- You want to process audio files within CSC's secure sensitive data infrastructure.
-- Data security is a higher priority than processing speed or computational performance.
-
-### What is Sensitive Data Desktop?
-
-Sensitive Data Desktop (SD Desktop) is a secure virtual desktop environment provided by CSC for storing and analyzing sensitive research data.
-
-Unlike other environments described in these instructions, SD Desktop is selected primarily because of data protection requirements rather than ease of use, computational performance, or scalability.
-
-SD Desktop can be accessed through a web browser, and it provides a secure environment for using Whisper with sensitive research data.
-
-### Prerequisites
-
-- Ensure that you have a CSC use account.
-- Enable multi-factor authentication (MFA) for your CSC account.
-- Ensure that your CSC project has both SD Desktop and SD Connect enabled.
-- Prepare the audio files for upload.
-- Ensure that the material may be legally processed within the secure environment.
-
-### Note that
-
-- Files must first be uploading Through SD Connect before they can be processed in SD Desktop.
-- SD Desktop is designed for secure processing rather than large-scale batch processing.
-- Security measures may make some workflows differ from those used on a standard desktop computer.
-- Whisper must be installed through the SD Software Installer before use.
-- Larger Whisper models generally require more processing time than smaller models.
-- Sensitive data should remain within the secure environment unless appropriate export procedures have been followed.
-
-### Preparing data
-
-Before audio files can be processed in SD Desktop, they must be uploaded to SD Connect.
-
-SD Connect is a secure file-storage service that allows sensitive files to be transferred into CSC's sensitive data environment.
-
-Upload your audio or video file to the appropriate SD Connect project and folder using the SD Connect web interface.
-
-Once the upload is completed, the file will be available for import into SD Desktop.
-
-### Accessing SD Desktop
-
-Open the SD Desktop service using your web browser and connect to your virtual desktop.
-
-After logging in:
-
-- Select the correct CSC project.
-- Open your virtual desktop.
-- Open the Data Gateway application.
-- Connect to the appropriate SD Connect project.
-- Import the required audio or video files from SD Connect into the desktop environment.
-
-The imported files are now available for transcription within SD Desktop.
-
-### Installing Whisper
-
-Whisper can be installed through the SD Software Installer.
-
-After installation, Whisper becomes available as a command-line tool within SD Desktop. The version provided by CSC is based on Faster-Whisper-XXL.
-
-Open a terminal inside SD Desktop and navigate to the directory containing your audio file.
-
-To transcribe a recording:
-
-```bash
-whisper recording.mp3 --model medium --threads 4
-```
-
-In this command:
-
-- `recording.mp3` is the audio file to be transcribed.
-- `--model medium` selects the Medium Whisper model.
-- `--threads 4` allows Whisper to use four CPU threads during processing.
-
-You can also specify the language of the recording:
-
-```bash
-whisper recording.mp3 --model large --language English --threads 4
-```
-
-Specifying the language may improve processing speed and help prevent incorrect language detection.
-
-For recordings containing multiple speakers, Whisper may also support speaker diarization:
-
-```bash
-whisper interview.mp4 --model large --diarize pyannote_v3.0 --num_speakers 2
-```
-
-### Working with output
-
-You can specify an output directory using the `-o` parameter:
-
-```bash
-whisper recording.mp3 --model large --language English -o transcription_results
-```
-
-Typical output files include:
-
-- Plain-text transcripts (.txt)
-- Caption files (.srt)
-- Web-compatible subtitle files (.vtt)
-- Structured transcription data (.json)
-
-Unless another location is specified, the generated files are saved within the SD Desktop environment.
-
-### Good practices
-
-- Review the transcription before using it for research purposes.
-- Verify diarization results if speaker identification is important.
-- Use the same Whisper model throughout a project whenever possible.
-- Document the model and settings used.
-- Consider whether transcription accuracy, readability or preservation of spoken-language features is most important for your intended use case.
-- Follow CSC procedures when handling, storing, or exporting sensitive data.
-- Remember that SD Desktop is designed primarily for secure data processing rather than the large-scale transcription workflows better suited to CSC supercomputers.
+    **Tutorial:** For an exercise-based tutorial on Whisper in SD Desktop, see [this exercise](https://docs.csc.fi/data/sensitive-data/tutorials/whisper-course/index.html).
+    
+    **This level is suitable when:**
+    
+    - The audio files contain sensitive or confidential information.
+    - The audio files contain personal data, healthcare data or other restricted information.
+    - Data protection requirements prevent the use of public transcription services or standard computing environments.
+    - You want to process audio files within CSC's secure sensitive data infrastructure.
+    - Data security is a higher priority than processing speed or computational performance.
+    
+    ### What is Sensitive Data Desktop?
+    
+    Sensitive Data Desktop (SD Desktop) is a secure virtual desktop environment provided by CSC for storing and analyzing sensitive research data.
+    
+    Unlike other environments described in these instructions, SD Desktop is selected primarily because of data protection requirements rather than ease of use, computational performance, or scalability.
+    
+    SD Desktop can be accessed through a web browser, and it provides a secure environment for using Whisper with sensitive research data.
+    
+    ### Prerequisites
+    
+    - Ensure that you have a CSC use account.
+    - Enable multi-factor authentication (MFA) for your CSC account.
+    - Ensure that your CSC project has both SD Desktop and SD Connect enabled.
+    - Prepare the audio files for upload.
+    - Ensure that the material may be legally processed within the secure environment.
+    
+    ### Note that
+    
+    - Files must first be uploading Through SD Connect before they can be processed in SD Desktop.
+    - SD Desktop is designed for secure processing rather than large-scale batch processing.
+    - Security measures may make some workflows differ from those used on a standard desktop computer.
+    - Whisper must be installed through the SD Software Installer before use.
+    - Larger Whisper models generally require more processing time than smaller models.
+    - Sensitive data should remain within the secure environment unless appropriate export procedures have been followed.
+    
+    ### Preparing data
+    
+    Before audio files can be processed in SD Desktop, they must be uploaded to SD Connect.
+    
+    SD Connect is a secure file-storage service that allows sensitive files to be transferred into CSC's sensitive data environment.
+    
+    Upload your audio or video file to the appropriate SD Connect project and folder using the SD Connect web interface.
+    
+    Once the upload is completed, the file will be available for import into SD Desktop.
+    
+    ### Accessing SD Desktop
+    
+    Open the SD Desktop service using your web browser and connect to your virtual desktop.
+    
+    After logging in:
+    
+    - Select the correct CSC project.
+    - Open your virtual desktop.
+    - Open the Data Gateway application.
+    - Connect to the appropriate SD Connect project.
+    - Import the required audio or video files from SD Connect into the desktop environment.
+    
+    The imported files are now available for transcription within SD Desktop.
+    
+    ### Installing Whisper
+    
+    Whisper can be installed through the SD Software Installer.
+    
+    After installation, Whisper becomes available as a command-line tool within SD Desktop. The version provided by CSC is based on Faster-Whisper-XXL.
+    
+    Open a terminal inside SD Desktop and navigate to the directory containing your audio file.
+    
+    To transcribe a recording:
+    
+    ```bash
+    whisper recording.mp3 --model medium --threads 4
+    ```
+    
+    In this command:
+    
+    - `recording.mp3` is the audio file to be transcribed.
+    - `--model medium` selects the Medium Whisper model.
+    - `--threads 4` allows Whisper to use four CPU threads during processing.
+    
+    You can also specify the language of the recording:
+    
+    ```bash
+    whisper recording.mp3 --model large --language English --threads 4
+    ```
+    
+    Specifying the language may improve processing speed and help prevent incorrect language detection.
+    
+    For recordings containing multiple speakers, Whisper may also support speaker diarization:
+    
+    ```bash
+    whisper interview.mp4 --model large --diarize pyannote_v3.0 --num_speakers 2
+    ```
+    
+    ### Working with output
+    
+    You can specify an output directory using the `-o` parameter:
+    
+    ```bash
+    whisper recording.mp3 --model large --language English -o transcription_results
+    ```
+    
+    Typical output files include:
+    
+    - Plain-text transcripts (.txt)
+    - Caption files (.srt)
+    - Web-compatible subtitle files (.vtt)
+    - Structured transcription data (.json)
+    
+    Unless another location is specified, the generated files are saved within the SD Desktop environment.
+    
+    ### Good practices
+    
+    - Review the transcription before using it for research purposes.
+    - Verify diarization results if speaker identification is important.
+    - Use the same Whisper model throughout a project whenever possible.
+    - Document the model and settings used.
+    - Consider whether transcription accuracy, readability or preservation of spoken-language features is most important for your intended use case.
+    - Follow CSC procedures when handling, storing, or exporting sensitive data.
+    - Remember that SD Desktop is designed primarily for secure data processing rather than the large-scale transcription workflows better suited to CSC supercomputers.
