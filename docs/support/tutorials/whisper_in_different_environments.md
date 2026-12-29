@@ -124,10 +124,7 @@ The table below summarizes the intended use for each level:
     - Once you have opened [Whisper Timestamped](https://huggingface.co/spaces/Xenova/whisper-word-level-timestamps), load the desired audio file.
       - Whisper Timestamped allows you to select a file from your computer or try out an example audio file to transcribe.
     - Once you have uploaded the audio file, you can set the language of the transcriptions from the lower right corner.
-    
-    ![Screenshot: Whisper Timestamped pop-up window with settings circled.](/docs/img/whisper_timestamped_settings.png 'Screenshot: Whisper Timestamped pop-up window with settings circled.')
-    
-    - Once you have chosen the language, press "Run model".
+    - After choosing the language, press "Run model".
       - Whisper Timestamped does not have any additional setting options.
     - After the model is finished running, the transcript will appear underneath the audio file. You can either copy the text from there or download the transcript.
       - The only file offered for download is JSON.
