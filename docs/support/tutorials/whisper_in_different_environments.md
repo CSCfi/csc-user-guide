@@ -638,20 +638,31 @@ The table below summarizes the intended use for each level:
     The setup is now complete, and you do not need to repeat it. The transcription script opens the container by itself.
     
     ### Uploading your recordings
-    
-    On LUMI, create a folder for your recordings:
-    
-    ```bash
+
+    1. Create a folder for the recordings you want to transcribe:
+
+    bash
     mkdir -p /scratch/project_xxx/$USER/my_audio
-    ```
     
-    Then open a terminal on your own computer, go to the folder that contains the recording, and copy it to LUMI:
+    2. Upload your recordings in the LUMI web interface:
     
-    ```bash
-    scp recording.mp3 username@lumi.csc.fi:/scratch/project_xxx/username/my_audio/
-    ```
+    Go to the front page at www.lumi.csc.fi and open the "Files" menu at the top.
+    Select your project's scratch folder, /scratch/project_xxx.
+    Open the folder with your username, and then the folder my_audio.
+    Upload the recordings from your computer. You can drag them into the browser window or select them from your folders. Wait until the upload has finished before you close the browser tab.
     
-    To copy several files, list them one after another before the address. Give every recording a different name, because the transcripts are named after the recordings.
+    3. Check that the recordings are in the right place. Run this command in the terminal:
+    
+    bash
+    ls /scratch/project_xxx/$USER/my_audio
+    
+    The names of your recordings should appear. If nothing appears, the files were uploaded to a different folder.
+    
+    Before you upload, note that:
+    
+    A single file can be up to 10 GB.
+    Every recording needs a different name, because the transcripts are named after the recordings. If a file with the same name is already in the folder, it is replaced without a warning.
+    File names should not contain spaces, because spaces cause problems in the commands. For example, use interview_1.mp3 instead of interview 1.mp3.
     
     If your recordings are in Allas, see [CSC's instructions for using Allas from LUMI](https://docs.csc.fi/data/Allas/allas_lumi/).
     
