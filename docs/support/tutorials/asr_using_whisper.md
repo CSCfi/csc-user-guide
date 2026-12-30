@@ -45,7 +45,7 @@ This guide helps you choose the most suitable environment for your needs and pro
 
 The guide is intended for users with varying levels of technical expertise, from beginners looking for a simple transcription solution to advanced users working with large datasets or sensitive research data.
 
-Open the guide: (LINK TO BE ADDED)
+Open the guide: [**Whisper in different environments**](whisper_in_different_environments.md)
 
 ## Not sure where to start?
 
