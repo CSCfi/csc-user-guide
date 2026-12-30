@@ -50,11 +50,11 @@ The Project Manager can also close the CSC Project earlier through the MyCSC por
 
 If the CSC Project closure was unintentional, the Project Manager should contact CSC as soon as possible at servicedesk@csc.fi. Upon request from the Project Manager, the CSC Project can be re-opened or temporary access to services can be provided.
 
-Content cannot be retrieved after 90 days from the CSC Project closure.
+Content cannot be retrieved after 30 days from Student and 90 days from the other CSC Project's closure.
 
 #### What happens after a Project is closed
 
-Users are not able to use the services which have been applied for the Project and all content in services will be deleted 90 days after Project closure, unless otherwise agreed. For example, published data may be kept in the Fairdata IDA service in accordance with the service's terms of use.
+Users are not able to use the services which have been applied for the Project and all content in services will be deleted 30 days after Student and 90 days after other Project's closure, unless otherwise agreed. For example, published data may be kept in the Fairdata IDA service in accordance with the service's terms of use.
 
 | Service | What happens right after Project is closed |
 | -- | -- |
@@ -67,6 +67,6 @@ Users are not able to use the services which have been applied for the Project a
 
 !!! Note 
     
-    All content in services will be deleted 90 days after Project closure. If you need a confirmation after all content has been deleted from services, please contact Service Desk.
+    All content in services will be deleted 30 days after Student and 90 days after other Project's closure. If you need a confirmation after all content has been deleted from services, please contact Service Desk.
 
 

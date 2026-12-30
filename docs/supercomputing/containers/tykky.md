@@ -89,21 +89,24 @@ automatically used. You can get back to your previous environment with `tykky de
 An example of a suitable `env.yml` file would be:
 
 ```yaml
+# Illustrative example only. Versions may be outdated, so don't copy as-is.
 channels:
   - conda-forge
 dependencies:
-  - python=3.8.8
-  - scipy
-  - nglview
+  - python=3.15.3
+  - scipy=1.18.1
+  - nglview=4.0.1
 ```
 
-!!! info
+!!! info "Note"
     The `channels` field lists which channels the packages should be pulled from
     to this environment, whereas the `dependencies` field lists the actual Conda
     packages that will be installed into the environment. Note that Conda uses a
     channel priority for determining where to install packages from, i.e. it tries
     to first install packages from the first listed channel. If no package versions
-    are specified, Conda always installs the latest versions.
+    are specified, Conda always installs the latest versions. However, we recommend
+    always pinning specific versions to keep your environment reproducible, stable
+    and secure.
 
 2) Create a new directory `<install_dir>` for the installation. `/projappl/<your_project>/...`
    is recommended.

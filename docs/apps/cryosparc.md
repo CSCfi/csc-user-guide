@@ -56,6 +56,13 @@ are available at path:
 Before you can log in to Roihu using SSH, you need to configure your SSH keys,
 register your public key in MyCSC, and create a short-lived SSH certificate.
 
+For those who wish to use topaz software within the cryoSPARC 
+software, the CSC-installed binary for topaz software is available at the following location:
+
+```bash 
+/appl/soft/manual/bio/aarch64/topaz/0.3.21-gpu/bin/topaz 
+```
+
 Please consult our documentation on:
 
 - [How to connect to CSC supercomputers](../supercomputing/connecting/index.md)
@@ -66,6 +73,8 @@ Please consult our documentation on:
     CryoSPARC users may not use web interfaces for logging in to Roihu as
     login nodes are randomly assigned. Please note that each user is assigned
     to a specific login node with a specific port range for CryoSPARC usage.
+
+
 
 ## References
 
