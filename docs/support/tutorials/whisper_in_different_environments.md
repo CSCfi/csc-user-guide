@@ -2,7 +2,7 @@
 
 Whisper is a general-purpose speech recognition model that can be used for transcription, captioning, and speech analysis. The way Whisper is used can vary depending on the user's technical expertise, available time, and the size of the dataset.
 
-This guide presents five environements:
+This guide presents five environments:
 
 - [Environment 1: Platform-based use through Hugging Face](#level1)
 - [Environment 2: Use in CSC's AI Inference platform AITTA](#level2) 
