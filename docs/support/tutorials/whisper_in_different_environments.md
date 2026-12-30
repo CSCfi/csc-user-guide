@@ -158,6 +158,7 @@ The table below summarizes the intended use for each environment:
     - Document the model, space, and settings used.
     - If the transcription is used for linguistic research, evaluate whether the chosen model preserves the level of detail required for analysis.
 
+---
 
 ## <a id="level2"></a>  Environment 2 – Whisper through LUMI AI Factory's AI Inference platform Aitta
 
