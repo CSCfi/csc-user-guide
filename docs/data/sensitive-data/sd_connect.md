@@ -25,33 +25,35 @@ You can browse through the main topics of the manual using the navigation bar on
 
     ---
 
-    - User-friendly interface fully compatible with Chrome web browser.
-    - Accessible via web browser from your computer (Mac, Linux, or Windows) and any location (no need to install specific programs or use a VPN).
-    - Uploads up to 100 GB are automatically encrypted and decrypted during upload and download via a web browser. For larger uploads, a programmatic tool (SD-lock/unlock) is available. Automated encryption key management.
-    - Enhanced login security with multi-factor authentication (MFA).
-    - Supports encryption and storage of any file type: text files, images, audio files, video, and genetic data (default space 10 TB, if additional space is required, [contact CSC Service Desk](../../support/contact.md)).
- 
-
+    - User-friendly **web interface** supported in Google Chrome, with **command-line tools** available for advanced workflows.
+    - Accessible from **Mac, Linux, or Windows** without installing additional software or using a VPN.
+    - **Automatic encryption and decryption** of files, with encryption keys managed by the service.
+    - Supports secure storage of **any file type**, including documents, images, audio, video, and genomic data.
+    - Provides **10 TB of storage by default** per CSC project, with additional capacity available upon request.
+    - Enables **secure data sharing and transfers** between CSC projects.
+    - Enhanced login security with **multi-factor authentication (MFA)**.
 
 - :material-close-circle:{ .lg .middle } **Limitations**
   { .error-card }
 
+    ---
 
-    Known temporary issues:
+    - A known issue in **Firefox** affects downloads, requiring users to clear their browsing history and cached data after each download. Firefox private browsing mode is not supported. **Google Chrome is recommended.**
+    - Browser-based **uploads and downloads are limited to 100 GB per operation**. Larger transfers require command-line tools.
+    - **Transfer speeds** depend on network connectivity, available bandwidth, and network traffic. Organisational security settings may restrict downloads.
+    - Files are stored as encrypted objects and **cannot be edited directly** in SD Connect. Plan your dataset structure before uploading.
+    - SD Connect does not provide **file versioning or backups**. Maintain separate backup copies of important datasets.
+    - **All files must be encrypted**, including non-sensitive files. Only files encrypted using SD Connect are visible through SD Desktop.
+    - Storage consumption uses **Billing Units**, available free of charge for eligible research by researchers affiliated with Finnish organisations and their collaborators.
+    - Data are **permanently deleted 90 days** after CSC project closure or expiration.
+    - CSC projects **created before 2013** are incompatible with the current web interface and will not be displayed. Contact servicedesk@csc.fi (subject: SD Connect) for assistance.
+    - Accessing files stored using earlier versions may require additional steps:
+        - Files stored **before September 2026** may require bucket name conversion.
+        - Files uploaded **before October 2024** require manual decryption.
 
-    - Firefox in private mode is not supported.
-    - CSC projects created before 2013 are incompatible with the current user interface and will not be displayed. For assistance, please contact servicedesk@csc.fi (subject: SD Connect)
-    - Files stored with earlier versions can still be accessed, but additional steps may be required. Accessing files before September 2026 may require [bucket name conversion](./sd-connect-conversion.md), while files uploaded before October 2024 require [manual decryption](./sd-connect-download.md))
-  
 </div>
-
-### General considerations:
-
-- SD Connect is based on an object storage solution. Files are stored as objects, which consist of file segments and cannot be directly edited. All files stored in SD Connect, whether sensitive or non-sensitive (e.g., scripts), must be encrypted.
-- The storage space remains available as long as the CSC project is active. All data will be deleted 90 days after account termination or project closure, according to [CSC's General Terms of Use](https://research.csc.fi/general-terms-of-use).
-- CSC does not provide backups of the data stored in SD Connect. Therefore, we advise you to maintain **backups** of important datasets.
-- Only files encrypted using SD Connect are visible via SD Desktop services.
-- **Consider network connection when transferring large files. Transfer speed can vary significantly depending on the connection type, available bandwidth and network traffic**. For example, a 50 GB file upload takes approximately 1 hour and 30 minutes using a connection with measured speeds of 60 Mbps download and 80 Mbps upload.
+     
+        - 
 
 
 !!! Note 
