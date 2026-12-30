@@ -38,18 +38,20 @@ You can browse through the main topics of the manual using the navigation bar on
 
     ---
 
-    - A known issue in **Firefox** affects downloads, requiring users to clear their browsing history and cached data after each download. Firefox private browsing mode is not supported. **Google Chrome is recommended.**
+ 
+    - SD Connect does not provide **file versioning or backups**. Maintain separate backup copies of important datasets.
+    - Files are stored as encrypted objects and **cannot be edited directly** in SD Connect. Plan your dataset structure before uploading.
+    - **All files must be encrypted**, including non-sensitive files. Only files encrypted using SD Connect are visible through SD Desktop.
     - Browser-based **uploads and downloads are limited to 100 GB per operation**. Larger transfers require command-line tools.
     - **Transfer speeds** depend on network connectivity, available bandwidth, and network traffic. Organisational security settings may restrict downloads.
-    - Files are stored as encrypted objects and **cannot be edited directly** in SD Connect. Plan your dataset structure before uploading.
-    - SD Connect does not provide **file versioning or backups**. Maintain separate backup copies of important datasets.
-    - **All files must be encrypted**, including non-sensitive files. Only files encrypted using SD Connect are visible through SD Desktop.
     - Storage consumption uses **Billing Units**, available free of charge for eligible research by researchers affiliated with Finnish organisations and their collaborators.
     - Data are **permanently deleted 90 days** after CSC project closure or expiration.
+    - A known issue in **Firefox** affects downloads, requiring users to clear their browsing history and cached data after each download. Firefox private browsing mode is not supported. **Google Chrome is recommended.**
     - CSC projects **created before 2013** are incompatible with the current web interface and will not be displayed. Contact servicedesk@csc.fi (subject: SD Connect) for assistance.
     - Accessing files stored using earlier versions may require additional steps:
         - Files stored **before September 2026** may require bucket name conversion.
         - Files uploaded **before October 2024** require manual decryption.
+
 
 </div>
 
