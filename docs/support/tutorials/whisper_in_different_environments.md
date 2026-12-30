@@ -664,7 +664,7 @@ The table below summarizes the intended use for each level:
     - Every recording needs a different name, because the transcripts are named after the recordings. If a file with the same name is already in the folder, it is replaced without a warning.
     - File names should not contain spaces, because spaces cause problems in the commands. For example, use interview_1.mp3 instead of interview 1.mp3.
     
-    If your recordings are in Allas, see [CSC's instructions for using Allas from LUMI](https://docs.csc.fi/data/Allas/allas_lumi/).
+    If your recordings are in Allas, see [CSC's instructions for using Allas from LUMI](../../data/Allas/allas_lumi.md).
     
     ### Running a transcription
     
@@ -764,7 +764,7 @@ The table below summarizes the intended use for each level:
 
 ??? default "(click to reveal content)"
 
-    **Tutorial:** For an exercise-based tutorial on Whisper in SD Desktop, see [this exercise](https://docs.csc.fi/data/sensitive-data/tutorials/whisper-course/index.html).
+    **Tutorial:** For an exercise-based tutorial on Whisper in SD Desktop, see [this exercise](../../data/sensitive-data/tutorials/whisper-course.md).
     
     **This level is suitable when:**
     
