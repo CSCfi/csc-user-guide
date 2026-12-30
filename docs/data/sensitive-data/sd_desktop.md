@@ -28,6 +28,7 @@ Sensitive Data (SD) Desktop allows you to analyze sensitive research data from y
 
 ## Key features and limitations
 
+
 <div class="grid cards" markdown>
 
 - :material-check-circle:{ .lg .middle } **Key features**
@@ -35,32 +36,33 @@ Sensitive Data (SD) Desktop allows you to analyze sensitive research data from y
 
     ---
 
-
-    * Accessible from any operating system (Mac, Linux or Windows) via a web browser (e.g., Google Chrome, Firefox) from the public internet (without the need to install a client or use a VPN).  
-    
-    * Only members of the same CSC project can access the virtual desktop. Multiple desktops can be created under one CSC project.
-    
-    * Multiple pre-built computing options (Linux Ubuntu OS) are available (for simple statistical analysis and machine learning). Supports analysis of any data type: text files, images, audio files, video, and genetic data. Further customization is possible by writing to [CSC Service Desk](../../support/contact.md) (subject: Sensitive data).
-    
-    * The secure analysis environment is isolated from the internet. The only way to import and export data is via the SD Connect service.
-
-
+    - Accessible from **Mac, Linux, or Windows** through a web browser (Google Chrome or Firefox), without installing additional software or using a VPN.
+    - Provides a **secure, isolated computing environment** for analysing sensitive research data, hosted in Finland.
+    - Offers **five preconfigured Linux environments (Ubuntu)** suitable for tasks ranging from statistical analysis to machine learning.
+    - Includes commonly used **open-source tools**, such as Python, R, and LibreOffice. Additional tools can be provided through containers.
+    - Supports the analysis of **different data types**, including documents, images, audio, video, and genomic data.
+    - Access is restricted to **authorized CSC project members**, with support for multiple virtual desktops within the same project.
+    - SD Desktop can be used to process research data via a CSC project Academic type, register data only via a CSC project Secondary Use type. 
+    - Supports **persistent storage volumes** of 200 GB, 500 GB, or 1 TB, with additional capacity available upon request. Multiple volumes can be attached to a virtual desktop.
+    - Integrates with **SD Connect** for securely importing and exporting data.
 
 - :material-close-circle:{ .lg .middle } **Limitations**
   { .error-card }
 
-
     ---
 
-    * The project manager or group leader should regularly check project members in MyCSC and verify who can access SD Desktop or SD Connect. Remove members who no longer need access to the data.
-
-    * Only open-source software is available.
-
-    * We do not provide virtual desktops with GPUs or Windows operating systems. 
+    - The analysis environment is **isolated from the internet**. Data must be imported from and results exported to SD Connect.
+    - Only the CSC project manager can export results from the secure environment, following the appropriate process. 
+    - Only **open-source software** is supported. Additional software must be provided through compatible containers.
+    - Virtual desktops run **Linux only**. Windows virtual desktops are not available, GPU is available only upon request. 
+    - Each CSC project can create **up to six virtual desktops**.
+    - **Copy-and-paste functionality and results export are restricted** for security reasons.
+    - Only **encrypted data stored in SD Connect** can be imported into SD Desktop.
+    - SD Desktop consumes **Cloud-type Billing Units**, available free of charge for eligible academic research.
+    - All data saved on the virtual desktop or storage volume are **permanently deleted 90 days** after CSC project closure or expiration.
+    - Virtual desktop created before September 28, 2026 will be deprecated in June 2027. 
 
 </div>
-
-
 
 ## Your next steps in this guide:
 
