@@ -6,7 +6,6 @@
 ## On this page: 
 
 - [Overview](#overview): understand the key features and limitations
-- [General considerations](#general-considerations): learn what to consider before getting started
 
 
 ## Overview
