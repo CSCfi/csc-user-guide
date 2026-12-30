@@ -1,59 +1,59 @@
-# Whisper – Instructions for different usage levels
+# Whisper – Instructions for different environments
 
 Whisper is a general-purpose speech recognition model that can be used for transcription, captioning, and speech analysis. The way Whisper is used can vary depending on the user's technical expertise, available time, and the size of the dataset.
 
-This guide presents five levels of usage:
+This guide presents five environements:
 
-- [Level 1: Platform-based use through Hugging Face](#level1)
-- [Level 2: Use in CSC's AI Inference platform AITTA](#level2) 
-- [Level 3: Running Whisper locally](#level3)
-- [Level 4: Advanced use in CSC computing environment](#level4)
-- [Level 5: Whisper on Sensitive Data Desktop (SD Desktop)](#level5)
+- [Environment 1: Platform-based use through Hugging Face](#level1)
+- [Environment 2: Use in CSC's AI Inference platform AITTA](#level2) 
+- [Environment 3: Running Whisper locally](#level3)
+- [Environment 4: Advanced use in CSC computing environment](#level4)
+- [Environment 5: Whisper on Sensitive Data Desktop (SD Desktop)](#level5)
 
 ## Choosing an environment for Whisper
 
 Whisper can be used through a variety of platforms and environments. The most suitable option depends on factors such as the size of the dataset, the level of control required, available computational resources, data sensitivity, and the user's technical expertise.
 
-Some environments prioritize ease of use, while others provide greater flexibility and support for advanced workflows. In general, moving to higher usage levels provides more control over model selection, transcription parameters, and output formats, but may require additional technical knowledge.
+Some environments prioritize ease of use, while others provide greater flexibility and support for advanced workflows. In general, more technical environments provide more control over model selection, transcription parameters, and output formats, but may require additional technical knowledge.
 
 
-The table below summarizes the intended use for each level:
+The table below summarizes the intended use for each environment:
 
-| Level | Intended use |
+| Environment | Intended use |
 |---|---|
-| Level 1 (External platforms i.e. Hugging Face) | More control over model selection and transcription settings without requiring command-line skills. |
-| Level 2 (AITTA) | Access to Whisper through CSC's AI Inference platform. |
-| Level 3 (Local Installation) | Running Whisper directly on your own computer. |
-| Level 4 (CSC's supercomputer LUMI) | Large-scale processing, research workflows, and reproducible transcription pipelines. |
-| Level 5 (Sensitive Data Desktop) | Processing sensitive and confidential data in a secure environment. |
+| Environment 1 (External platforms i.e. Hugging Face) | More control over model selection and transcription settings without requiring command-line skills. |
+| Environment 2 (AITTA) | Access to Whisper through CSC's AI Inference platform. |
+| Environment 3 (Local Installation) | Running Whisper directly on your own computer. |
+| Environment 4 (CSC's supercomputer LUMI) | Large-scale processing, research workflows, and reproducible transcription pipelines. |
+| Environment 5 (Sensitive Data Desktop) | Processing sensitive and confidential data in a secure environment. |
 
-## Which level should you choose?
+## Which environment should you choose?
 
-**Choose Level 1 (Hugging Face) if:**
+**Choose environment 1 (Hugging Face) if:**
 
 - You want to experiment with different Whisper model sizes.
 - You want access to additional features such as translation or timestamps.
 - You do not want to use command-line tools.
 
-**Choose Level 2 (AITTA) if:**
+**Choose environment 2 (AITTA) if:**
 
 - You want to use Whisper through CSC's AI services.
 - You are processing more than a few individual files.
 
-**Choose Level 3 (Local Installation) if:**
+**Choose environment 3 (Local Installation) if:**
 
 - You want to run Whisper on your own computer.
 - You have a frequent need to use Whisper and want direct access to the software.
 - Your computer has sufficient processing power for the selected model.
 
-**Choose Level 4 (CSC's supercomputer LUMI) if:**
+**Choose environment 4 (CSC's supercomputer LUMI) if:**
 
 - You are working with large datasets.
 - You need reproducible research workflows.
 - You want complete control over model selection, parameters and output formats.
 - You need to automate transcription of multiple files.
 
-**Choose Level 5 (Sensitive Data Desktop) if:**
+**Choose environment 5 (Sensitive Data Desktop) if:**
 
 - The recording contains sensitive, confidential, or restricted data.
 - Data protection requirements prevent the use of external services.
@@ -61,11 +61,11 @@ The table below summarizes the intended use for each level:
 
 ---
 
-## <a id="level1"></a> Level 1 – Using Whisper through external platforms (e.g. Hugging Face)
+## <a id="level1"></a> Environment 1 – Using Whisper through external platforms (e.g. Hugging Face)
 
 ??? default "(click to reveal content)"
 
-    **This level is suitable when:**
+    **This environment is suitable when:**
     
     - You want more control over Whisper settings and model selection.
     - You do not want to use command-line tools.
@@ -159,11 +159,11 @@ The table below summarizes the intended use for each level:
     - If the transcription is used for linguistic research, evaluate whether the chosen model preserves the level of detail required for analysis.
 
 
-## <a id="level2"></a>  Level 2 – Whisper through LUMI AI Factory's AI Inference platform Aitta
+## <a id="level2"></a>  Environment 2 – Whisper through LUMI AI Factory's AI Inference platform Aitta
 
 ??? default "(click to reveal content)"
 
-    **This level is suitable when:**
+    **This environment is suitable when:**
     
     - You want to use Whisper without installing the software or managing computing resources.
     - You want to access Whisper through CSC's AI inference service.
@@ -353,11 +353,11 @@ The table below summarizes the intended use for each level:
 
 ---
 
-## <a id="level3"></a>  Level 3 – Running Whisper locally
+## <a id="level3"></a>  Environment 3 – Running Whisper locally
 
 ??? default "(click to reveal content)"
 
-    **This level is suitable when:**
+    **This environment is suitable when:**
     
     - You want to run Whisper directly on your own computer.
     - You need more control over transcription settings and model selection than browser-based services provide.
@@ -542,18 +542,18 @@ The table below summarizes the intended use for each level:
 
 ---
 
-## <a id="level4"></a>  Level 4 – Advanced use in CSC supercomputing environment LUMI
+## <a id="level4"></a>  Environment 4 – Advanced use in CSC supercomputing environment LUMI
 
 ??? default "(click to reveal content)"
 
-    **This level is suitable when:**
+    **This environment is suitable when:**
     
     - You are processing large datasets or many files.
     - You need reproducible workflows.
     - You want to choose the Whisper model yourself.
     - You need structured output for analysis (JSON).
     
-    This level uses ready-made scripts from the course repository [open-speech-model](https://github.com/mahnoormahnoorr/open-speech-model).
+    This environment uses ready-made scripts from the course repository [open-speech-model](https://github.com/mahnoormahnoorr/open-speech-model).
     
     ### Prerequisites
     
@@ -566,7 +566,7 @@ The table below summarizes the intended use for each level:
     
     ### Note that
     
-    - **Personal data:** Recordings of identifiable people are usually personal data. Before processing personal data on LUMI, you must agree to LUMI's data processing terms and complete a description of the processing (see [LUMI terms and policies](https://lumi-supercomputer.eu/termsandpolicies/)). For sensitive data, use Level 5.
+    - **Personal data:** Recordings of identifiable people are usually personal data. Before processing personal data on LUMI, you must agree to LUMI's data processing terms and complete a description of the processing (see [LUMI terms and policies](https://lumi-supercomputer.eu/termsandpolicies/)). For sensitive data, use environment 5.
     - **Output:** The scripts produce plain text and JSON. They do not produce subtitle files, speaker labels or translations.
     
     ### Setting up (once)
@@ -760,13 +760,13 @@ The table below summarizes the intended use for each level:
 
 ---
 
-## <a id="level5"></a> Level 5 – Whisper on Sensitive Data Desktop
+## <a id="level5"></a> Environment 5 – Whisper on Sensitive Data Desktop
 
 ??? default "(click to reveal content)"
 
     **Tutorial:** For an exercise-based tutorial on Whisper in SD Desktop, see [this exercise](../../data/sensitive-data/tutorials/whisper-course.md).
     
-    **This level is suitable when:**
+    **This environment is suitable when:**
     
     - The audio files contain sensitive or confidential information.
     - The audio files contain personal data, healthcare data or other restricted information.
