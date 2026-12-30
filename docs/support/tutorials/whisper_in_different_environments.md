@@ -712,7 +712,7 @@ The table below summarizes the intended use for each level:
     | Large-v3 | `openai/whisper-large-v3` |
     | Turbo (default) | `openai/whisper-large-v3-turbo` |
     
-    Larger models generally make fewer errors, but they often leave out repetitions, hesitations and filler words. See LINK for more guidance.
+    Larger models generally make fewer errors, but they often leave out repetitions, hesitations and filler words. See [HERE](whisper_model_size_selection.md) for more guidance.
     
     ### Following the job
     
