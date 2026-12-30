@@ -619,6 +619,7 @@ The table below summarizes the intended use for each level:
        ```bash
        python -m venv venv --system-site-packages
        source venv/bin/activate
+       export PYTHONPATH=$PWD/venv/lib/python3.12/site-packages:$PYTHONPATH
        pip install --upgrade pip "certifi>=2026.10.19"
        pip install --no-cache-dir -r requirements.txt
        exit
@@ -627,11 +628,12 @@ The table below summarizes the intended use for each level:
        These commands:
     
        - Create a folder called `venv`, where the packages are stored, and start using it.
+       - Tell Python to use the packages in venv before the ones in the container
        - Update pip, the tool that installs Python packages, and its security certificates.
        - Install the packages listed in `requirements.txt`.
        - Close the container.
     
-       The installation can take a few minutes, and a lot of text appears while it runs. It is finished when the last line starts with your username again. If you see a line starting with ERROR, the installation did not succeed.
+       The installation can take a few minutes, and a lot of text appears while it runs. You may see a line starting with ERROR: pip's dependency resolver, followed by lines about packages such as vllm or sentence-transformers, and messages such as Can't uninstall 'transformers'. You can ignore these, because the transcription script does not use the packages with conflicts, and the correct versions are installed in your venv folder. The installation has succeeded if you see a line starting with Successfully installed near the end. When everything is finished, the last line starts with your username again.
     
     The setup is now complete, and you do not need to repeat it. The transcription script opens the container by itself.
     
