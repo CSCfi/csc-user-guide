@@ -36,7 +36,6 @@ Whisper can be used through several different platforms and services, ranging fr
 
 This guide helps you choose the most suitable environment for your needs and provides instructions for using Whisper in:
 
-- Video.CSC
 - Hugging Face
 - CSC's AI Inference platform AITTA
 - Local installation
