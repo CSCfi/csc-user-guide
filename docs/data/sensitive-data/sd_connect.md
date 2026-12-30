@@ -51,10 +51,6 @@ You can browse through the main topics of the manual using the navigation bar on
         - Files stored **before September 2026** may require bucket name conversion.
         - Files uploaded **before October 2024** require manual decryption.
 
-</div>
-     
-        - 
-
 
 !!! Note 
     When processing data under the Secondary Use of Health and Social Data Act, specific audited processes must be followed to comply with the law and Findata's regulation. For processing secondary use health and social data, please check the instructions in a separate guide: [Accessing secondary use data via SD services](secondarydata-access.md) to learn about the precise requirements for accessing datasets provided by the Findata authority or public registers.
