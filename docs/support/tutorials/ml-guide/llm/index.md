@@ -71,11 +71,10 @@ to prepare a Faiss vector store using popular embedding models.
 
 ### Post-training
 
-Post-training means all further training of a pre-trained model. Common post-training methods are:
-* Supervised fine-tuning (SFT) trains the LLM on a dataset of examples, in order to adapt it to specific tasks, such as answering questions, or to specific domains, for example medical or literature. Instruction fine-tuning is a form of SFT where the examples are instructions with their desired responses.
-* Preference optimization trains the LLM on pairs of better and worse responses to the same prompt, so that it learns to favor the better ones. A common method is Direct Preference Optimization (DPO).
+Post-training (sometimes referred to as “alignment”) is a key component of modern LLMs, and the way to “teach” models how to answer in a way that humans like, and how to reason. Common post-training methods are:
+* Supervised fine-tuning (SFT) trains the LLM on a dataset of examples, in order to adapt it to specific tasks, such as answering questions, or to specific domains, for example medical or literature. Instruction fine-tuning is one of the most common SFT methods, where the examples are instructions with their desired responses.
+* Direct Preference Optimization (DPO) trains the LLM on pairs of better and worse responses to the same prompt, so that it learns to favor the better ones.
 * Reinforcement learning (RL) trains the LLM on a reward calculated from its own responses. In reinforcement learning from human feedback (RLHF) the reward comes from a model trained on human preferences. In reinforcement learning with verifiable rewards (RLVR) it comes from an automatic check, for example whether the answer to a mathematics problem is correct.
-* Knowledge distillation trains a smaller LLM to imitate the outputs of a larger one.
 
 These methods are often combined, for example SFT followed by preference optimization or RL. Our post-training guide covers some common fine-tuning methods and examples. The following subsection may be relevant for post-tuning:
 
