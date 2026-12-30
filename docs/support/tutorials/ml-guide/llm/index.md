@@ -16,7 +16,7 @@ It is part of our [Machine learning guide](index.md).
 
 - [Quantization in LLMs](quantization.md)
 
-- [Fine-tuning LLMs](fine-tuning.md)
+- [Post-training LLMs](finetune_reorgnized.md)
 
 
 ## LLM life-cycle
@@ -71,13 +71,15 @@ to prepare a Faiss vector store using popular embedding models.
 
 ### Post-training
 
-Fine-tuning, including instruction fine-tuning, means adapting the LLM
-to specific tasks, such as answering questions, or for specific
-domains, for example medical literature.
+Post-training means all further training of a pre-trained model. Common post-training methods are:
+* Supervised fine-tuning (SFT) trains the LLM on a dataset of examples, in order to adapt it to specific tasks, such as answering questions, or to specific domains, for example medical or literature. Instruction fine-tuning is a form of SFT where the examples are instructions with their desired responses.
+* Preference optimization trains the LLM on pairs of better and worse responses to the same prompt, so that it learns to favor the better ones. A common method is Direct Preference Optimization (DPO).
+* Reinforcement learning (RL) trains the LLM on a reward calculated from its own responses. In reinforcement learning from human feedback (RLHF) the reward comes from a model trained on human preferences. In reinforcement learning with verifiable rewards (RLVR) it comes from an automatic check, for example whether the answer to a mathematics problem is correct.
+* Knowledge distillation trains a smaller LLM to imitate the outputs of a larger one.
 
-The following subsections may be relevant for fine-tuning:
+These methods are often combined, for example SFT followed by preference optimization or RL. Our post-training guide covers some common fine-tuning methods and examples. The following subsection may be relevant for post-tuning:
 
-- [Fine-tuning LLMs on CSC supercomputers](fine-tuning.md)
+- [Post-training LLMs](finetune_reorgnized.md)
 
 
 ### Pre-training
