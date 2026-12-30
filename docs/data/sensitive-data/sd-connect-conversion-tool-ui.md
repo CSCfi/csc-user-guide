@@ -188,6 +188,22 @@ In this final step if the converted bucket has -conv suffix the original incompa
 * Finally, re-login to SD Connect. Labels should have been removed. In your buckets you should now see bucket size, item size and also the sharing information.
 
 
+!!! warning "Empty bucket after conversion"
+
+    After conversion, your browser may still be using outdated cached metadata, causing the bucket to appear empty even though the data is still available.
+
+    To resolve this issue, **clear the stored site data in your own web browser.**
+
+    **Instructions for Google Chrome and Microsoft Edge:**
+
+    1. Open SD Connect in your browser.
+    2. Click the icon next to the URL in the browser's address bar.
+    3. Select **Site settings**.
+    4. Find and select **Delete data** or **Clear data**.
+    5. Reload SD Connect and sign in again if prompted.
+
+    **Important:** This action clears locally stored site data and may remove cookies, requiring you to sign in again.
+
 ### 2.8 Any issues
 
 If you have problems during conversion, please follow these steps:
