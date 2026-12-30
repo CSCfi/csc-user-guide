@@ -571,7 +571,7 @@ The table below summarizes the intended use for each level:
     
     ### Setting up (once)
     
-    In all commands, replace `project_xxx` with your LUMI project number and `username` with your LUMI username.
+    In all commands, replace `project_xxx` with your LUMI project number.
     
     1. Log in to LUMI at [www.lumi.csc.fi](https://www.lumi.csc.fi/). On the front page, select "Login node shell". You can also find it in the "Tools" menu.
     
