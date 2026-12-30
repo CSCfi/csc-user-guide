@@ -577,87 +577,68 @@ The table below summarizes the intended use for each environment:
     
     2. Download the course repository to LUMI. It contains the ready-made scripts that run Whisper, including `transcribe.sh`, which you will use to transcribe your recordings. Execute these commands in the terminal:
     
-       ```bash
-       mkdir -p /scratch/project_xxx/$USER
-       cd /scratch/project_xxx/$USER
-       git clone https://github.com/mahnoormahnoorr/open-speech-model.git
-       cd open-speech-model
-       mkdir -p logs
-       ```
-    
-       These commands:
-    
-       - Create a folder for you in your project's storage area and open it.
-       - Download the repository into a new folder called `open-speech-model` and open that folder.
-       - Create an empty folder called "logs" inside it.
-    
-       Each time you run a transcription, LUMI saves a log file in the logs folder. It is a text file that shows how the transcription went and any error messages. Do not skip creating this folder, because LUMI cannot save the log files without it.
+        ```bash
+        mkdir -p /scratch/project_xxx/$USER
+        cd /scratch/project_xxx/$USER
+        git clone https://github.com/mahnoormahnoorr/open-speech-model.git
+        cd open-speech-model
+        mkdir -p logs
+        ```
+        
+        These commands:
+        
+        - Create a folder for you in your project's storage area and open it.
+        - Download the repository into a new folder called `open-speech-model` and open that folder.
+        - Create an empty folder called "logs" inside it.
+        
+        Each time you run a transcription, LUMI saves a log file in the logs folder. It is a text file that shows how the transcription went and any error messages. Do not skip creating this folder, because LUMI cannot save the log files without it.
     
     3. Open the software container. This is a ready-made package, provided on LUMI, that contains most of the software Whisper needs. Execute these commands in the terminal:
     
-       ```bash
-       module load Local-LAIF lumi-aif-singularity-bindings
-       export SIF=/appl/local/laifs/containers/lumi-multitorch-u24r72f21m50t211-20260929_104918/lumi-multitorch-full-u24r72f21m50t211-20260929_104918.sif
-       singularity shell "$SIF"
-       ```
-    
-       These commands:
-    
-       - Prepare LUMI for using the container.
-       - Tell LUMI which container to use.
-       - Open the container.
+        ```bash
+        module load Local-LAIF lumi-aif-singularity-bindings
+        export SIF=/appl/local/laifs/containers/lumi-multitorch-u24r72f21m50t211-20260929_104918/lumi-multitorch-full-u24r72f21m50t211-20260929_104918.sif
+        singularity shell "$SIF"
+        ```
+        
+        These commands:
+        
+        - Prepare LUMI for using the container.
+        - Tell LUMI which container to use.
+        - Open the container.
     
     4. Install the Python packages that the transcription script uses. They are listed in the repository's `requirements.txt` file. The most important ones for transcription are:
     
-       - Transformers, which downloads and runs the Whisper models.
-       - Librosa and Soundfile, which read audio files.
+        - Transformers, which downloads and runs the Whisper models.
+        - Librosa and Soundfile, which read audio files.
+        
+        The file also contains packages for other scripts in the repository, such as those for evaluating models. They are installed at the same time.
+        
+        Execute these commands in the terminal, after the word `Apptainer>`:
+        
+        ```bash
+        python -m venv venv --system-site-packages
+        source venv/bin/activate
+        export PYTHONPATH=$PWD/venv/lib/python3.12/site-packages:$PYTHONPATH
+        pip install --upgrade pip "certifi>=2026.10.19"
+        pip install --no-cache-dir -r requirements.txt
+        exit
+        ```
+        
+        These commands:
+        
+        - Create a folder called `venv`, where the packages are stored, and start using it.
+        - Tell Python to use the packages in venv before the ones in the container.
+        - Update pip, the tool that installs Python packages, and its security certificates.
+        - Install the packages listed in `requirements.txt`.
+        - Close the container.
     
-       The file also contains packages for other scripts in the repository, such as those for evaluating models. They are installed at the same time.
-    
-       Execute these commands in the terminal, after the word `Apptainer>`:
-    
-       ```bash
-       python -m venv venv --system-site-packages
-       source venv/bin/activate
-       export PYTHONPATH=$PWD/venv/lib/python3.12/site-packages:$PYTHONPATH
-       pip install --upgrade pip "certifi>=2026.10.19"
-       pip install --no-cache-dir -r requirements.txt
-       exit
-       ```
-    
-       These commands:
-    
-       - Create a folder called `venv`, where the packages are stored, and start using it.
-       - Tell Python to use the packages in venv before the ones in the container.
-       - Update pip, the tool that installs Python packages, and its security certificates.
-       - Install the packages listed in `requirements.txt`.
-       - Close the container.
-    
-       The installation can take a few minutes, and a lot of text appears while it runs. You may see a line starting with ERROR: pip's dependency resolver, followed by lines about packages such as vllm or sentence-transformers, and messages such as Can't uninstall 'transformers'. You can ignore these, because the transcription script does not use the packages with conflicts, and the correct versions are installed in your venv folder. The installation has succeeded if you see a line starting with Successfully installed near the end. When everything is finished, the last line starts with your username again.
+        The installation can take a few minutes, and a lot of text appears while it runs. You may see a line starting with ERROR: pip's dependency resolver, followed by lines about packages such as vllm or sentence-transformers, and messages such as Can't uninstall 'transformers'. You can ignore these, because the transcription script does not use the packages with conflicts, and the correct versions are installed in your venv folder. The installation has succeeded if you see a line starting with Successfully installed near the end. When everything is finished, the last line starts with your username again.
     
     The setup is now complete, and you do not need to repeat it. The transcription script opens the container by itself.
     
     ### Uploading your recordings
 
-    1. Create a folder for the recordings you want to transcribe:
-
-    bash
-    mkdir -p /scratch/project_xxx/$USER/my_audio
-    
-    2. Upload your recordings in the LUMI web interface:
-    
-    - Go to the front page at www.lumi.csc.fi and open the "Files" menu at the top.
-    - Select your project's scratch folder, /scratch/project_xxx.
-    - Open the folder with your username, and then the folder my_audio.
-    - Upload the recordings from your computer. You can drag them into the browser window or select them from your folders. Wait until the upload has finished before you close the browser tab.
-    
-    3. Check that the recordings are in the right place. Run this command in the terminal:
-    
-    bash
-    ls /scratch/project_xxx/$USER/my_audio
-    
-    The names of your recordings should appear. If nothing appears, the files were uploaded to a different folder.
-    
     Before you upload, note that:
     
     - A single file can be up to 10 GB.
@@ -665,6 +646,28 @@ The table below summarizes the intended use for each environment:
     - File names should not contain spaces, because spaces cause problems in the commands. For example, use interview_1.mp3 instead of interview 1.mp3.
     
     If your recordings are in Allas, see [CSC's instructions for using Allas from LUMI](../../data/Allas/allas_lumi.md).
+
+    1. Create a folder for the recordings you want to transcribe:
+
+        ```bash
+        mkdir -p /scratch/project_xxx/$USER/my_audio
+        ```
+    
+    2. Upload your recordings in the LUMI web interface:
+    
+        - Go to the front page at www.lumi.csc.fi and open the "Files" menu at the top.
+        - Select your project's scratch folder, /scratch/project_xxx.
+        - Open the folder with your username, and then the folder my_audio.
+        - Upload the recordings from your computer. You can drag them into the browser window or select them from your folders. Wait until the upload has finished before you close the browser tab.
+    
+    3. Check that the recordings are in the right place. Run this command in the terminal:
+    
+        ```bash
+        ls /scratch/project_xxx/$USER/my_audio
+        ```
+    
+        The names of your recordings should appear. If nothing appears, the files were uploaded to a different folder.
+        
     
     ### Running a transcription
     
