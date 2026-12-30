@@ -646,10 +646,10 @@ The table below summarizes the intended use for each level:
     
     2. Upload your recordings in the LUMI web interface:
     
-    Go to the front page at www.lumi.csc.fi and open the "Files" menu at the top.
-    Select your project's scratch folder, /scratch/project_xxx.
-    Open the folder with your username, and then the folder my_audio.
-    Upload the recordings from your computer. You can drag them into the browser window or select them from your folders. Wait until the upload has finished before you close the browser tab.
+    - Go to the front page at www.lumi.csc.fi and open the "Files" menu at the top.
+    - Select your project's scratch folder, /scratch/project_xxx.
+    - Open the folder with your username, and then the folder my_audio.
+    - Upload the recordings from your computer. You can drag them into the browser window or select them from your folders. Wait until the upload has finished before you close the browser tab.
     
     3. Check that the recordings are in the right place. Run this command in the terminal:
     
@@ -660,9 +660,9 @@ The table below summarizes the intended use for each level:
     
     Before you upload, note that:
     
-    A single file can be up to 10 GB.
-    Every recording needs a different name, because the transcripts are named after the recordings. If a file with the same name is already in the folder, it is replaced without a warning.
-    File names should not contain spaces, because spaces cause problems in the commands. For example, use interview_1.mp3 instead of interview 1.mp3.
+    - A single file can be up to 10 GB.
+    - Every recording needs a different name, because the transcripts are named after the recordings. If a file with the same name is already in the folder, it is replaced without a warning.
+    - File names should not contain spaces, because spaces cause problems in the commands. For example, use interview_1.mp3 instead of interview 1.mp3.
     
     If your recordings are in Allas, see [CSC's instructions for using Allas from LUMI](https://docs.csc.fi/data/Allas/allas_lumi/).
     
@@ -734,18 +734,19 @@ The table below summarizes the intended use for each level:
     
     ### Working with output
     
-    The transcripts are saved in `/scratch/project_xxx/asr-data/transcripts/`, in a folder named after the model, e.g. `whisper-medium`. The folder contains:
+    The transcripts are saved in /scratch/project_xxx/asr-data/transcripts/, in a folder named after the model, e.g. whisper-medium. The folder contains:
     
     - One .txt file per recording, with the transcript as plain text.
-    - `transcripts.jsonl`, with all transcripts in JSON format, one recording per line. Each line also includes the file path, duration, model and language setting.
+    - transcripts.jsonl, with all transcripts in JSON format, one recording per line. Each line also includes the file path, duration, model and language setting.
     
-    This folder is shared by everyone in your LUMI project.
+    To download the transcripts, use the LUMI web interface:
     
-    To download the transcripts, run this on your own computer:
+    - Go to the front page at www.lumi.csc.fi and open the "Files" menu at the top.
+    - Select your project's scratch folder, /scratch/project_xxx.
+    - Open the folder asr-data, then transcripts, and then the folder of the model you used, e.g. whisper-medium.
+    - Select the files you need and download them to your computer.
     
-    ```bash
-    scp -r username@lumi.csc.fi:/scratch/project_xxx/asr-data/transcripts .
-    ```
+    The transcripts folder is shared by everyone in your LUMI project. If someone has already transcribed a recording with the same file name and the same model, your recording is skipped. To avoid this, use file names that are unique within your project, for example by adding your initials.
     
     ### Good practices
     
