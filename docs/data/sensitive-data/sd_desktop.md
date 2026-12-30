@@ -60,7 +60,7 @@ Sensitive Data (SD) Desktop allows you to analyze sensitive research data from y
     - Only **encrypted data stored in SD Connect** can be imported into SD Desktop.
     - SD Desktop consumes **Cloud-type Billing Units**, available free of charge for eligible academic research.
     - All data saved on the virtual desktop or storage volume are **permanently deleted 90 days** after CSC project closure or expiration.
-    - Virtual desktop crated before September 28, 2026 will be deprecated in June 2027. 
+    - Virtual desktop created before September 28, 2026 will be deprecated in June 2027. 
 
 </div>
 
