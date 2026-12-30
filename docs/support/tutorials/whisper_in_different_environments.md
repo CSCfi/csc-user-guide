@@ -628,7 +628,7 @@ The table below summarizes the intended use for each level:
        These commands:
     
        - Create a folder called `venv`, where the packages are stored, and start using it.
-       - Tell Python to use the packages in venv before the ones in the container
+       - Tell Python to use the packages in venv before the ones in the container.
        - Update pip, the tool that installs Python packages, and its security certificates.
        - Install the packages listed in `requirements.txt`.
        - Close the container.
