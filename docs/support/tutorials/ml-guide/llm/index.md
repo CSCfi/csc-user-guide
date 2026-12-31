@@ -79,9 +79,9 @@ post-training. Common post-training approaches include:
 
 * **Supervised fine-tuning (SFT)** trains the LLM on a dataset of examples, in order to adapt it to specific tasks, such as answering questions, or to specific domains, for example medical literature. Instruction fine-tuning is one of the most common SFT methods, where the examples are instructions with their desired responses.
 * **Direct Preference Optimization (DPO)** trains the LLM on pairs of better and worse responses to the same prompt, so that it learns to favor the better ones.
-* **In reinforcement learning from human feedback (RLHF)**, the reward comes from a reward model trained on human preferences. In **reinforcement learning with verifiable rewards (RLVR)**, the reward comes from an automatic check, for example whether the answer to a mathematics problem is correct.
+* In **reinforcement learning from human feedback (RLHF)**, the reward comes from a reward model trained on human preferences. In **reinforcement learning with verifiable rewards (RLVR)**, the reward comes from an automatic check, for example whether the answer to a mathematics problem is correct.
 
-These methods are often combined, for example SFT followed by DPO or RLHF. See the following [subsection](finetune_reorgnized.md) for more information and examples. 
+These methods are often combined, for example SFT followed by DPO or RLHF. See the following [Post-training LLMs](finetune_reorgnized.md) subsection for more information and examples. 
 
 
 ### Pre-training
