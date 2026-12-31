@@ -31,7 +31,7 @@ In order to streamline technical development for the Docs CSC platform, some vis
 ## New guide for working with large language models on CSC's supercomputers, 6.9.2024
 
 We have created a new [guide for working with large language models
-(LLMs) on CSC's supercomputers](../tutorials/ml-guide/llm.md). The guide
+(LLMs) on CSC's supercomputers](../tutorials/ml-guide/llm/index.md). The guide
 discusses LLMs and GPU memory, fine-tuning and inference. The linked
 GitHub repository has examples for fine-tuning popular models on Puhti
 and Mahti. LUMI examples and more in-depth topics will be added later.

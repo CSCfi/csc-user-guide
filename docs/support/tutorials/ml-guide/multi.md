@@ -501,7 +501,7 @@ the accelerate launcher and also provide an Accelerate config file.
 A working [example for LLM fine-tuning can be found in this GitHub
 repository](https://github.com/CSCfi/llm-fine-tuning-examples)
 (check the files ending with `-accelerate.sh`). Also check our [guide
-on using LLMs on supercomputers](llm.md).
+on using LLMs on supercomputers](llm/index.md).
 
 Example using Accelerate on all GPUs on a single node:
 
